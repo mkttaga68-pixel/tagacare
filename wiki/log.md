@@ -494,3 +494,7 @@ tags:
 - Đánh đổi: thẻ sản phẩm rộng hơn mẫu (377 so với 280) khi có ít sản phẩm; khi thêm sản phẩm thứ 4 trở đi sẽ về 4 cột đúng cỡ mẫu.
 
 - 2026-11-30: Banner Trà thảo mộc đổi sang tên file mới tra-thao-moc-banner.jpg (tên cũ tra-thao-moc-1.jpg bị trình duyệt anh giữ bản cache nên không thấy ảnh mới). Quy ước: khi thay ảnh, đổi tên file hoặc thêm ?v=.
+
+## 2026-11-30 — Bỏ cách nói "theo nhãn" (giọng Trà Giang)
+- Anh Minh: mọi nội dung chia sẻ trên web xuất phát từ lời của Nguyễn Trà Giang nên không viết "theo nhãn / trên nhãn / ghi lại từ nhãn" (nghe như người ngoài trích dẫn, thiếu chắc chắn). Đã bỏ ở 7 trang: trang chủ, Sản phẩm, 3 trang chi tiết, Thông tin chất lượng. Đã bỏ luôn ghi chú nội bộ "dòng cảnh báo trên nhãn đang mờ" khỏi trang công khai (vẫn cần đối chiếu bao bì thật trước khi công bố).
+- Quy ước viết: nói thẳng bằng giọng Trà Giang ("Thành phần gồm…", "Anh chị hòa tan 1 gói…"), không dẫn nguồn kiểu "theo…".
