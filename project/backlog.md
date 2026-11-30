@@ -17,10 +17,11 @@ kê trực tiếp từng mục; cần anh Minh xác nhận/điều chỉnh (xem 
   dung + dữ liệu thật thay demo).
 
 ## REQ-002 — Trang giới thiệu Nguyễn Trà Giang
-- Mô tả: trang "Nguyễn Trà Giang là ai" — dùng nội dung trang hiện có làm gốc, chờ anh Minh
-  xác nhận lại tiểu sử/thành tích trước khi công bố (xem [[nguyen-tra-giang-vn]] mục 1).
-- Ưu tiên: P0. Trạng thái: **đã lập trình** (`site/gioi-thieu.html`), đánh dấu rõ "CHỜ XÁC
-  NHẬN" cho phần tiểu sử. Chưa nghiệm thu (chờ xác nhận nội dung thật).
+- Mô tả: trang "Nguyễn Trà Giang là ai" — nội dung lấy từ trang thật trên nguyentragiang.vn,
+  diễn đạt lại (xem [[nguyen-tra-giang-vn]] mục 0).
+- Ưu tiên: P0. Trạng thái: **đã nghiệm thu** (`site/gioi-thieu.html`) — nội dung thật lấy từ
+  nguyentragiang.vn theo xác nhận của anh Minh ngày 2026-11-30, đã kiểm thử hiển thị qua local
+  server, và anh Minh đã đọc lại bản diễn đạt mới, xác nhận "ổn, giữ nguyên" (2026-11-30).
 
 ## REQ-003 — Danh mục & chi tiết bài viết (Blog/Cẩm nang)
 - Mô tả: hệ thống danh mục bài viết theo chủ đề sức khỏe (kế thừa cấu trúc Cẩm nang 10 chuyên
@@ -77,7 +78,6 @@ kê trực tiếp từng mục; cần anh Minh xác nhận/điều chỉnh (xem 
   trang).
 
 ---
-**Ghi chú về các công cụ tương tác (BMI, sàng lọc đái tháo đường, đánh giá nguy cơ tim mạch)
-và hệ thống tài khoản người dùng** thấy trên site cũ ([[nguyen-tra-giang-vn]] mục 2): đây là
-tính năng có giá trị nhưng KHÔNG đưa vào MVP mặc định — đề xuất xếp P2 (Giai đoạn 2/3), chờ
-anh Minh quyết định có giữ lại không.
+**Công cụ tương tác (BMI, sàng lọc đái tháo đường, đánh giá nguy cơ tim mạch) và hệ thống
+tài khoản người dùng** thấy trên site cũ ([[nguyen-tra-giang-vn]] mục 2): theo DEC-005 (đã
+phê duyệt 2026-11-30), **không đưa vào website mới** ở bất kỳ giai đoạn nào.

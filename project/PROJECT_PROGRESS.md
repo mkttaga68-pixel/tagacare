@@ -55,11 +55,28 @@ tra link toàn diện tự động.
 DEC-005 (giữ công cụ tương tác/tài khoản người dùng từ site cũ không), DEC-006 (xác minh quan
 hệ thương hiệu Nguyễn Trà Giang/ASLAN GLOBAL/TAGA). Xem `decisions.md`.
 
+## Cập nhật 2026-11-30 (phiên tiếp — xem MVP qua server + nạp dữ liệu thật)
+- Đã bật local static server (`site/`, cổng 8088, cấu hình tại `.claude/launch.json`) và xem
+  thử MVP trong browser pane: trang chủ desktop + mobile 375px hiển thị đúng, CTA sticky hoạt
+  động.
+- DEC-005 (đã phê duyệt): KHÔNG đưa công cụ BMI/sàng lọc bệnh + tài khoản người dùng vào
+  website mới.
+- DEC-006 (đã phê duyệt): Nguyễn Trà Giang KHÔNG liên quan ASLAN GLOBAL/TAGA — không nhắc các
+  tên này trên site mới; cần hỏi anh Minh tên pháp nhân/đơn vị chịu trách nhiệm thật khi viết
+  trang chính sách/liên hệ.
+- REQ-002 (trang giới thiệu): cập nhật nội dung thật, lấy từ trang
+  nguyentragiang.vn/nguyen-tra-giang-la-ai/ (diễn đạt lại), theo xác nhận trực tiếp của anh
+  Minh. Phát hiện bản tóm tắt cũ sai một chi tiết bằng cấp ("Dược sĩ" → thực tế là "trung cấp
+  Dược" + đang học năm 2 YHCT) — đã sửa trong wiki và trong `site/gioi-thieu.html`.
+
+- Anh Minh xác nhận "ổn, giữ nguyên" nội dung trang giới thiệu mới (2026-11-30) → REQ-002
+  chuyển trạng thái **đã nghiệm thu**.
+
 ## Công việc ưu tiên tiếp theo (tối đa 5)
-1. Anh Minh xem bản MVP (mở `site/index.html` qua một local server, hoặc yêu cầu AI host tạm
-   để xem trên điện thoại thật) và góp ý bố cục/nội dung.
-2. Cung cấp dữ liệu sản phẩm thật (tên, giá, công dụng, giấy công bố) để thay demo (REQ-004).
-3. Xác nhận lại tiểu sử/thành tích Nguyễn Trà Giang trước khi công bố chính thức (REQ-002).
-4. Quyết định DEC-005, DEC-006.
-5. Khi có đủ dữ liệu: viết nội dung blog thật, gắn ảnh/giấy tờ thật cho trang chất lượng, rồi
-   lên kế hoạch backend lưu lead (chuyển sang Giai đoạn 2).
+1. Cung cấp dữ liệu sản phẩm thật (tên, giá, công dụng, giấy công bố) để thay demo (REQ-004).
+2. Cung cấp tên pháp nhân/đơn vị chịu trách nhiệm thật (thay cho ASLAN GLOBAL/TAGA theo
+   DEC-006) cho trang chính sách/liên hệ (REQ-008, REQ-009).
+3. Câu chuyện khách hàng thật (nếu có) + tài liệu chất lượng (ảnh giấy tờ/PDF) cho REQ-007.
+4. Khi có đủ dữ liệu: viết nội dung blog thật, rồi lên kế hoạch backend lưu lead (chuyển sang
+   Giai đoạn 2).
+5. Quyết định có commit git các thay đổi bộ não + nội dung hiện tại hay chưa.

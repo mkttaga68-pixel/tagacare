@@ -1,0 +1,10 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ntg-mvp-static",
+      "url": "http://localhost:8088",
+      "port": 8088
+    }
+  ]
+}

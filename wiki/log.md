@@ -43,3 +43,32 @@ tags:
   (v0.1.0-mvp-draft), `architecture.md`.
 - Chưa commit các file site/ mới (sẽ commit sau khi báo cáo anh Minh, trừ khi anh Minh yêu cầu
   khác).
+
+## 2026-11-30 — Tiếp nhận master prompt "Xây dựng website" (chi tiết vai trò đội dev)
+
+- Anh Minh paste một master prompt khác, chi tiết hơn, về việc xây WEBSITE thật (đóng vai
+  đội ngũ dev: Architect/Full-stack/UI-UX/Backend/Frontend/DB/SEO/Security/QA) →
+  [[master-prompt-xay-dung-website-v1]] (`raw/tai-lieu-du-an/master-prompt-xay-dung-website-v1.md`).
+- Đối chiếu với bộ não hiện có: lộ trình 5 giai đoạn trong tài liệu mới (MVP sớm → CMS →
+  Sales Share Center/chuyển đổi → SEO+Tracking+hiệu suất → Bảo mật/Backup/Hạ tầng) **khớp
+  cấu trúc với roadmap.md hiện tại** (DEC-002, đã phê duyệt) — không cần sửa roadmap, chỉ bổ
+  sung chi tiết chức năng cụ thể cho từng giai đoạn khi triển khai (vd: Phần 12 → GĐ3, Phần
+  13–15 → GĐ2, Phần 15–19 → GĐ4, Phần 19–20 → GĐ5 của roadmap).
+- Audit kỹ thuật thực tế (git status sạch, `site/` đã có 16 trang): Giai đoạn 1 của tài liệu
+  mới đã **trùng khớp phần lớn** với REQ-001→REQ-010 đã lập trình — không audit lại từ đầu,
+  không tạo backlog MVP thứ hai.
+- Không tự quyết định đổi cấu trúc giai đoạn hay bắt đầu code mới — báo cáo lại cho anh Minh
+  (theo Phần 25 tài liệu mới + CLAUDE.md mục 19) trước khi làm gì tiếp.
+
+## 2026-11-30 — Xem MVP qua server, chốt DEC-005/DEC-006, nạp tiểu sử thật (REQ-002)
+
+- Bật local static server cho `site/` (cổng 8088, `.claude/launch.json`), mở trong browser
+  pane kiểm tra desktop + mobile 375px — không phát hiện lỗi hiển thị mới.
+- Anh Minh trả lời 2 quyết định đang chờ: DEC-005 (bỏ hẳn công cụ BMI/tài khoản người dùng),
+  DEC-006 (Nguyễn Trà Giang không liên quan ASLAN GLOBAL/TAGA) — đã ghi vào `decisions.md`,
+  cập nhật `risk-register.md` (R-004 giảm thiểu), `backlog.md`.
+- Anh Minh xác nhận dùng nguyentragiang.vn làm nguồn cho trang giới thiệu → đọc trực tiếp
+  trang `/nguyen-tra-giang-la-ai/` (khác trang chủ đã khảo sát trước), phát hiện và sửa sai
+  lệch bằng cấp so với tóm tắt cũ (trung cấp Dược, không phải "Dược sĩ"; đang học năm 2 YHCT).
+  Cập nhật [[nguyen-tra-giang-vn]] mục 0 + viết lại `site/gioi-thieu.html` (diễn đạt lại, không
+  copy nguyên văn). R-002 chuyển trạng thái "đã giảm thiểu".

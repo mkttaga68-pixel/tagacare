@@ -42,11 +42,23 @@ dụng).
   MVP" (2026-11-30) sau khi đã được trình bày là việc cần quyết (mục 13 báo cáo Giai đoạn F).
 - Trạng thái: **đã phê duyệt** (có thể xem lại nếu anh Minh muốn đổi hướng công nghệ).
 
-## DEC-005 (đang chờ) — Có giữ lại công cụ tương tác (BMI, sàng lọc bệnh) và hệ thống tài
-khoản người dùng từ site cũ không, và đưa vào giai đoạn nào?
-- Trạng thái: **đang chờ**. Xem ghi chú cuối `backlog.md`.
+## DEC-005 — Không giữ lại công cụ tương tác (BMI, sàng lọc bệnh) và tài khoản người dùng
+từ site cũ
+- Ngày: 2026-11-30. Nội dung: KHÔNG đưa công cụ tương tác (BMI, sàng lọc đái tháo đường,
+  đánh giá nguy cơ tim mạch) và hệ thống tài khoản người dùng từ nguyentragiang.vn vào
+  website mới, ở bất kỳ giai đoạn nào.
+- Lý do: anh Minh quyết định tập trung nguồn lực cho nội dung/sản phẩm/chuyển đổi thay vì
+  xây lại các công cụ tương tác này.
+- Người phê duyệt: anh Nguyễn Hữu Quang Minh.
+- Trạng thái: **đã phê duyệt**. Tác động: gỡ ghi chú "P2 chờ quyết" cuối `backlog.md`;
+  không tạo REQ cho hạng mục này.
 
-## DEC-006 (đang chờ) — Xác minh quan hệ Nguyễn Trà Giang / ASLAN GLOBAL / các thương hiệu
-sản phẩm khác (email liên hệ site cũ dùng domain "tagagroup")
-- Trạng thái: **đang chờ**. Không được trình bày công khai cho đến khi xác minh (Phần 16
-  master prompt).
+## DEC-006 — Nguyễn Trà Giang KHÔNG liên quan ASLAN GLOBAL/"TAGA", cần tách bạch
+- Ngày: 2026-11-30. Nội dung: thương hiệu cá nhân Nguyễn Trà Giang không liên quan trực
+  tiếp đến ASLAN GLOBAL/nhóm "TAGA" (domain email liên hệ trên site cũ). Website mới
+  **không nhắc đến** các tên này (không gộp chung, không dùng làm pháp nhân/đơn vị chịu
+  trách nhiệm trên trang chính sách/chất lượng trừ khi anh Minh cung cấp pháp nhân khác).
+- Người phê duyệt: anh Nguyễn Hữu Quang Minh.
+- Trạng thái: **đã phê duyệt**. Tác động: R-004 (risk-register.md) coi là đã giảm thiểu;
+  khi viết nội dung trang chính sách/liên hệ (REQ-008, REQ-009) cần hỏi anh Minh tên pháp
+  nhân/đơn vị chịu trách nhiệm thật để thay cho placeholder, không dùng "ASLAN GLOBAL"/"TAGA".

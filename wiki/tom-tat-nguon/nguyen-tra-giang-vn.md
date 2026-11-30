@@ -5,11 +5,37 @@ ngay_tao: "2026-11-30"
 ngay_cap_nhat: "2026-11-30"
 nguon:
   - "https://nguyentragiang.vn/ (truy cập trực tiếp qua browser ngày 2026-11-30)"
+  - "https://nguyentragiang.vn/nguyen-tra-giang-la-ai/ (truy cập trực tiếp ngày 2026-11-30)"
 trang_thai: "da-kiem-chung-thuc-te"
 tags:
   - "thuong-hieu"
   - "nguyen-tra-giang"
 ---
+
+## 0. Cập nhật 2026-11-30 — Anh Minh xác nhận dùng nguyentragiang.vn làm nguồn tiểu sử
+
+Anh Minh xác nhận trực tiếp trong chat: lấy thông tin trang "NGUYỄN TRÀ GIANG LÀ AI?" trên
+nguyentragiang.vn làm nội dung cho trang giới thiệu website mới. Đã đọc trực tiếp trang này
+(không chỉ qua trang chủ như lần khảo sát trước) — nội dung chi tiết hơn và **khác một số
+điểm quan trọng** so với bản tóm tắt cũ bên dưới:
+
+- Bằng cấp thật: **tốt nghiệp trung cấp ngành Dược** (không phải "Dược sĩ" đầy đủ như tóm tắt
+  cũ suy diễn), là Huấn luyện viên Dinh dưỡng (Nutrition Coach) **và** Huấn luyện viên Yoga,
+  hiện đang học năm 2 chuyên ngành Y học cổ truyền (YHCT) tại Cao đẳng Công Nghệ Y Dược Việt
+  Nam.
+- Câu chuyện cá nhân cụ thể hơn: động lực đến từ việc **cả mẹ ruột và mẹ chồng** từng chống
+  chọi bệnh tật/ung thư, hiện tại cả hai đã khỏe mạnh — không phải chỉ "người thân" chung
+  chung.
+- Số liệu theo dõi mạng xã hội trên trang này ghi: "hơn 7 triệu người theo dõi" tổng các nền
+  tảng (TikTok/YouTube/Facebook) — khác với số tách riêng theo từng kênh ở bản tóm tắt cũ (có
+  thể do cập nhật theo thời gian hoặc cách tính khác). Đây vẫn là **số liệu tự công bố của
+  thương hiệu, chưa kiểm chứng độc lập** — dùng với vai trò "thương hiệu tự giới thiệu", không
+  khẳng định là số liệu đã kiểm toán.
+- Sứ mệnh/thông điệp cốt lõi: "sức khỏe chủ động" cho phụ nữ và gia đình Việt — không áp đặt,
+  không cam kết thay đổi nhanh, đồng hành dài hạn, thay đổi từng thói quen nhỏ.
+- Đã dùng nội dung này (diễn đạt lại, không copy nguyên văn — tránh trùng lặp SEO và vấn đề
+  bản quyền) cho `site/gioi-thieu.html`. Xem bản gốc đầy đủ tại URL nguồn ở trên nếu cần đối
+  chiếu câu chữ.
 
 # Nghiên cứu website hiện tại: nguyentragiang.vn
 
