@@ -826,3 +826,16 @@ main > section:last-child { padding-bottom: 44px; }
 .psec-body .card { box-shadow: none; border-color: #e2e9e4; border-radius: 10px; }
 .psec-body .video-card { box-shadow: none; border: 1px solid #e2e9e4; border-radius: 10px; }
 .psec-body .card.post-card:hover, .psec-body .video-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,.1); }
+
+/* "Sản phẩm khác" trong trang chi tiết: lưới 4/3/2 cột đúng cỡ thẻ mẫu (280px), xếp sát nhau từ trái, không giãn ra */
+.pd-others { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: start; }
+@media (min-width: 768px) { .pd-others { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .pd-others { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pd-others .pcard { max-width: none; }
+.pd-sec-body .pgrid.pd-others { gap: 14px; }
+/* Thẻ sản phẩm nằm trong khối nội dung: chặn các định dạng chữ chung của khối làm thẻ phình to */
+.pd-sec-body .pcard h3 { font-size: .875rem; line-height: 1.375; font-weight: 600; margin: 0; color: #22302a; }
+.pd-sec-body .pcard p { margin: 0; line-height: 1.35; font-size: .75rem; color: #5f6b64; }
+.pd-sec-body .pcard .pcat { margin: 0; }
+.pd-sec-body .pcard .pimg img { border-radius: 0; }
+.pd-sec-body .pcard .pbtn { color: #fff; }

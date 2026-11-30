@@ -506,3 +506,5 @@ tags:
 - Còn lại cần xử lý trước khi công khai: banner "DEMO/cần rà soát" ở 6 trang chính sách, trang qua-tang.html và blog/bai-viet-demo-1.html (không còn trong menu/liên kết).
 
 - 2026-11-30: Banner JUMSTART anh Minh gửi → jumstart-banner.jpg (ảnh chính ở thẻ và trang chi tiết; ảnh chụp cũ giữ làm ảnh nhỏ). Quy cách theo hộp: 30 gói × 10 ml (300 ml). Banner có câu 'Thảo mộc thiên nhiên, an toàn' và 'Hỗ trợ cân bằng từ bên trong' — nên rà theo R-005 trước khi công khai.
+
+- 2026-11-30: Sửa khối 'Sản phẩm khác' ở trang chi tiết: lưới 4/3/2 cột đúng cỡ thẻ mẫu, thẻ xếp sát từ trái (trước giãn ra 2 bên, cách nhau rất xa); chặn kiểu chữ chung của khối nội dung làm thẻ phình (tiêu đề 14px, dòng 1,375, giá 16px, nút 12px cao 32px). Thẻ ra 274x467 (mẫu 280x463).
