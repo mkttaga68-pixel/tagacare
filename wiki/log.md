@@ -514,3 +514,9 @@ tags:
 - Đã áp dụng đúng số đo cho gioi-thieu.html: thanh tiêu đề 63px, lưới 396,9/737,1, chữ 15,2/26,6, tiêu đề phần 20px/800, CTA 95px, nút 47px; 8 thẻ nội dung + dải CTA + khối "Vì sao anh chị có thể yên tâm". Biểu tượng tiêu đề dùng SVG khiên trắng trên ô xanh (đổi luôn ở trang chủ, Sản phẩm, trang chi tiết).
 - NỘI DUNG GIỮ NGUYÊN VĂN: 19 đoạn bài gốc (đã đối chiếu tự động: không thiếu đoạn nào), chỉ đổi cách trình bày; đoạn thứ 2 hiển thị trong khung nhấn. Phần mới (không phải bài gốc): hộp "Tóm tắt nhanh" (tóm từ chính bài), CTA, 3 ô "yên tâm" (viết theo hướng lợi ích).
 - Ảnh: chân dung (khung trái), ảnh quán cà phê bản cắt 4:3 (giữa bài). Đã bỏ ảnh/khối cũ (thẻ "Vì sao nên tin tưởng" có câu "khi có dữ liệu thật").
+
+## 2026-12-01 — Làm lại bố cục trang "Câu chuyện khách hàng" (anh Minh gửi ảnh chụp: 2 nhóm cuối bị xếp 2 cột, thẻ to nhỏ không đều)
+- Lỗi: nhóm "Nội tiết & kinh nguyệt" và "Tuổi teen" dùng lưới 2 cột (thẻ rộng ~410px) trong khi nhóm khác 3 cột (thẻ ~310px) → kích thước thẻ lệch nhau, nhóm 1 video nằm lẻ một bên.
+- Đo thẻ video của web mẫu (mục "Khách hàng nói gì khi dùng sản phẩm"): lưới 3 cột khoảng cách 14px; thẻ viền 1px #e2e9e4 bo 10px, ảnh 16:9 nền #0f3a26, chữ đệm 11/13px, tiêu đề 15,68px/800 #173f2c, thời lượng 12px/700 (nền đen 72%, bo 6px), nút phát tròn 58px nền xanh đậm 82%, hover nâng 2px + viền xanh.
+- Đã làm: mọi nhóm dùng chung một lưới (3 cột ≥900px, 2 cột ≥560px, 1 cột điện thoại), thẻ đúng số đo trên (áp luôn cho thẻ video ở trang chủ); trang thành một khối có thanh tiêu đề như trang Giới thiệu; hộp lưu ý nền xanh nhạt; chip lọc theo nhóm có số lượng (Tất cả 47 / 41 / 3 / 2 / 1) hoạt động thật; dải CTA Zalo cuối trang. Giữ nguyên 47 video và nút "Xem thêm video" của nhóm đầu.
+- Lưu ý còn lại: tiêu đề video có cụm "hết gan nhiễm mỡ", "kinh nguyệt đều hơn", và video của một bé 15 tuổi ("giảm 6kg mỡ") — nên rà theo R-005 và cân nhắc việc dùng hình ảnh trẻ vị thành niên.

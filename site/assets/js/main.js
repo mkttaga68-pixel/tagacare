@@ -190,6 +190,21 @@ document.addEventListener("DOMContentLoaded", function () {
     apply(q && document.querySelector('.chip[data-filter="' + q + '"]') ? q : "all");
   }
 
+
+  // Trang Câu chuyện khách hàng: lọc theo nhóm chủ đề
+  var ccChips = document.querySelectorAll(".cc-chip");
+  if (ccChips.length) {
+    ccChips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        var f = c.getAttribute("data-filter");
+        ccChips.forEach(function (x) { x.classList.toggle("active", x === c); });
+        document.querySelectorAll(".cc-group").forEach(function (g) {
+          g.style.display = (f === "all" || g.getAttribute("data-group") === f) ? "" : "none";
+        });
+      });
+    });
+  }
+
   // Biểu mẫu để lại thông tin: kiểm tra phía trình duyệt. MVP chưa nối nơi lưu dữ liệu thật (xem project/backlog.md REQ-006).
   document.querySelectorAll("form[data-lead-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
