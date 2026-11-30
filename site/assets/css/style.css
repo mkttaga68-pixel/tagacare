@@ -795,3 +795,34 @@ main > section:last-child { padding-bottom: 44px; }
 @media (max-width: 767px) { .pgrid .pcard { max-width: none; } }
 .hero-visual .hv-img { aspect-ratio: 1 / 1; }
 .hero-visual .hv-img img { object-position: center 20%; }
+
+/* ===== Trang chủ theo cỡ chữ và bố cục web mẫu (đo: hero card bo 18px, H1 35,2px; ô niềm tin 291x107, icon 40px, chữ 14/12px) ===== */
+:root { --color-bg: #f5f7f5; }
+.hero-home { background: transparent; padding: 16px 0 0; }
+.hero-home .hero-card { background: #fff; border-radius: 18px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1); }
+@media (min-width: 900px) { .hero-home .hero-card { padding: 28px 36px; } }
+.hero-home { overflow: visible; }
+.hero-home h1 { font-size: 1.75rem; line-height: 1.25; font-weight: 800; color: #173f2c; }
+@media (min-width: 900px) { .hero-home h1 { font-size: 2.2rem; line-height: 1.25; } }
+.hero-home .lead { font-size: 1rem; line-height: 1.5; color: #5a6b62; max-width: 560px; }
+.hero-home .cta-row .btn { height: 50px; padding: 0 22px; font-size: .95rem; font-weight: 700; border-radius: 10px; }
+.hero-home .cta-row .btn-gold { border: 0; }
+.hero-home .sub { font-size: .875rem; color: #5a6b62; }
+.hero-points li { font-size: .875rem; }
+.hero-visual .hv-img { border-width: 4px; border-radius: 18px; }
+.trust-grid { gap: 12px; }
+@media (min-width: 640px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .trust-grid { grid-template-columns: repeat(4, 1fr); } }
+.trust-card { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 10px; border: 1px solid #e2e9e4; background: #fff; box-shadow: none; }
+.trust-card:hover { transform: translateY(-2px); border-color: #2e7d4f; box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+.trust-card .ti { flex: none; width: 40px; height: 40px; border-radius: 10px; background: #e4f1e8; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin: 0; }
+.trust-card h3 { font-size: .875rem; font-weight: 700; line-height: 1.43; color: #173f2c; margin: 0 0 2px; }
+.trust-card p { font-size: .75rem; line-height: 1.625; color: #5a6b62; margin: 0; }
+.psec-body .about-teaser { border: 0; padding: 0; background: transparent; }
+.psec-body .about-teaser:hover .at-img img { transform: scale(1.03); }
+.psec-body .about-teaser .quote { font-size: 1.05rem; }
+.psec-body .about-teaser p { font-size: 1rem; line-height: 1.6; }
+.psec-body .card-grid { margin: 0; }
+.psec-body .card { box-shadow: none; border-color: #e2e9e4; border-radius: 10px; }
+.psec-body .video-card { box-shadow: none; border: 1px solid #e2e9e4; border-radius: 10px; }
+.psec-body .card.post-card:hover, .psec-body .video-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,.1); }

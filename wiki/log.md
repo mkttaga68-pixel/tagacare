@@ -498,3 +498,9 @@ tags:
 ## 2026-11-30 — Bỏ cách nói "theo nhãn" (giọng Trà Giang)
 - Anh Minh: mọi nội dung chia sẻ trên web xuất phát từ lời của Nguyễn Trà Giang nên không viết "theo nhãn / trên nhãn / ghi lại từ nhãn" (nghe như người ngoài trích dẫn, thiếu chắc chắn). Đã bỏ ở 7 trang: trang chủ, Sản phẩm, 3 trang chi tiết, Thông tin chất lượng. Đã bỏ luôn ghi chú nội bộ "dòng cảnh báo trên nhãn đang mờ" khỏi trang công khai (vẫn cần đối chiếu bao bì thật trước khi công bố).
 - Quy ước viết: nói thẳng bằng giọng Trà Giang ("Thành phần gồm…", "Anh chị hòa tan 1 gói…"), không dẫn nguồn kiểu "theo…".
+
+## 2026-11-30 — Viết lại theo hướng lợi ích khách hàng + khớp cỡ chữ/bố cục trang chủ với web mẫu
+- Yêu cầu anh Minh: câu chữ tập trung vào lợi ích của khách; câu nào không có lợi ích thì bỏ; để ý cỡ chữ và bố cục theo web mẫu.
+- Đo web mẫu: hero là thẻ trắng bo 18px cao 439px, H1 35,2px/800, lead 16px, nút cao 50px chữ 15,2px bo 10px; dải niềm tin 4 ô 291x107, khoảng cách 12px, icon 40px bo 10, tiêu đề 14px/700, mô tả 12px; mỗi khối nội dung là thẻ có thanh tiêu đề 18px. Đã áp: hero 1200x456, H1 35,2px, ô niềm tin 291x111, icon 40, chữ 14/12px, nút 50px; các khối trang chủ (sản phẩm, giới thiệu, kiến thức, khách hàng) dùng chung khung thanh tiêu đề.
+- Viết lại nội dung trang chủ theo lợi ích: hero ("tư vấn riêng, giải thích dễ hiểu để anh chị chọn đúng và yên tâm"), 4 ô ("Thông tin rõ ràng", "Tư vấn riêng cho anh chị", "Dễ hiểu, dễ chọn", "Được đồng hành lâu dài"), dải CTA. Bỏ các câu không có lợi ích: dòng "Nguồn: kênh YouTube…", "Còn nhiều chủ đề nữa sẽ được cập nhật", đoạn nguồn playlist ở trang Câu chuyện khách hàng, ghi chú nội bộ ở trang Giới thiệu (có nhắc tên anh Minh) — giữ lại đúng một câu lưu ý "Số liệu người theo dõi do thương hiệu tự công bố".
+- Còn lại cần xử lý trước khi công khai: banner "DEMO/cần rà soát" ở 6 trang chính sách, trang qua-tang.html và blog/bai-viet-demo-1.html (không còn trong menu/liên kết).
