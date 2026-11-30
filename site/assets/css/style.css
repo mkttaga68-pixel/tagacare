@@ -773,3 +773,25 @@ footer.site-footer .legal { font-size: .8rem; line-height: 1.6; }
 }
 @media (max-width: 640px) { .container { padding: 0 16px; } }
 .q-table td a:not(.btn) { display: inline-block; padding: 9px 0; }
+
+/* ===== Nhịp dàn trang gọn như web mẫu (đo trên mẫu: khoảng cách giữa các khối 16–28px) ===== */
+section { padding: 14px 0; }
+@media (min-width: 860px) { section { padding: 14px 0; } }
+main > section:first-child { padding-top: 22px; }
+main > section:last-child { padding-bottom: 44px; }
+.section-head { margin-bottom: 18px; }
+.hero-home { padding: 22px 0 28px; }
+@media (min-width: 900px) { .hero-home { padding: 30px 0 36px; } .hero-home .hero-grid { gap: 40px; } }
+.hero-visual { max-width: 400px; }
+.hero-home h1 { margin-bottom: 12px; }
+.hero-home .cta-row { margin: 18px 0 10px; }
+.cta-band { padding: 40px 0; margin-top: 18px; }
+.about-teaser { padding: 18px; }
+@media (min-width: 860px) { .about-teaser { padding: 22px; gap: 32px; } }
+/* Lưới sản phẩm: ít thẻ thì giãn đủ hàng, không để trống một bên */
+@media (min-width: 768px) { .pgrid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } }
+@media (min-width: 1024px) { .pgrid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } }
+.pgrid .pcard { max-width: 380px; }
+@media (max-width: 767px) { .pgrid .pcard { max-width: none; } }
+.hero-visual .hv-img { aspect-ratio: 1 / 1; }
+.hero-visual .hv-img img { object-position: center 20%; }
