@@ -1,6 +1,26 @@
 # Test Plan
 
-Chưa có gì để kiểm thử (chưa có source code). Khi MVP bắt đầu được lập trình, áp dụng theo
+## Kết quả kiểm thử thực tế — MVP tĩnh (2026-11-30)
+Thực hiện bằng cách chạy `python3 -m http.server` phục vụ `site/` và mở qua trình duyệt
+(desktop + mobile 375×812 giả lập):
+- ✅ Tất cả trang chính (index, gioi-thieu, san-pham, chat-luong, lien-he, qua-tang, blog/index,
+  blog/bai-viet-demo-1, 6 trang chinh-sach) load được, không lỗi console.
+- ✅ CSS áp dụng đúng (không áp dụng khi mở trực tiếp bằng `file://` qua snapshot của trình
+  duyệt trong phiên này — cần server/hosting thật để xem đúng; ghi chú vào Risk nếu cần).
+- ✅ Responsive: kiểm tra 375px — menu hamburger ẩn/hiện đúng, sticky CTA cố định đáy, nội
+  dung không tràn ngang.
+- ✅ Menu mobile: bấm icon ☰ mở/đóng đúng.
+- ✅ Form lead (trang chủ): submit thiếu tên → báo lỗi đúng dòng "Vui lòng nhập họ tên."; số
+  điện thoại sai định dạng → báo lỗi đúng; đủ thông tin hợp lệ → hiện thông báo thành công
+  (có ghi rõ đây là DEMO, chưa lưu dữ liệu thật).
+- ⚠️ **Chưa kiểm thử**: thiết bị di động thật (chỉ giả lập trong trình duyệt), trình duyệt
+  khác ngoài engine của Claude Browser, tốc độ tải trên mạng di động thật, SEO/schema, màn
+  hình rất nhỏ (<375px) hoặc rất lớn (>1440px), toàn bộ liên kết nội bộ (đã rà soát bằng mắt,
+  chưa chạy link-checker tự động).
+- ❌ **Không áp dụng được (chưa có backend)**: lưu dữ liệu form thật, chống spam thật, gửi
+  ebook tự động.
+
+Chưa có gì khác để kiểm thử ngoài phần trên. Khi MVP bắt đầu được lập trình, áp dụng theo
 Phần 13 bước 5 master prompt — kiểm tra theo phạm vi thay đổi:
 
 - Chức năng đúng như tiêu chí nghiệm thu (`acceptance-criteria.md`).

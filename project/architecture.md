@@ -1,11 +1,22 @@
 # Architecture — Kiến trúc kỹ thuật
 
-## Trạng thái hiện tại
-**Chưa có source code, chưa chọn công nghệ/stack.** Thư mục làm việc hiện tại
-(`blog NTG_phụ`) đang được dùng làm nơi đặt bộ não tri thức (raw/wiki/project/production)
-theo đúng kiến trúc 5 tầng trong master prompt — xem [[tong-quan]] mục "Kiến trúc bộ não".
-Tầng "source code" (tầng 5) chưa tồn tại và sẽ được bổ sung khi anh Minh quyết định công
-nghệ/stack và cung cấp source code hiện có (nếu có) hoặc phê duyệt bắt đầu từ đầu.
+## Trạng thái hiện tại (cập nhật 2026-11-30 sau khi anh Minh duyệt "bắt đầu MVP")
+**Đã có khung MVP** tại `site/` — HTML/CSS/JS tĩnh, không build step, không backend (xem
+DEC-004 trong `decisions.md`). Đã kiểm thử render thực tế qua local static server + browser
+(desktop và mobile 375px) — xem `test-plan.md` kết quả.
+
+```
+site/
+├── index.html, gioi-thieu.html, san-pham.html, chat-luong.html, lien-he.html, qua-tang.html
+├── blog/index.html, blog/bai-viet-demo-1.html
+├── chinh-sach/{bao-mat,doi-tra,giao-hang,thanh-toan,bao-hanh,dieu-khoan}.html
+├── assets/css/style.css   — design tokens + component CSS, mobile-first
+└── assets/js/main.js      — toggle menu mobile, validate + demo-submit lead form
+```
+
+Dữ liệu sản phẩm/bài viết hiện nhúng trực tiếp trong HTML (đã đánh dấu DEMO) — khi có dữ liệu
+thật và/hoặc chuyển sang CMS (Giai đoạn 2), sẽ tách ra file dữ liệu riêng để không phải viết
+lại giao diện.
 
 ## Nguyên tắc kiến trúc (áp dụng khi bắt đầu code)
 - Kiến trúc phải cho phép triển khai lên hosting/VPS/Cloudflare chính thức sau mà **không

@@ -29,3 +29,17 @@ tags:
 - **Không** thực hiện Giai đoạn E (phân tích source code thực tế) vì chưa có source code.
 - Dừng tại Giai đoạn F — báo cáo và chờ anh Minh phê duyệt (theo đúng chỉ thị Phần 20 master
   prompt).
+
+## 2026-11-30 — Anh Minh duyệt "Bắt đầu MVP" → dựng khung MVP đầu tiên
+
+- Ghi DEC-004 (stack: HTML/CSS/JS tĩnh, không backend) và cập nhật DEC-003 → đã phê duyệt.
+- Khởi tạo git repo, commit bộ não tri thức (`chore: khoi tao bo nao...`).
+- Dựng 16 trang HTML tại `site/` cho REQ-001 → REQ-010, mobile-first, nội dung demo đánh dấu
+  rõ, dùng kênh liên hệ thật (hotline/Zalo/Messenger/YouTube) đã xác minh từ
+  [[nguyen-tra-giang-vn]].
+- Kiểm thử thực tế qua local static server + browser (desktop & mobile 375px): menu, sticky
+  CTA, lead form (cả 2 nhánh lỗi/thành công) — xem `project/test-plan.md`.
+- Cập nhật trạng thái từng REQ trong `backlog.md`, `PROJECT_PROGRESS.md`, `release-notes.md`
+  (v0.1.0-mvp-draft), `architecture.md`.
+- Chưa commit các file site/ mới (sẽ commit sau khi báo cáo anh Minh, trừ khi anh Minh yêu cầu
+  khác).

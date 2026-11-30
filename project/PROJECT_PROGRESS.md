@@ -1,53 +1,65 @@
 # PROJECT_PROGRESS — Trạng thái dự án thực tế
 
-**Cập nhật gần nhất:** 2026-11-30
+**Cập nhật gần nhất:** 2026-11-30 (sau khi anh Minh duyệt "Bắt đầu MVP")
 
 ## Giai đoạn hiện tại
-Chưa vào Giai đoạn 1 (MVP) lập trình. Đang ở bước **M0/M1**: khởi tạo bộ não tri thức (hoàn
-thành) và chờ anh Minh phê duyệt phạm vi/công nghệ trước khi bắt đầu lập trình.
+**Giai đoạn 1 (MVP) — đang lập trình, bản khung đầu tiên đã xong và đã kiểm thử trong trình
+duyệt (desktop + mobile).** Chưa nghiệm thu chính thức (còn nội dung DEMO, chưa có backend
+lưu lead, chưa có dữ liệu sản phẩm/tiểu sử thật).
 
 ## Mục tiêu giai đoạn hiện tại
-Có một bộ não tri thức đầy đủ, phản ánh đúng hiện trạng, để phiên làm việc sau không phải giải
-thích lại bối cảnh. Đạt được.
+Có website MVP chạy được, đúng bố cục ưu tiên niềm tin + chuyển đổi, responsive, để anh Minh
+xem trực quan và góp ý trước khi nạp nội dung thật.
 
-## Hiện trạng kỹ thuật (quan trọng — đọc trước khi giả định bất cứ điều gì về code)
-- Thư mục làm việc (`blog NTG_phụ` trên Google Drive) **không phải git repository** và
-  **không chứa source code website** nào. Trước khi phiên này bắt đầu, thư mục chỉ có:
-  `.obsidian/` (cấu hình vault Obsidian) và `Chào mừng.md` (note mặc định khi tạo vault mới,
-  chưa bị xóa).
-- Do đó **chưa có chức năng nào** của website tồn tại để đánh giá đã hoàn thành / đã nghiệm
-  thu — không có gì để báo cáo ở mục này ngoài việc xác nhận "chưa bắt đầu".
+## Hiện trạng kỹ thuật
+- Repo git đã khởi tạo tại thư mục làm việc (trước đó "không phải git repository").
+- Source code MVP tại `site/` — xem cấu trúc & stack trong `architecture.md` (DEC-004:
+  HTML/CSS/JS tĩnh, không backend, không build step).
+- Đã kiểm thử thực tế qua local static server (python http.server) + trình duyệt: xem
+  `test-plan.md` mục "Kết quả kiểm thử thực tế".
+- **Giới hạn quan trọng**: mở file `site/index.html` trực tiếp qua `file://` trong trình
+  duyệt của phiên này chỉ hiện một ảnh chụp tĩnh không có CSS/JS — phải phục vụ qua HTTP
+  (local server, hoặc hosting thật sau này) để xem đúng. Đây là giới hạn của môi trường xem
+  trước trong phiên, không phải lỗi của website.
 
-## Công việc đã hoàn thành (phiên 2026-11-30)
-- Tiếp nhận & lưu MASTER PROMPT gốc vào `raw/`.
-- Nghiên cứu thực tế (qua browser) 2 trang chủ: phanhongson.com.vn, nguyentragiang.vn → ghi
-  vào `wiki/tom-tat-nguon/`.
-- Dựng toàn bộ cấu trúc thư mục bộ não (raw/wiki/project/production) theo master prompt.
-- Tạo CLAUDE.md và các file wiki cốt lõi (index, tong-quan, log).
-- Tạo đầy đủ 13 file trong `project/`.
+## Công việc đã hoàn thành (phiên 2026-11-30, tiếp sau khi duyệt MVP)
+- Ghi quyết định DEC-004 (chọn stack tĩnh) vào `decisions.md`, cập nhật DEC-003 → đã phê duyệt.
+- Khởi tạo git, commit bộ não tri thức.
+- Dựng 16 trang HTML cho REQ-001 → REQ-010 (xem trạng thái từng REQ trong `backlog.md`):
+  trang chủ, giới thiệu, sản phẩm, blog (danh mục + 1 bài demo), thông tin chất lượng, liên hệ,
+  quà tặng, 6 trang chính sách.
+- CSS mobile-first (`assets/css/style.css`) + JS thuần (`assets/js/main.js`: menu mobile,
+  validate + demo-submit lead form).
+- Kiểm thử thực tế desktop + mobile 375px qua browser, xác nhận form validate đúng cả 2 nhánh
+  lỗi/thành công.
 
 ## Công việc đang làm
-Không có — đang chờ phê duyệt (xem mục tiếp theo).
+Không có việc đang dang dở — đang dừng để anh Minh xem bản MVP và góp ý.
 
 ## Công việc chưa làm
-Toàn bộ Giai đoạn 1 (MVP) trở đi — chưa bắt đầu lập trình bất kỳ phần nào.
+- Trang chi tiết từng sản phẩm riêng (hiện mới có danh sách).
+- Backend thật cho lead form (hiện chỉ demo phía client).
+- Thay toàn bộ nội dung DEMO bằng dữ liệu/thành tích/sản phẩm thật.
+- Giai đoạn 2–5 (quản trị nội dung không cần code, marketing/chuyển đổi, SEO, bảo mật/mở rộng).
 
 ## Công việc bị chặn
-- Lập trình MVP bị chặn bởi: (1) chưa biết dùng source code sẵn có hay bắt đầu từ đầu, (2)
-  chưa chọn công nghệ/stack, (3) thiếu dữ liệu sản phẩm thật.
+- Nghiệm thu chính thức REQ-001→010 bị chặn bởi: thiếu dữ liệu sản phẩm thật (R-003), chưa
+  xác nhận tiểu sử (R-002), chưa xác minh quan hệ thương hiệu (R-004, DEC-006).
+- Lưu lead thật bị chặn bởi: chưa chọn giải pháp backend/CMS cho Giai đoạn 2.
 
 ## Lỗi đang tồn tại
-Không có (chưa có code).
+Không ghi nhận lỗi chức năng nào sau kiểm thử ban đầu (xem `test-plan.md`). Chưa chạy kiểm
+tra link toàn diện tự động.
 
 ## Quyết định đang chờ anh Minh
-DEC-003 (xác nhận backlog MVP đề xuất), DEC-004 (công nghệ/stack + vị trí source code hiện
-có nếu có), DEC-005 (giữ công cụ tương tác/tài khoản người dùng từ site cũ không), DEC-006
-(xác minh quan hệ thương hiệu Nguyễn Trà Giang/ASLAN GLOBAL). Xem `decisions.md`.
+DEC-005 (giữ công cụ tương tác/tài khoản người dùng từ site cũ không), DEC-006 (xác minh quan
+hệ thương hiệu Nguyễn Trà Giang/ASLAN GLOBAL/TAGA). Xem `decisions.md`.
 
 ## Công việc ưu tiên tiếp theo (tối đa 5)
-1. Anh Minh xác nhận có source code sẵn có không, và vị trí (nếu có).
-2. Anh Minh xác nhận/điều chỉnh backlog MVP (REQ-001 → REQ-010 trong `backlog.md`).
-3. Anh Minh chọn hướng công nghệ/stack (hoặc yêu cầu AI đề xuất phương án cụ thể).
-4. Cung cấp hoặc xác nhận lại dữ liệu thật: tiểu sử Nguyễn Trà Giang, sản phẩm, thông tin
-   liên hệ chính thức, quan hệ thương hiệu.
-5. Sau khi có (1)-(4): AI bắt đầu dựng MVP theo quy trình Phần 13 master prompt.
+1. Anh Minh xem bản MVP (mở `site/index.html` qua một local server, hoặc yêu cầu AI host tạm
+   để xem trên điện thoại thật) và góp ý bố cục/nội dung.
+2. Cung cấp dữ liệu sản phẩm thật (tên, giá, công dụng, giấy công bố) để thay demo (REQ-004).
+3. Xác nhận lại tiểu sử/thành tích Nguyễn Trà Giang trước khi công bố chính thức (REQ-002).
+4. Quyết định DEC-005, DEC-006.
+5. Khi có đủ dữ liệu: viết nội dung blog thật, gắn ảnh/giấy tờ thật cho trang chất lượng, rồi
+   lên kế hoạch backend lưu lead (chuyển sang Giai đoạn 2).
