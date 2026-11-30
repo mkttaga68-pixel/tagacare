@@ -481,3 +481,8 @@ tags:
 - Đo trang chi tiết web mẫu (1300px): thẻ trên bo 18px + bóng nhẹ không viền; cột 550/578, khoảng cách 24, đệm 24; ảnh chính 524x524; ảnh nhỏ 64px khoảng 8; 3 ô 178x177; nút Gọi/Zalo 271x40 bo 10 (Zalo màu xanh dương #0068ff); H1 30,4px/800; tag 12px; huy hiệu 12px (cao 26); biểu mẫu đệm 20, bo 10, ô nhập cao 44, nút vàng cao 48, tiêu đề 18px/800. Đã áp đúng: ảnh chính 524, cột 549,5/578,5, ô nhập 536x44, nút 536x48, H1 30,4px.
 - Điện thoại: container đệm 16px, lưới sản phẩm 2 cột (như mẫu), 3 ô thông tin cỡ nhỏ lại, bỏ chữ "biểu mẫu bên cạnh" (mobile form nằm dưới) → "biểu mẫu nhận tư vấn". Đo tự động lại 6 trang: không tràn ngang, không ảnh lỗi; chỉ còn chữ 11,2–12px ở thẻ sản phẩm (giống mẫu) và vài báo động giả do nền gradient.
 - Không chạy lại gen.py/gen2.py sau bước này (sẽ ghi đè các chỉnh tay); sửa trực tiếp file HTML/CSS.
+
+## 2026-11-30 — Banner Trà thảo mộc
+- Anh Minh gửi banner vuông "Trà thảo mộc" → làm ảnh chính của sản phẩm (thẻ trang chủ/Sản phẩm/mục "Sản phẩm khác" và ảnh đầu trang chi tiết). Ảnh chụp cũ giữ làm ảnh nhỏ thứ 4.
+- Quy cách: nhãn hộp trên ảnh ghi 90 g (3,0 g × 30 gói) → cập nhật "Hộp 30 gói × 3 g (90 g)" (chưa đối chiếu với bao bì thật).
+- Banner có 3 câu quảng cáo ("Hỗ trợ thanh lọc cơ thể tự nhiên", "Giúp nhẹ bụng, dễ chịu hơn", "Không chất bảo quản") — nên rà theo R-005 và đối chiếu thành phần thật trước khi dùng công khai.
