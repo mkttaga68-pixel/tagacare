@@ -492,3 +492,5 @@ tags:
 - Đo web mẫu (trang chủ 1300px): các khối cách nhau 16px rồi 28px; hero 439px; khối sản phẩm 400px; dải niềm tin 107px.
 - Đã sửa: đệm khối 14px (khoảng cách ≈28px như mẫu), hero giảm từ 558px còn khoảng 460px (ảnh Trà Giang khung vuông), dải CTA 40px, lưới sản phẩm tự giãn đủ hàng khi chỉ có 3 thẻ (thẻ ~377px thay vì 280px). Trang chủ cao 4121px (trước 4640px). Hero + 4 thẻ niềm tin giờ nằm trọn trong màn hình đầu.
 - Đánh đổi: thẻ sản phẩm rộng hơn mẫu (377 so với 280) khi có ít sản phẩm; khi thêm sản phẩm thứ 4 trở đi sẽ về 4 cột đúng cỡ mẫu.
+
+- 2026-11-30: Banner Trà thảo mộc đổi sang tên file mới tra-thao-moc-banner.jpg (tên cũ tra-thao-moc-1.jpg bị trình duyệt anh giữ bản cache nên không thấy ảnh mới). Quy ước: khi thay ảnh, đổi tên file hoặc thêm ?v=.
