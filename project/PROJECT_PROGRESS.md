@@ -72,11 +72,23 @@ hệ thương hiệu Nguyễn Trà Giang/ASLAN GLOBAL/TAGA). Xem `decisions.md`.
 - Anh Minh xác nhận "ổn, giữ nguyên" nội dung trang giới thiệu mới (2026-11-30) → REQ-002
   chuyển trạng thái **đã nghiệm thu**.
 
+## Cập nhật 2026-11-30 (phiên tiếp — gỡ Quà tặng, blog theo sản phẩm, đổi màu, thêm REQ-011)
+- DEC-007: gỡ "Quà tặng" khỏi menu/footer (file giữ nguyên); chuyển toàn bộ danh mục/demo blog
+  + chip trang chủ + lựa chọn form từ chủ đề sức khỏe chung sang xoay quanh sản phẩm.
+- DEC-008: đổi màu chủ đạo từ cam đất (placeholder) sang xanh lá đậm `#174C37`/`#7BA68B` —
+  xác minh khớp màu thật trên nguyentragiang.vn (`#00652E`). Đồng bộ toàn bộ CSS, đã rà soát
+  thẩm mỹ qua browser (desktop + mobile, nhiều trang).
+- REQ-011 (mới): trang `site/cau-chuyen-khach-hang.html` — phát hiện đây là trang đã yêu cầu
+  trong CLAUDE.md nhưng chưa từng được tạo REQ/triển khai ở backlog gốc. Đã lập trình bản
+  demo (3 câu chuyện, khung video, disclaimer) + khối rút gọn trên trang chủ + link menu toàn
+  site. Đã kiểm thử hiển thị, chưa nghiệm thu (chờ câu chuyện thật có đồng ý khách hàng).
+
 ## Công việc ưu tiên tiếp theo (tối đa 5)
 1. Cung cấp dữ liệu sản phẩm thật (tên, giá, công dụng, giấy công bố) để thay demo (REQ-004).
 2. Cung cấp tên pháp nhân/đơn vị chịu trách nhiệm thật (thay cho ASLAN GLOBAL/TAGA theo
    DEC-006) cho trang chính sách/liên hệ (REQ-008, REQ-009).
-3. Câu chuyện khách hàng thật (nếu có) + tài liệu chất lượng (ảnh giấy tờ/PDF) cho REQ-007.
-4. Khi có đủ dữ liệu: viết nội dung blog thật, rồi lên kế hoạch backend lưu lead (chuyển sang
+3. Câu chuyện khách hàng thật, kèm sự đồng ý rõ ràng (REQ-011) + tài liệu chất lượng (ảnh giấy
+   tờ/PDF) cho REQ-007.
+4. Quyết định REQ-005 (Quà tặng): bỏ hẳn hay làm lại sau.
+5. Khi có đủ dữ liệu: viết nội dung blog thật, rồi lên kế hoạch backend lưu lead (chuyển sang
    Giai đoạn 2).
-5. Quyết định có commit git các thay đổi bộ não + nội dung hiện tại hay chưa.

@@ -35,3 +35,16 @@ Phần 13 bước 5 master prompt — kiểm tra theo phạm vi thay đổi:
 
 Không đánh dấu "đã kiểm thử" trong `PROJECT_PROGRESS.md` nếu chưa thực hiện bước tương ứng ở
 trên.
+
+## Kết quả kiểm thử thực tế — phiên tiếp (2026-11-30)
+- ✅ Rà soát link nội bộ toàn bộ `site/` (script kiểm tra tự động) — không phát hiện link
+  hỏng.
+- ✅ Form lead trên trang Liên hệ (`lien-he.html`) — submit hợp lệ, hiện thông báo thành công
+  demo đúng như trang chủ.
+- ✅ Sau khi đổi màu chủ đạo (DEC-008): kiểm tra lại trang chủ, sản phẩm, blog, bài viết demo
+  qua browser pane (desktop + mobile) — không còn sót màu cũ, độ tương phản nút/chữ ổn.
+- ✅ Nav 7 mục (thêm "Câu chuyện khách hàng"): kiểm tra mobile (menu hamburger mở đủ 7 mục) và
+  desktop 1200px (hiển thị 1 dòng, không tràn).
+- ✅ Trang mới `cau-chuyen-khach-hang.html` load đúng, demo-banner hiển thị, không lỗi console.
+- ⚠️ Vẫn chưa kiểm thử: thiết bị di động thật, trình duyệt khác ngoài Claude Browser, SEO/
+  schema, màn hình rất nhỏ/rất lớn.

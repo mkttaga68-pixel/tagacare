@@ -53,6 +53,31 @@ từ site cũ
 - Trạng thái: **đã phê duyệt**. Tác động: gỡ ghi chú "P2 chờ quyết" cuối `backlog.md`;
   không tạo REQ cho hạng mục này.
 
+## DEC-008 — Màu chủ đạo chốt theo thương hiệu thật: xanh lá đậm (không phải cam đất)
+- Ngày: 2026-11-30. Nội dung: thay `--color-primary` từ cam đất `#c8793a` (placeholder tạm)
+  sang xanh lá đậm `#174C37` + phụ `#7BA68B`, khớp màu đã ghi sẵn trong CLAUDE.md mục 3.2 VÀ
+  khớp màu thật đo được trực tiếp trên nguyentragiang.vn (`rgb(0,101,46)` = `#00652E`, dùng
+  nhất quán ở logo/header/icon). Đồng bộ luôn: nút, thẻ sản phẩm, disclaimer, footer (chuyển
+  từ nền nâu-đen sang xanh lá đậm-đen).
+- Lý do: anh Minh yêu cầu màu chủ đạo giống nguyentragiang.vn; xác minh thực tế qua browser +
+  inspect CSS trước khi đổi (không đoán màu).
+- Người phê duyệt: anh Nguyễn Hữu Quang Minh.
+- Trạng thái: **đã phê duyệt**. Tác động: sửa `site/assets/css/style.css` (biến màu + các
+  chỗ hard-code cam: gradient ảnh sản phẩm, hover outline, footer, disclaimer).
+
+## DEC-007 — Gỡ "Quà tặng" khỏi menu; nội dung blog chỉ xoay quanh sản phẩm
+- Ngày: 2026-11-30. Nội dung: (1) Gỡ mục "Quà tặng" khỏi menu điều hướng và footer trên toàn
+  bộ site (REQ-005 tạm ẩn khỏi menu, file vẫn giữ nguyên). (2) Bài viết blog/cẩm nang **chỉ
+  xoay quanh sản phẩm** (thành phần, công dụng, cách dùng, hỏi đáp sản phẩm) — KHÔNG làm nội
+  dung chia sẻ kiến thức sức khỏe chung chung theo cấu trúc "Cẩm nang 10 chuyên đề bệnh" của
+  site cũ.
+- Lý do: anh Minh quyết định thu hẹp phạm vi nội dung MVP, tập trung vào sản phẩm.
+- Người phê duyệt: anh Nguyễn Hữu Quang Minh.
+- Trạng thái: **đã phê duyệt**. Tác động: cập nhật `backlog.md` REQ-003 (danh mục mới: Chất
+  xơ, Trà detox, Nội tiết nữ, Combo sản phẩm, Dinh dưỡng & sức khỏe khác, Hỏi đáp sản phẩm)
+  và REQ-005 (tạm ẩn); đã sửa `site/index.html`, `site/lien-he.html`, `site/blog/index.html`,
+  `site/blog/bai-viet-demo-1.html` và gỡ link quà tặng khỏi toàn bộ trang liên quan.
+
 ## DEC-006 — Nguyễn Trà Giang KHÔNG liên quan ASLAN GLOBAL/"TAGA", cần tách bạch
 - Ngày: 2026-11-30. Nội dung: thương hiệu cá nhân Nguyễn Trà Giang không liên quan trực
   tiếp đến ASLAN GLOBAL/nhóm "TAGA" (domain email liên hệ trên site cũ). Website mới
@@ -62,3 +87,6 @@ từ site cũ
 - Trạng thái: **đã phê duyệt**. Tác động: R-004 (risk-register.md) coi là đã giảm thiểu;
   khi viết nội dung trang chính sách/liên hệ (REQ-008, REQ-009) cần hỏi anh Minh tên pháp
   nhân/đơn vị chịu trách nhiệm thật để thay cho placeholder, không dùng "ASLAN GLOBAL"/"TAGA".
+  Đã rà soát thực tế và gỡ bỏ email `tagagroup@nguyentragiang.vn` khỏi footer
+  `site/index.html` (domain chứa "taga") theo lựa chọn của anh Minh (2026-11-30) — hiện site
+  chỉ còn Hotline/Zalo/Messenger làm kênh liên hệ hiển thị.
