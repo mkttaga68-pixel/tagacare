@@ -532,3 +532,5 @@ tags:
 - 2026-12-01: Trang Liên hệ làm lại theo mẫu anh Minh: ảnh KOL (kol-lien-he.jpg) bên trái; tiêu đề 'Anh chị còn băn khoăn điều gì về sản phẩm?'; 4 điểm có icon (giải đáp, hướng dẫn, hỗ trợ chọn, giải đáp thắc mắc); form có ô họ tên, SĐT/Zalo, chọn nội dung, nút 'Để Trà Giang tư vấn cho tôi'; cột phải 3 bước tư vấn + 4 kênh liên hệ (gọi, Zalo, Messenger, YouTube). Biểu mẫu vẫn chưa nối nơi lưu dữ liệu.
 
 - 2026-12-01: Cân đối lại trang Liên hệ: máy tính — ảnh KOL 372x360 thẳng hàng khối chữ, 2 cột dưới (form / bước tư vấn + kênh liên hệ) cao bằng nhau 538px; máy tính bảng (768px) và điện thoại xếp 1 cột, ảnh ngang 4:3, 4 điểm hỗ trợ xếp 4 cột / 2x2; sửa lỗi form tràn lề phải trên điện thoại (cột lưới thiếu min-width:0).
+
+- 2026-12-01: Liên hệ — (1) bỏ ô 'Website' lộ ra trong biểu mẫu (là ô bẫy chống spam, CSS ẩn chỉ áp trong .pd-form; nay ẩn toàn site bằng .hp); (2) cân chiều cao: ảnh KOL 340x360 = khối chữ 360, form = cột phải 536; (3) phong cách sang trọng: đường viền vàng quanh ảnh, gạch vàng dưới tiêu đề, viền vàng mảnh trên thẻ form/bước, nút xanh đậm viền vàng, hero nền ngà + ánh vàng/xanh nhạt.

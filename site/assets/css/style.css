@@ -1018,3 +1018,38 @@ main > section:last-child { padding-bottom: 44px; }
 @media (min-width: 900px) { .lh-body-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .lh-body-grid > *, .lh-hero-grid > * { min-width: 0; }
 .lh-in select, .lh-in input { width: 100%; }
+
+/* ô bẫy chống spam: luôn ẩn trên mọi biểu mẫu (trước đây chỉ ẩn trong .pd-form nên trang Liên hệ hiện chữ "Website") */
+.hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; overflow: hidden; pointer-events: none; }
+
+/* ===== Liên hệ: cân chiều cao ảnh = khối chữ, phong cách sang trọng (xanh đậm + vàng) ===== */
+.lh-hero { padding: 6px 0 26px; background: radial-gradient(800px 360px at 100% -10%, #e4efe8 0%, rgba(228,239,232,0) 62%), radial-gradient(520px 300px at 0% 100%, #f3ecd9 0%, rgba(243,236,217,0) 70%), #fbfaf7; }
+.lh-hero-grid { align-items: stretch; }
+@media (min-width: 900px) { .lh-hero-grid { grid-template-columns: 340px minmax(0, 1fr); gap: 44px; } }
+.lh-photo { aspect-ratio: auto; max-height: none; height: auto; min-height: 380px; border-radius: 22px; box-shadow: 0 18px 40px rgba(15,53,38,.18); outline: 1px solid rgba(198,160,74,.55); outline-offset: 6px; }
+.lh-photo img { height: 100%; object-position: center 16%; }
+@media (max-width: 899px) { .lh-photo { min-height: 0; aspect-ratio: 4 / 3; max-width: 520px; margin: 0 auto; outline-offset: 5px; } }
+.lh-copy { display: flex; flex-direction: column; justify-content: center; padding: 10px 0; }
+.lh-tag { align-self: flex-start; background: #fff; border: 1px solid #d8bd7a; color: #174c37; box-shadow: 0 2px 8px rgba(198,160,74,.15); }
+.lh-copy h1 { font-size: 1.9rem; letter-spacing: -.01em; margin: 14px 0 10px; position: relative; padding-bottom: 14px; }
+@media (min-width: 900px) { .lh-copy h1 { font-size: 2.5rem; line-height: 1.2; } }
+.lh-copy h1::after { content: ""; position: absolute; left: 0; bottom: 0; width: 64px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #c9a24b, #e4c883); }
+.lh-sub { font-size: 1.1rem; margin: 6px 0 24px; }
+.lh-points { gap: 18px 20px; }
+@media (min-width: 760px) { .lh-points { text-align: left; } .lh-pt { align-items: flex-start; } }
+.lh-pi { width: 60px; height: 60px; border-radius: 18px; background: linear-gradient(145deg, #eaf4ee, #dcebe2); box-shadow: inset 0 0 0 1px rgba(198,160,74,.35); }
+.lh-pt b { font-size: 1rem; }
+.lh-pt small { font-size: .9rem; }
+
+.lh-form, .lh-steps, .lh-channels { border-radius: 20px; border: 1px solid #e6ece8; box-shadow: 0 10px 30px rgba(15,53,38,.08); position: relative; }
+.lh-form::before, .lh-steps::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, #c9a24b, #e4c883, #c9a24b); }
+.lh-fhead h2, .lh-shead h2 { letter-spacing: -.005em; }
+.lh-in { border-radius: 12px; background: #fcfdfc; }
+.lh-submit { background: linear-gradient(180deg, #1f6b44, #123f2d); border: 1px solid #c9a24b; border-radius: 14px; box-shadow: 0 8px 20px rgba(15,53,38,.28); letter-spacing: .04em; }
+.lh-steps .n { background: linear-gradient(145deg, #2e7d4f, #174c37); box-shadow: 0 0 0 3px #e4efe8; }
+.lh-ch { border-radius: 14px; }
+/* ảnh không còn quyết định chiều cao hàng: ảnh lấp đầy đúng bằng chiều cao khối chữ */
+.lh-photo { position: relative; min-height: 360px; }
+.lh-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
+.lh-copy { padding: 22px 0; }
+@media (max-width: 899px) { .lh-photo { min-height: 0; aspect-ratio: 4 / 3; } }
