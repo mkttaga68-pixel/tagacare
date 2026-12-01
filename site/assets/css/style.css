@@ -1059,10 +1059,8 @@ main > section:last-child { padding-bottom: 44px; }
 .psec-body .card-grid.cols-4 > .post-card:nth-child(n+9) { display: none; }
 
 /* Giấy tờ công bố: chỉ xem, không bấm, không tải */
-.doc-stack { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 12px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-@media (min-width: 768px) { .doc-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.doc-view { width: 100%; aspect-ratio: 1054 / 1492; background-size: 100% 100%; background-repeat: no-repeat; border: 1px solid var(--color-border); border-radius: 8px; background-color: #fff; pointer-events: none; }
-.doc-stack { pointer-events: auto; }
+.doc-stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 150px)); gap: 12px; margin-top: 12px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.doc-view { width: 100%; aspect-ratio: 1054 / 1492; background-size: 100% 100%; background-repeat: no-repeat; border: 1px solid var(--color-border); border-radius: 6px; background-color: #fff; pointer-events: none; }
 .pd-tile .tp .doc-thumb { position: absolute; inset: 0; background-size: cover; background-position: center top; background-repeat: no-repeat; }
 
 /* Danh sách sản phẩm: 4 sản phẩm mỗi hàng trên máy tính */
