@@ -1252,3 +1252,6 @@ button, input, select, textarea { font-family: inherit; }
 .si-title { margin: 0; font-size: 1rem; line-height: 1.4; font-weight: 500; color: #1f2a24; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .side-sec .side-more { margin-top: 14px; }
 .article-side { gap: 30px; }
+/* Ảnh nhỏ ở cột phải: đúng tỉ lệ ảnh gốc, không bị cắt mất chữ trên thumbnail */
+.side-item .video-embed { width: 128px; min-width: 128px; height: 72px; }
+.side-item .si-thumb { width: 128px; min-width: 128px; height: auto; aspect-ratio: 1734 / 908; object-fit: contain; background: #eef2ef; }
