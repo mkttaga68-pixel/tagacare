@@ -1053,3 +1053,7 @@ main > section:last-child { padding-bottom: 44px; }
 .lh-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
 .lh-copy { padding: 22px 0; }
 @media (max-width: 899px) { .lh-photo { min-height: 0; aspect-ratio: 4 / 3; } }
+
+/* Trang chủ: khối bài viết 4 cột/dòng, tối đa 2 dòng (8 bài) */
+@media (min-width: 640px) and (max-width: 899px) { .card-grid.cols-4 { grid-template-columns: 1fr 1fr; } }
+.psec-body .card-grid.cols-4 > .post-card:nth-child(n+9) { display: none; }

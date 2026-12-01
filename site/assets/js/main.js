@@ -16,6 +16,8 @@ document.addEventListener("DOMContentLoaded", function () {
     ["san-pham/tra-thao-moc.html", "Trà thảo mộc Trà Giang (túi lọc)", "trà thảo mộc lá sen phan tả diệp tối"],
     ["san-pham/jumstart.html", "Nước uống thảo mộc hỗn hợp JUMSTART", "jumstart nước uống hồng sâm bứa"],
     ["blog/bot-nua-chen-com-can-van-dung-yen.html", "Bớt nửa chén cơm, đi bộ thêm nửa tiếng mà cân vẫn đứng yên", "combo chất xơ trà thảo mộc giảm cân mỡ cơ ruột"],
+    ["blog/huong-dan-su-dung-combo-tra-giang.html", "Hướng dẫn sử dụng chi tiết bộ 3 thải độc và hỗ trợ vóc dáng", "combo hướng dẫn cách dùng pha jumstart g-fiber trà thảo mộc túi lọc"],
+    ["blog/san-pham-co-an-toan-co-tac-dung-phu-khong.html", "Sản phẩm Trà Giang có an toàn không, cơ chế ra sao?", "an toàn tác dụng phụ thuốc giảm cân trôi nổi đi ngoài cơ chế bác sĩ"],
     ["blog/la-sen-va-tra-thao-moc.html", "Bí quyết nhẹ bụng từ lá sen sau bữa tối", "lá sen trà thảo mộc bữa tối giảm cân"],
     ["blog/chat-xo-yen-mach-va-vo-hat-ma-de.html", "Bổ sung chất xơ cho người bận rộn: yến mạch và vỏ hạt mã đề", "chất xơ yến mạch mã đề fiber"],
     ["san-pham.html", "Sản phẩm", "bột rau xanh g-fiber trà thảo mộc nước uống jumstart combo"],

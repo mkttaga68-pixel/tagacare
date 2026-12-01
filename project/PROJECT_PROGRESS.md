@@ -92,3 +92,17 @@ hệ thương hiệu Nguyễn Trà Giang/ASLAN GLOBAL/TAGA). Xem `decisions.md`.
 4. Quyết định REQ-005 (Quà tặng): bỏ hẳn hay làm lại sau.
 5. Khi có đủ dữ liệu: viết nội dung blog thật, rồi lên kế hoạch backend lưu lead (chuyển sang
    Giai đoạn 2).
+
+## Cập nhật 2026-12-01 — Bài blog "An toàn / tác dụng phụ" từ câu hỏi khách hàng
+- Anh Minh đưa sheet "Các câu hỏi của khách hàng" (~480 câu, 05/09–30/11) vào `raw/`; AI phân nhóm và đề xuất danh sách bài blog theo mức độ lặp lại.
+- Viết bài đầu tiên: `site/blog/san-pham-co-an-toan-co-tac-dung-phu-khong.html`, bám lời thoại video quảng cáo (phiên âm bằng Whisper từ 7/10 video: 1, 2, 6, 7, 9, QC 2 Final, QC 3 Final) + 3 file thông tin sản phẩm. Đã thêm vào `blog/index.html` và chỉ mục tìm kiếm `main.js`. Đã xem trên browser, không lỗi console.
+- Chưa nghiệm thu. Cần anh Minh duyệt các điểm: (1) nhận định phan tả diệp "kích thích nhu động ruột nên đi vệ sinh nhiều hơn là dự kiến"; (2) hai cách pha trà khác nhau (nhãn: hãm 15–20 phút; video: nấu 1–2 phút rồi ngâm ~20 phút); (3) các lời khuyên "hỏi bác sĩ" cho nhóm bệnh lý.
+- Cố ý KHÔNG đưa vào bài các tuyên bố trong video như "thải cặn bã đen hôi", "độc tố thấm ngược", "nguy cơ đột quỵ" vì không có tài liệu chứng minh.
+- (2026-12-01, cập nhật) Anh Minh gửi bản nội dung thay thế → bài `san-pham-co-an-toan-co-tac-dung-phu-khong.html` đã thay bằng bản anh cung cấp ("Sợ nhất là mua phải thuốc giảm cân trôi nổi…") + 2 ảnh minh họa (`an-toan-uong-nuoc-xanh.jpg`, `an-toan-pha-goi-chat-xo.jpg`); ảnh bài này cũng dùng làm thumbnail ở blog. Bản tự soạn trước đó (nhận định phan tả diệp, 2 cách pha trà) không còn dùng. Chưa nghiệm thu.
+
+## Cập nhật 2026-12-01 — Trang chủ 4 bài/dòng + bài hướng dẫn dùng combo
+- Trang chủ, khối "Kiến thức hữu ích": lưới 4 cột/dòng, tối đa 2 dòng (8 bài); hiện có 5 bài.
+- Bài mới `site/blog/huong-dan-su-dung-combo-tra-giang.html`, dựa trên phụ đề video YouTube ODadbVvEkO4 (anh Minh gửi link). Đã thêm vào blog, trang chủ, tìm kiếm. Chưa nghiệm thu.
+- Điểm cần anh Minh xác nhận: (1) video hướng dẫn pha JUMSTART với 150 ml nước, còn trang sản phẩm ghi "mở ra là uống"; (2) "2 gói JUMSTART khi ăn tiệc" lấy theo lời Giang trong video; (3) gói muối thải độc (muối đắng) không có tài liệu/số tự công bố trong raw → bài chỉ nhắc nhắn Zalo, không đưa liều pha; (4) số bữa dùng JUMSTART mỗi ngày video không nói rõ.
+- Không đưa vào bài: "hủy mỡ", "cản hấp thụ chất béo", "giảm bền vững không tăng lại", mô tả mùi/chất nhầy khi đi vệ sinh.
+- (2026-12-01, cập nhật) Bài hướng dẫn combo đã thay bằng bản anh Minh cung cấp ("Hướng dẫn sử dụng chi tiết bộ 3 thải độc & hỗ trợ vóc dáng cùng Trà Giang") và đã commit. Bản này gọi sản phẩm là "Body Jumpstart", pha 150 ml (khác trang sản phẩm "mở ra là uống") và có câu "hỗ trợ hạn chế hấp thu chất béo" của anh; chưa có tài liệu xác nhận. Website chạy local, repo chưa có remote nên chưa triển khai lên hosting.
