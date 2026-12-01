@@ -100,3 +100,10 @@ từ site cũ
   Farm Organic, số 12/2026) không còn hiện trên web. Ảnh giấy tờ G-Fiber trên trang sản phẩm
   chỉ là ảnh nhỏ, không đọc được, không bấm/tải. Cần rà lại pháp lý quảng cáo thực phẩm nếu
   sau này triển khai thật (nhãn hộp vẫn phải ghi đầy đủ).
+
+## DEC-010 — Giai đoạn 2: giữ web tĩnh + thêm Decap CMS (hướng B)
+- Ngày: 2026-12-01. Nội dung: anh Minh chọn hướng B (giữ giao diện web tĩnh hiện có, thêm Decap CMS để sửa bài blog, sản phẩm, ảnh), không chuyển sang WordPress, không tự viết backend.
+- Người phê duyệt: anh Nguyễn Hữu Quang Minh. Trạng thái: **đã phê duyệt**.
+- Cách làm: nội dung nằm ở `site/content/` (blog: Markdown; sản phẩm: JSON). Decap CMS tại `site/admin/` sửa các file đó. Script `scripts/build.js` (Node, thư viện `marked`) ghi nội dung vào đúng vùng đánh dấu `<!--CMS:...-->` trong HTML hiện có, nên **giao diện và phần còn lại của trang không bị viết lại**.
+- Thay đổi so với DEC-004: website nay CÓ bước dựng (`npm run build`) cho phần nội dung do CMS quản lý. Trang web chạy ra vẫn là HTML tĩnh thuần, không cần máy chủ.
+- Giới hạn đã biết: (1) chạy cục bộ dùng `decap-server` (sửa trực tiếp file trong máy anh); (2) để nhiều người sửa trực tuyến cần repo GitHub (hiện chưa có remote) + hosting có đăng nhập (Netlify/Cloudflare Pages...), việc này CHƯA làm; (3) sản phẩm: giai đoạn đầu chỉ sửa được tên, nhãn, tóm tắt, giá, bộ ảnh; các mục chi tiết dài (thành phần, FAQ...) chưa đưa vào CMS.

@@ -38,3 +38,9 @@ khai chính thức.
 Chưa đủ dữ liệu (công nghệ chọn, nhân lực, nội dung thật có sẵn bao nhiêu) để ước lượng thời
 gian cụ thể — sẽ cập nhật khi anh Minh phê duyệt công nghệ/stack và phạm vi MVP chi tiết (xem
 `decisions.md` mục đang chờ phê duyệt).
+
+## Kế hoạch chi tiết Giai đoạn 2 (DEC-010, Decap CMS)
+- **2.1 (làm 2026-12-01)** Tách nội dung ra file dữ liệu + script dựng + Decap CMS cục bộ: sửa bài blog (12 bài), sản phẩm (4, các trường chính), ảnh (thư viện media).
+- **2.2** Đưa thêm vào CMS: các mục chi tiết sản phẩm (thành phần/cách dùng/FAQ), câu chuyện khách hàng/video, trang giới thiệu, chính sách.
+- **2.3** Lưu lead thật (Google Sheet/CRM) + hiển thị trong trang quản trị (cần anh chọn nơi lưu).
+- **2.4** Triển khai trực tuyến: tạo repo GitHub, hosting có đăng nhập cho CMS, phân quyền người dùng.

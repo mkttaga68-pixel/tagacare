@@ -119,3 +119,17 @@ hệ thương hiệu Nguyễn Trà Giang/ASLAN GLOBAL/TAGA). Xem `decisions.md`.
 - Anh Minh đưa PDF giấy tờ vào `raw/giấy tờ jumstar/` (bản tự công bố 12 trang + kiểm nghiệm 4 trang) và `raw/giấy tờ trà thảo mộc/` (bản tự công bố 19 trang + kiểm nghiệm 2 trang + 1 ảnh phiếu kiểm nghiệm Việt Tín). Đã chuyển từng trang sang JPG (`site/assets/img/san-pham/giay-to/jumstart-01..16.jpg`, `tra-thao-moc-01..22.jpg`) và gắn vào 2 trang sản phẩm giống G-Fiber: ô "Giấy tờ công bố" + mục "Giấy tờ công bố và kiểm nghiệm" (chỉ xem, không phóng to, không tải).
 - **Lưu ý DEC-009:** các giấy tờ này in rõ tên công ty (NATURAL FARM ORGANIC), số tự công bố và dấu mộc, trong khi DEC-009 yêu cầu website không hiển thị các thông tin đó. Cần anh Minh xác nhận có để công khai giấy tờ nguyên bản không.
 - Sửa lỗi: logo thương hiệu mới chỉ thay ở 19/29 trang; đã thay nốt 10 trang con (san-pham/, chinh-sach/) và thêm favicon cho toàn bộ.
+
+## Cập nhật 2026-12-01 — Giai đoạn 2.1: Decap CMS (DEC-010)
+- Anh Minh chọn hướng B (DEC-010). Đã làm: `site/content/blog/*.md` (10 bài) + `site/content/san-pham/*.json` (4 sản phẩm); `scripts/build.js` ghi nội dung vào đúng vùng đánh dấu `<!--CMS:...-->` trong HTML hiện có; `site/admin/` (Decap CMS, tiếng Việt, `config.yml`); `npm run dev` chạy web 8088 + máy chủ Decap 8081 + tự dựng lại khi lưu. Trang tổng quan cũ chuyển sang `site/admin/tong-quan.html`. Hướng dẫn: `production/tai-lieu/huong-dan-quan-tri-cms.md`.
+- Đã kiểm thử thực tế: mở CMS, sửa tiêu đề 1 bài → file .md đổi → HTML dựng lại đúng → trả lại bản gốc; nội dung/ảnh trong bài giữ nguyên sau khi CMS lưu; trình sửa sản phẩm mở được. So sánh chữ hiển thị 10 bài và 4 sản phẩm với bản cũ: giống nhau, trừ khối "Bài viết liên quan" nay tự chọn (cùng nhóm trước, tối đa 6) và tiêu đề tìm kiếm/thẻ dùng tên thẻ.
+- **Chưa kiểm thử:** tạo bài mới + upload ảnh qua CMS, xóa bài, chỉnh ảnh phụ sản phẩm, bật dùng trên mobile. Chưa nghiệm thu.
+- **Chưa làm:** sửa thành phần/cách dùng/FAQ sản phẩm, trang giới thiệu, chính sách, video khách hàng (2.2); lưu lead (2.3); đưa online + đăng nhập + phân quyền (2.4, cần repo GitHub và hosting).
+- Lưu ý: bài `bai-viet-demo-1.html` (cấu trúc cũ) không đưa vào CMS. Trong lúc làm có thay đổi chưa commit ở file khác (giấy tờ sản phẩm, logo...) do tiến trình khác — không đụng tới.
+
+## Cập nhật 2026-12-01 — Trang Kết quả, menu Video, font, FAQ
+- Thêm trang `site/ket-qua.html` (menu "Kết quả") theo bố cục trang mẫu tranthuytien.net/results: hero + thẻ nổi bật, 9 câu chuyện xen kẽ trái/phải, 3 ý mục tiêu, kêu gọi tư vấn. Dùng 10 ảnh trước/sau trong `raw/hình trước sau/` (đã nén, bỏ metadata, chat Zalo đã cắt bỏ phần tên người nhận) → `site/assets/img/ket-qua/`.
+- **Lời kể chỉ mô tả những gì thấy trong ảnh/tin nhắn** (số đo ghi trên ảnh, ngày ghi trên ảnh, câu chat nguyên văn). KHÔNG bịa tên, tuổi, nơi ở, số kg, thời gian dùng, tên sản phẩm. Khi khách đồng ý, anh Minh bổ sung vào `ket-qua.html` (có ghi chú trong mã).
+- Đổi tên mục "Câu chuyện khách hàng" → "Video" ở menu, chân trang, dải trên cùng, tiêu đề (đường dẫn `cau-chuyen-khach-hang.html` giữ nguyên để không gãy liên kết).
+- Menu 9 mục không vừa trên màn hình 860–1099px nên chuyển sang menu ba gạch cho tới 1100px.
+- Đổi font toàn web sang Be Vietnam Pro (lưu cục bộ `site/assets/fonts/`); thêm mục "Câu hỏi khách hàng hỏi nhiều nhất" (8 câu) ở trang chủ từ sheet câu hỏi khách.

@@ -29,7 +29,8 @@ document.addEventListener("DOMContentLoaded", function () {
     ["blog/chat-xo-yen-mach-va-vo-hat-ma-de.html","Bí quyết bổ sung chất xơ cho người bận rộn: thói quen 30 giây mỗi sáng","chất xơ yến mạch mã đề fiber"],
     // CMS:SEARCH-END
     ["san-pham.html", "Sản phẩm", "bột rau xanh g-fiber trà thảo mộc nước uống jumstart combo"],
-    ["cau-chuyen-khach-hang.html", "Câu chuyện khách hàng", "phản hồi feedback video khách hàng"],
+    ["cau-chuyen-khach-hang.html", "Video khách hàng", "phản hồi feedback câu chuyện video khách hàng"],
+    ["ket-qua.html", "Kết quả khách hàng", "kết quả trước sau hình ảnh khách hàng giảm cân vòng bụng câu chuyện"],
     ["gioi-thieu.html", "Nguyễn Trà Giang là ai", "giới thiệu trà giang"],
     ["chat-luong.html", "Thông tin chất lượng", "chất lượng nhãn thành phần cách dùng cảnh báo"],
     ["lien-he.html", "Liên hệ", "zalo hotline tư vấn"],
