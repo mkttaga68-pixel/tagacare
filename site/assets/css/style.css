@@ -1080,3 +1080,7 @@ main > section:last-child { padding-bottom: 44px; }
 .article-main .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 @media (min-width: 640px) { .article-main .related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 20px; } }
 .article-main .related-item h3 { font-size: .95rem; }
+
+/* Logo thương hiệu */
+.brand-logo { height: 58px; width: auto; display: block; }
+@media (min-width: 860px) { .brand-logo { height: 72px; } }
