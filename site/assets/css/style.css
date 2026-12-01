@@ -920,3 +920,5 @@ main > section:last-child { padding-bottom: 44px; }
 .hero-visual .hv-img { aspect-ratio: 1 / 1.02; }
 .hero-visual .hv-img img { object-position: center 22%; }
 .hv-badge.b1 { left: -22px; bottom: 28px; }
+/* Ảnh đại diện bài viết là banner ngang (~1,9:1): giữ đúng tỉ lệ để không bị cắt chữ ở mọi độ rộng */
+.post-card .post-thumb { height: auto; aspect-ratio: 1.9 / 1; object-fit: cover; }
