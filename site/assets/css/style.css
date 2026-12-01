@@ -1082,5 +1082,6 @@ main > section:last-child { padding-bottom: 44px; }
 .article-main .related-item h3 { font-size: .95rem; }
 
 /* Logo thương hiệu */
-.brand-logo { height: 58px; width: auto; display: block; }
-@media (min-width: 860px) { .brand-logo { height: 72px; } }
+.brand-logo { height: 44px; width: auto; display: block; }
+@media (min-width: 860px) { .brand-logo { height: 52px; } }
+.brand:has(.brand-logo) { padding: 0; }
