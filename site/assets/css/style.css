@@ -1068,3 +1068,15 @@ main > section:last-child { padding-bottom: 44px; }
   .pgrid:not(.pd-others) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .pgrid:not(.pd-others) .pcard { max-width: none; }
 }
+
+/* ---- Bài viết liên quan: ảnh đầy cột, tỉ lệ đồng đều, nhãn dạng viên thuốc, các ô cao bằng nhau ---- */
+.article-main .related-item { display: flex; flex-direction: column; gap: 0; height: 100%; }
+.article-main .related-item .post-thumb { width: 100% !important; height: auto !important; aspect-ratio: 1.9 / 1; object-fit: cover; display: block; border-radius: 12px !important; margin-bottom: 12px !important; }
+.article-main .related-item .tag { align-self: flex-start; display: inline-block; font-size: .78rem; font-weight: 700; color: var(--color-accent); background: #eaf5ee; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+.article-main .related-item h3 { font-size: 1rem; line-height: 1.4; margin: 0; }
+.article-main .related-grid { gap: 22px; align-items: stretch; }
+
+/* Bài viết liên quan: 2 hàng, mỗi hàng 3 bài trên máy tính; 2 cột trên điện thoại */
+.article-main .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (min-width: 640px) { .article-main .related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 20px; } }
+.article-main .related-item h3 { font-size: .95rem; }

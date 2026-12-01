@@ -2,3 +2,10 @@
 node_modules/
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+
+# Media nguồn thô dung lượng lớn (video/ảnh gốc) — không đưa lên GitHub (giới hạn 100MB/file)
+raw/*.mp4
+raw/*.png
+raw/*.jpg
+raw/*.jpeg
+raw/slim/
