@@ -906,3 +906,17 @@ main > section:last-child { padding-bottom: 44px; }
 @media (min-width: 900px) { .cc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cc-grid[hidden] { display: none; }
 .cc-group .btn-see-more { margin: 18px auto 0; }
+
+/* ===== Hero trang chủ theo mẫu anh Minh gửi: danh sách 4 ý có dấu tích + nút vàng + ảnh vuông bo góc ===== */
+.hero-home .hero-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.hero-home .hero-list li { position: relative; padding-left: 34px; font-size: 1rem; line-height: 1.55; color: #22302a; }
+.hero-home .hero-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: #2e9e5b; color: #fff; font-size: .8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.hero-home .hero-list b { color: #173f2c; font-weight: 800; }
+.hero-home .cta-row { margin: 20px 0 0; }
+.btn-gold-grad { background: linear-gradient(180deg, #d6b25e, #bd9640); box-shadow: 0 2px 6px rgba(160,120,40,.25); }
+.btn-gold-grad:hover { background: linear-gradient(180deg, #dcba68, #c49d46); }
+.hero-home h1 { font-size: 1.75rem; }
+@media (min-width: 900px) { .hero-home h1 { font-size: 2.2rem; } .hero-home .hero-grid { grid-template-columns: 1.25fr .75fr; } }
+.hero-visual .hv-img { aspect-ratio: 1 / 1.02; }
+.hero-visual .hv-img img { object-position: center 22%; }
+.hv-badge.b1 { left: -22px; bottom: 28px; }
