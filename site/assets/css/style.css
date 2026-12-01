@@ -1267,3 +1267,40 @@ button, input, select, textarea { font-family: inherit; }
 /* Ảnh nhỏ ở cột phải: đúng tỉ lệ ảnh gốc, không bị cắt mất chữ trên thumbnail */
 .side-item .video-embed { width: 128px; min-width: 128px; height: 72px; }
 .side-item .si-thumb { width: 128px; min-width: 128px; height: auto; aspect-ratio: 1734 / 908; object-fit: contain; background: #eef2ef; }
+
+/* =====================================================================
+   ĐẦU TRANG & HERO TRÊN ĐIỆN THOẠI (đối chiếu với web mẫu, ảnh chụp iPhone)
+   Dải liên hệ nhỏ phía trên, nút tìm kiếm tròn cạnh logo, thanh menu xanh có
+   nút ba gạch + "Sản phẩm" + "Tư vấn qua Zalo", hero gọn hơn.
+   ===================================================================== */
+.search-toggle { display: none; }
+@media (max-width: 859px) {
+  /* dải trên cùng: chỉ giữ hotline và YouTube */
+  .top-strip { display: block; font-size: .85rem; }
+  .top-strip .container { padding-top: 7px; padding-bottom: 7px; }
+  .top-strip .ts-left > a, .top-strip .ts-right a:not([href*="youtube"]) { display: none; }
+  /* hàng logo + nút tìm kiếm */
+  .site-header .bar { flex-wrap: wrap; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+  .search-toggle { display: flex; align-items: center; justify-content: center; margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #e6f0ea; color: var(--color-primary); font-size: 1.1rem; cursor: pointer; }
+  .site-header .header-search { display: none; flex: 1 1 100%; max-width: none; order: 3; }
+  .site-header.search-open .header-search { display: block; }
+}
+@media (max-width: 1099px) {
+  .nav-bar .nav-mobile-bar { gap: 10px; justify-content: flex-start; padding-top: 10px; padding-bottom: 10px; }
+  .nav-mobile-bar .nav-toggle { flex: none; width: 46px; height: 46px; border: 0; border-radius: 12px; background: #f3dc94; color: #123b2a; font-size: 1.35rem; font-weight: 800; cursor: pointer; }
+  .nav-mobile-bar .nm-pill { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 16px; border-radius: 999px; background: #fbf3dc; color: #123b2a; font-weight: 700; font-size: .95rem; white-space: nowrap; border: 2px solid #f3dc94; text-decoration: none; }
+  .nav-mobile-bar .nm-zalo { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 46px; padding: 0 12px; border-radius: 999px; background: #d6a84f; color: #fff; font-weight: 700; font-size: .9rem; white-space: nowrap; text-decoration: none; }
+}
+@media (max-width: 359px) { .nav-mobile-bar .nm-pill { padding: 0 12px; font-size: .88rem; } .nav-mobile-bar .nm-zalo { font-size: .82rem; padding: 0 8px; } }
+@media (max-width: 859px) {
+  .hero-home .hero-card { padding: 22px 18px 26px; }
+  .hero-home h1 { font-size: 1.55rem; line-height: 1.27; margin-bottom: 12px; }
+  .hero-home .lead { font-size: 1rem; line-height: 1.65; color: #3d4a43; margin: 0 0 4px; }
+  .hero-home .cta-row { margin-top: 16px; gap: 10px; }
+  .hero-home .cta-row .btn { height: 48px; font-size: .95rem; border-radius: 12px; }
+}
+@media (max-width: 359px) {
+  .site-header .brand { min-width: 0; gap: 8px; }
+  .brand-logo { height: 38px; }
+  .brand-name { font-size: .95rem; padding-left: 8px; }
+}

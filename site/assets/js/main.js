@@ -96,7 +96,18 @@ document.addEventListener("DOMContentLoaded", function () {
   var nav = document.querySelector("nav.main-nav");
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
-      nav.classList.toggle("open");
+      var o = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", o ? "true" : "false");
+    });
+  }
+  // Nút tìm kiếm trên điện thoại: mở / đóng ô tìm kiếm dưới hàng logo
+  var st = document.querySelector(".search-toggle");
+  var hd = document.querySelector(".site-header");
+  if (st && hd) {
+    st.addEventListener("click", function () {
+      var o = hd.classList.toggle("search-open");
+      st.setAttribute("aria-expanded", o ? "true" : "false");
+      if (o) { var i = hd.querySelector(".header-search input"); if (i) i.focus(); }
     });
   }
 
