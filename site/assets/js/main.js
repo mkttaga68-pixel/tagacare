@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var INDEX = [
     ["san-pham/g-fiber-complex.html", "Bột hỗn hợp rau xanh G-Fiber Complex", "chất xơ inulin vỏ hạt mã đề rau xanh fiber"],
     ["san-pham/tra-thao-moc.html", "Trà thảo mộc Trà Giang (túi lọc)", "trà thảo mộc lá sen phan tả diệp tối"],
+    ["san-pham/combo-3-san-pham.html", "Combo 3 sản phẩm Trà Giang", "combo bộ ba g-fiber trà thảo mộc jumstart"],
     ["san-pham/jumstart.html", "Nước uống thảo mộc hỗn hợp JUMSTART", "jumstart nước uống hồng sâm bứa"],
     ["blog/bot-nua-chen-com-can-van-dung-yen.html", "Bớt nửa chén cơm, đi bộ thêm nửa tiếng mà cân vẫn đứng yên", "combo chất xơ trà thảo mộc giảm cân mỡ cơ ruột"],
     ["blog/huong-dan-su-dung-combo-tra-giang.html", "Hướng dẫn sử dụng chi tiết bộ 3 thải độc và hỗ trợ vóc dáng", "combo hướng dẫn cách dùng pha jumstart g-fiber trà thảo mộc túi lọc"],
