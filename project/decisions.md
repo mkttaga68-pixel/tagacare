@@ -90,3 +90,13 @@ từ site cũ
   Đã rà soát thực tế và gỡ bỏ email `tagagroup@nguyentragiang.vn` khỏi footer
   `site/index.html` (domain chứa "taga") theo lựa chọn của anh Minh (2026-11-30) — hiện site
   chỉ còn Hotline/Zalo/Messenger làm kênh liên hệ hiển thị.
+
+## DEC-009 — Website KHÔNG hiển thị xuất xứ, nguồn gốc, đơn vị chịu trách nhiệm, số tự công bố
+- Ngày: 2026-12-01. Nội dung: anh Minh yêu cầu tuyệt đối không để các thông tin xuất xứ, nguồn
+  gốc, đơn vị chịu trách nhiệm và số tự công bố lên website. Đã gỡ khỏi toàn bộ trang (trang
+  chủ, danh sách và chi tiết sản phẩm, Thông tin chất lượng, các bài viết, footer).
+- Người phê duyệt: anh Nguyễn Hữu Quang Minh. Trạng thái: **đã phê duyệt**.
+- Hệ quả: vấn đề lệch giữa giấy tờ G-Fiber (G-Healthy Care, số 19/2025) và nhãn hộp (Natural
+  Farm Organic, số 12/2026) không còn hiện trên web. Ảnh giấy tờ G-Fiber trên trang sản phẩm
+  chỉ là ảnh nhỏ, không đọc được, không bấm/tải. Cần rà lại pháp lý quảng cáo thực phẩm nếu
+  sau này triển khai thật (nhãn hộp vẫn phải ghi đầy đủ).

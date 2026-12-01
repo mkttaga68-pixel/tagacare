@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ["san-pham.html", "Sản phẩm", "bột rau xanh g-fiber trà thảo mộc nước uống jumstart combo"],
     ["cau-chuyen-khach-hang.html", "Câu chuyện khách hàng", "phản hồi feedback video khách hàng"],
     ["gioi-thieu.html", "Nguyễn Trà Giang là ai", "giới thiệu trà giang"],
-    ["chat-luong.html", "Thông tin chất lượng", "chất lượng công bố nhãn thành phần"],
+    ["chat-luong.html", "Thông tin chất lượng", "chất lượng nhãn thành phần cách dùng cảnh báo"],
     ["lien-he.html", "Liên hệ", "zalo hotline tư vấn"],
     ["blog/index.html", "Cẩm nang & Blog", "bài viết kiến thức"]
   ];
