@@ -133,6 +133,55 @@ document.addEventListener("DOMContentLoaded", function () {
     modal.classList.add("open");
   }
 
+
+  // ===== Xem giấy tờ công bố (lightbox có nút trước/sau) =====
+  (function () {
+    var tiles = document.querySelectorAll("[data-gallery]");
+    if (!tiles.length) return;
+    var groups = {};
+    tiles.forEach(function (t) {
+      var g = t.getAttribute("data-gallery");
+      var im = t.querySelector("img");
+      if (!groups[g]) groups[g] = [];
+      var idx = parseInt(t.getAttribute("data-index"), 10);
+      if (im && !isNaN(idx) && (t.classList.contains("doc-card"))) groups[g][idx] = { src: im.getAttribute("src"), cap: im.getAttribute("alt") || "" };
+    });
+    var box, imgEl, capEl, cntEl, cur = [], pos = 0;
+    function show() {
+      var it = cur[pos]; if (!it) return;
+      imgEl.src = it.src; imgEl.alt = it.cap; capEl.textContent = it.cap; cntEl.textContent = (pos + 1) + " / " + cur.length;
+    }
+    function build() {
+      box = document.createElement("div");
+      box.className = "img-lightbox";
+      box.innerHTML = '<button class="il-close" aria-label="Đóng">&times;</button><button class="il-nav il-prev" aria-label="Ảnh trước">&#8249;</button><figure><img alt="" /><figcaption><span class="il-cap"></span> <span class="il-cnt"></span></figcaption></figure><button class="il-nav il-next" aria-label="Ảnh sau">&#8250;</button>';
+      document.body.appendChild(box);
+      imgEl = box.querySelector("img"); capEl = box.querySelector(".il-cap"); cntEl = box.querySelector(".il-cnt");
+      var close = function () { box.classList.remove("open"); document.body.style.overflow = ""; };
+      var step = function (d) { pos = (pos + d + cur.length) % cur.length; show(); };
+      box.addEventListener("click", function (e) {
+        if (e.target === box || e.target.classList.contains("il-close")) close();
+        else if (e.target.classList.contains("il-prev")) step(-1);
+        else if (e.target.classList.contains("il-next")) step(1);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!box.classList.contains("open")) return;
+        if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1);
+      });
+    }
+    tiles.forEach(function (t) {
+      t.addEventListener("click", function () {
+        var g = groups[t.getAttribute("data-gallery")];
+        if (!g || !g.length) return;
+        if (!box) build();
+        cur = g.filter(Boolean);
+        pos = Math.max(0, parseInt(t.getAttribute("data-index"), 10) || 0);
+        if (pos >= cur.length) pos = 0;
+        show(); box.classList.add("open"); document.body.style.overflow = "hidden";
+      });
+    });
+  })();
+
   // Trang sản phẩm: bấm ảnh nhỏ để đổi ảnh lớn
   var pdMain = document.querySelector(".pd-main img");
   document.querySelectorAll(".pd-thumbs button").forEach(function (b) {
