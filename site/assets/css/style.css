@@ -1085,3 +1085,43 @@ main > section:last-child { padding-bottom: 44px; }
 .brand-logo { height: 44px; width: auto; display: block; }
 @media (min-width: 860px) { .brand-logo { height: 52px; } }
 .brand:has(.brand-logo) { padding: 0; }
+
+/* =====================================================================
+   CHUẨN HÓA TYPOGRAPHY & VÙNG CHẠM (audit giao diện 2026-12-01)
+   Lớp cuối cùng, dùng biến chung. Mục tiêu: chữ phụ không nhỏ hơn 13px,
+   vùng bấm trên điện thoại tối thiểu ~44px, dễ đọc với người lớn tuổi.
+   ===================================================================== */
+:root {
+  --fs-xs: .8125rem;   /* 13px: nhãn, chú thích, huy hiệu */
+  --fs-sm: .875rem;    /* 14px: meta, nút phụ, mô tả ngắn */
+  --fs-body: 1rem;     /* 16px: nội dung */
+  --tap-min: 44px;     /* vùng bấm tối thiểu trên điện thoại */
+}
+/* Nhãn / huy hiệu / chú thích: sàn 13px */
+.tag, .card .tag, .pd-info .tag, .pcard .pcat, .pcard .ptcb, .card .xnqc,
+.pd-tile small, .pd-tile .tp .tp-doc, .pd-tile .tp .tp-badge, .pd-gnote,
+.vc-duration, .side-feedback .video-embed .vc-duration, .eyebrow, .demo-badge,
+.pd-badges li, .pd-form .privacy, .lh-privacy, .lh-ci, footer.site-footer .legal,
+.article-meta, .hero .sub, .hero-home .sub, .hero-points li, .form-note,
+.breadcrumb, .tagline, .hero-home .tagline { font-size: var(--fs-xs); }
+.article-meta, .breadcrumb, .form-note, .hero-home .sub, .hero-points li { font-size: var(--fs-sm); }
+/* Tiêu đề thẻ sản phẩm & nút trong thẻ */
+.pcard h3 { font-size: .9375rem; }
+.pcard .pbtn { font-size: var(--fs-sm); padding-top: 11px; padding-bottom: 11px; min-height: 40px; }
+/* Bài viết: độ rộng dòng dễ đọc, tiêu đề cân đối */
+.article-main p, .article-main li { max-width: 72ch; }
+.article-main h1 { font-size: 1.75rem; }
+@media (min-width: 760px) { .article-main h1 { font-size: 2.25rem; } }
+/* Vùng bấm */
+.read-more { display: inline-flex; align-items: center; min-height: var(--tap-min); }
+@media (max-width: 859px) {
+  footer.site-footer a { display: inline-block; padding: 10px 0; }
+  footer.site-footer .legal a { padding: 6px 0; }
+}
+.trust-card p { font-size: var(--fs-sm); }
+.video-embed .vc-duration { font-size: var(--fs-xs); }
+@media (max-width: 859px) {
+  .breadcrumb { gap: 0 6px; }
+  .breadcrumb a { display: inline-block; padding: 11px 2px; }
+}
+.article-main .related-item .tag { font-size: var(--fs-xs); }
