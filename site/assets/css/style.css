@@ -992,3 +992,29 @@ main > section:last-child { padding-bottom: 44px; }
 .lh-ci.msg { background: #f1f6f3; }
 .lh-ci.yt { background: #e62117; font-size: 1rem; }
 @media (max-width: 480px) { .lh-grid2 { grid-template-columns: 1fr; } }
+
+/* ===== Liên hệ: cân đối lại theo mẫu (ảnh vừa chiều cao khối chữ, 2 cột dưới bằng nhau, xem tốt trên điện thoại) ===== */
+.lh-hero { padding: 4px 0 18px; }
+.lh-hero-grid { align-items: end; }
+@media (min-width: 900px) { .lh-hero-grid { grid-template-columns: .32fr .68fr; gap: 36px; } }
+.lh-photo { aspect-ratio: 4 / 5; max-height: 340px; width: 100%; border-radius: 20px; box-shadow: 0 10px 26px rgba(15,53,38,.15); }
+@media (min-width: 900px) { .lh-photo { max-height: 360px; } }
+.lh-photo img { object-position: center 14%; }
+@media (max-width: 899px) { .lh-photo { max-height: 300px; aspect-ratio: 4 / 3; max-width: 520px; margin: 0 auto; } .lh-photo img { object-position: center 18%; } }
+.lh-copy { padding-bottom: 6px; }
+.lh-body-grid { align-items: stretch; }
+.lh-side { display: flex; flex-direction: column; gap: 22px; }
+.lh-side .lh-channels { margin-top: 0; flex: 1; }
+.lh-form { display: flex; flex-direction: column; }
+.lh-form .lh-privacy { margin-top: 14px; }
+.lh-submit { margin-top: auto; }
+.lh-form .lh-in + .hp + .form-error, .lh-form .form-error { margin-top: 10px; }
+.lh-form .lh-in { margin-bottom: 0; }
+.lh-form { gap: 0; }
+.lh-form .lh-submit { margin-top: 20px; }
+@media (max-width: 899px) { .lh-form, .lh-steps, .lh-channels { padding: 18px; } .lh-points { gap: 16px 12px; } .lh-pt { align-items: flex-start; } }
+@media (max-width: 480px) { .lh-copy h1 { font-size: 1.55rem; } .lh-submit { font-size: .92rem; padding: 14px 10px; } }
+.lh-body-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .lh-body-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.lh-body-grid > *, .lh-hero-grid > * { min-width: 0; }
+.lh-in select, .lh-in input { width: 100%; }
