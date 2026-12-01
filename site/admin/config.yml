@@ -89,3 +89,12 @@ collections:
       - { name: tra-thao-moc, label: Trà thảo mộc Trà Giang, file: site/content/san-pham/tra-thao-moc.json, fields: *product_fields }
       - { name: jumstart, label: Nước uống thảo mộc JUMSTART, file: site/content/san-pham/jumstart.json, fields: *product_fields }
       - { name: combo-3-san-pham, label: Combo 3 sản phẩm, file: site/content/san-pham/combo-3-san-pham.json, fields: *product_fields }
+
+  - name: cai-dat
+    label: Cài đặt
+    files:
+      - name: tich-hop
+        label: Tích hợp Google Sheets (nhận Lead)
+        file: site/content/cai-dat/tich-hop.json
+        fields:
+          - { name: lead_endpoint, label: "Địa chỉ Web App Apps Script (dạng https://script.google.com/macros/s/.../exec)", widget: string, required: false, hint: "Để trống = form chạy chế độ thử nghiệm, KHÔNG lưu dữ liệu. Cách lấy địa chỉ: xem integrations/google-apps-script/HUONG-DAN.md" }

@@ -63,9 +63,17 @@ th{background:#f7f9f7;font-size:.8rem;color:var(--soft);text-transform:uppercase
     <ul class="todo" id="todo"></ul>
   </div>
 
+  <div class="card" id="gs">
+    <h2>Kết nối Google Sheets (nhận Lead)</h2>
+    <p id="gs-st" style="margin:0 0 10px">Đang kiểm tra...</p>
+    <div class="tools"><button class="btn alt" id="gs-ping">Kiểm tra kết nối</button><button class="btn alt" id="gs-test">Gửi thử 1 dòng mẫu</button><a class="btn alt" href="index.html#/collections/cai-dat/entries/tich-hop" style="text-decoration:none;display:inline-block">Đổi địa chỉ kết nối</a></div>
+    <div class="tw"><table class="leads"><tbody id="gs-tb"></tbody></table></div>
+    <p style="margin:8px 0 0;color:var(--soft);font-size:.85rem">"Gửi thử" ghi 1 dòng đánh dấu <b>Thử nghiệm</b> vào Google Sheet thật; anh xóa dòng đó sau khi kiểm tra. Số liệu bên dưới lấy từ tab "Nhật ký đồng bộ" trong Sheet.</p>
+  </div>
+
   <div class="card">
     <h2>Khách để lại thông tin (lead)</h2>
-    <p style="margin:0;color:var(--soft)">Chưa có dữ liệu thật: biểu mẫu trên website hiện mới kiểm tra phía trình duyệt, chưa lưu về đâu (REQ-006). Cần nối nơi lưu (Google Sheet/CRM) ở Giai đoạn 2 thì bảng này mới hiện khách.</p>
+    <p style="margin:0;color:var(--soft)">Khách để lại thông tin được ghi thẳng vào Google Sheet "DATA WEB tagacare.com" khi đã nối kết nối ở khung phía trên. Xem danh sách khách trong chính Google Sheet.</p>
   </div>
 
   <div class="card">
@@ -134,6 +142,32 @@ var saved={};try{saved=JSON.parse(localStorage.getItem("ntg_admin_todo")||"{}")}
 $("todo").innerHTML=T.map(function(t,i){return '<li class="'+(saved[i]?"done":"")+'"><input type="checkbox" data-i="'+i+'" '+(saved[i]?"checked":"")+'><span><b>'+t[0]+'</b><small>'+t[1]+'</small></span></li>'}).join("");
 $("todo").addEventListener("change",function(e){var i=e.target.getAttribute("data-i");saved[i]=e.target.checked;e.target.closest("li").classList.toggle("done",e.target.checked);try{localStorage.setItem("ntg_admin_todo",JSON.stringify(saved))}catch(x){}});
 stats();render();
+(function(){
+  var ep="";var $=function(i){return document.getElementById(i)};
+  function row(k,v){return "<tr><td>"+k+"</td><td>"+v+"</td></tr>"}
+  function show(st){$("gs-st").innerHTML=st}
+  fetch("../content/cai-dat/tich-hop.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(c){
+    ep=(c.lead_endpoint||"").trim();
+    if(!ep){show("<b style='color:#b3261e'>Chưa kết nối.</b> Form trên website đang ở chế độ thử nghiệm, KHÔNG lưu dữ liệu khách. Làm theo <code>integrations/google-apps-script/HUONG-DAN.md</code> rồi dán địa chỉ vào \"Đổi địa chỉ kết nối\".");return}
+    ping();
+  }).catch(function(){show("Không đọc được cấu hình.")});
+  function ping(){
+    show("Đang kiểm tra...");
+    Promise.all([fetch(ep).then(function(r){return r.json()}),fetch(ep+(ep.indexOf("?")<0?"?":"&")+"action=stats").then(function(r){return r.json()})]).then(function(a){
+      var p=a[0],s=a[1];
+      show(p.ok?"<b style='color:#2f6b4e'>Đã kết nối</b> — tab \""+p.sheet+"\" có "+p.rows+" khách.":"<b style='color:#b3261e'>Kết nối được nhưng không thấy tab nhận dữ liệu.</b>");
+      $("gs-tb").innerHTML=row("Đã ghi thành công",s["Thành công"])+row("Thử nghiệm",s["Thử nghiệm"])+row("Bị chặn trùng",s["Trùng"])+row("Spam bị chặn",s["Spam"])+row("Lỗi ghi",s["Lỗi"])+row("Lần nhận gần nhất",s.lastAt?new Date(s.lastAt).toLocaleString("vi-VN"):"—");
+    }).catch(function(){show("<b style='color:#b3261e'>Không kết nối được.</b> Kiểm tra lại địa chỉ và cách triển khai (Ai cũng có thể truy cập).")});
+  }
+  $("gs-ping").onclick=function(){ep?ping():show("Chưa có địa chỉ kết nối.")};
+  $("gs-test").onclick=function(){
+    if(!ep){show("Chưa có địa chỉ kết nối.");return}
+    var id="L-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.random().toString(16).slice(2,10);
+    fetch(ep,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({lead_id:id,is_test:true,ho_ten:"TEST - XÓA DÒNG NÀY",so_dien_thoai:"0900000000",san_pham:"Thử kết nối",noi_dung:"Gửi thử từ trang quản trị",trang_gui_form:location.href,nguon:"Admin",device:"desktop"})})
+    .then(function(r){return r.json()}).then(function(r){show(r.ok?"Đã gửi thử (dòng "+(r.row||"?")+"). Mở Google Sheet để kiểm tra, rồi xóa dòng thử.":"Gửi thử lỗi: "+(r.error||"?"));ping()}).catch(function(){show("Gửi thử lỗi: không kết nối được.")});
+  };
+})();
+
 </script>
 </body>
 </html>

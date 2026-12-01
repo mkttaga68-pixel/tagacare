@@ -1,4 +1,95 @@
 // NTG MVP — JS thuần, không framework.
+// CMS:CONFIG-BEGIN
+var NTG_LEAD_ENDPOINT = "";
+// CMS:CONFIG-END
+
+// ===== Nguồn truy cập (UTM, click ID, first/last touch) + gửi Lead (Giai đoạn 1, DEC-011) =====
+// Chỉ lưu thông tin chiến dịch (không lưu họ tên/SĐT) trong localStorage của trình duyệt khách.
+var NTG = (function () {
+  var KA = "ntg_attr_v1", KQ = "ntg_lead_queue_v1";
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  function rd(k) { try { return JSON.parse(store().getItem(k) || "null"); } catch (e) { return null; } }
+  function wr(k, v) { try { store().setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } }
+  function device() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return "tablet";
+    return /Mobi|iPhone|Android/i.test(ua) ? "mobile" : "desktop";
+  }
+  function label(t) {
+    // Không đoán: chỉ dùng thông tin có thật (utm_source > click ID > referrer > Direct)
+    if (t.utm_source) return t.utm_source + (t.utm_medium ? " / " + t.utm_medium : "");
+    if (t.fbclid) return "Facebook (fbclid)";
+    if (t.gclid) return "Google Ads (gclid)";
+    if (t.ttclid) return "TikTok (ttclid)";
+    var h = host(t.referrer);
+    if (!h) return "Direct";
+    if (/(^|\.)google\./.test(h)) return "Google (tìm kiếm tự nhiên)";
+    if (/facebook\.com$|fb\.com$|^l\.facebook|^m\.facebook/.test(h)) return "Facebook (giới thiệu)";
+    if (/tiktok\.com$/.test(h)) return "TikTok (giới thiệu)";
+    if (/zalo\.me$/.test(h)) return "Zalo (giới thiệu)";
+    return "Giới thiệu: " + h;
+  }
+  function capture() {
+    var q = new URLSearchParams(location.search), t = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "ttclid"].forEach(function (k) { if (q.get(k)) t[k] = q.get(k).slice(0, 200); });
+    var ref = document.referrer || "";
+    var external = ref && host(ref) !== location.hostname.replace(/^www\./, "");
+    var hasCampaign = Object.keys(t).length > 0;
+    t.referrer = external ? ref.slice(0, 500) : "";
+    t.landing = location.origin + location.pathname;
+    t.ts = new Date().toISOString();
+    var a = rd(KA) || {};
+    if (!a.first) a.first = t;                       // First touch: ghi đúng 1 lần
+    if (hasCampaign || external || !a.last) a.last = t; // Last touch: chỉ đổi khi có chiến dịch/nguồn ngoài mới
+    wr(KA, a);
+  }
+  function context() {
+    var a = rd(KA) || {}, l = a.last || {}, f = a.first || {};
+    return {
+      nguon: label(l), utm_source: l.utm_source || "", utm_medium: l.utm_medium || "", utm_campaign: l.utm_campaign || "",
+      utm_content: l.utm_content || "", utm_term: l.utm_term || "",
+      click_id: [l.fbclid && "fbclid=" + l.fbclid, l.gclid && "gclid=" + l.gclid, l.ttclid && "ttclid=" + l.ttclid].filter(Boolean).join("; "),
+      referrer: l.referrer || "", landing_page: f.landing || location.origin + location.pathname,
+      nguon_lan_dau: label(f) + (f.utm_campaign ? " / " + f.utm_campaign : ""),
+      device: device()
+    };
+  }
+  function newId() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    var r = (window.crypto && crypto.getRandomValues) ? Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(4)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("") : Math.random().toString(16).slice(2, 10);
+    return "L-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + r;
+  }
+  function post(item) {
+    return fetch(NTG_LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(item), redirect: "follow" })
+      .then(function (r) { return r.json(); });
+  }
+  function queue() { return rd(KQ) || []; }
+  function flush() {
+    if (!NTG_LEAD_ENDPOINT || !navigator.onLine) return;
+    var q = queue(); if (!q.length) return;
+    q.forEach(function (item) {
+      post(item).then(function (res) {
+        if (res && (res.ok || res.error === "invalid")) wr(KQ, queue().filter(function (x) { return x.lead_id !== item.lead_id; }));
+      }).catch(function () {});
+    });
+  }
+  /** Gửi lead. Resolve {status:"saved"|"queued"|"invalid"}. Chỉ "saved" mới được báo thành công. */
+  function submit(item) {
+    return post(item).then(function (res) {
+      if (res && res.ok) return { status: "saved", duplicate: !!res.duplicate };
+      if (res && res.error === "invalid") return { status: "invalid", field: res.field };
+      throw new Error("server");
+    }).catch(function () {
+      var q = queue(); q.push(item); wr(KQ, q.slice(-20));
+      return { status: "queued" };
+    });
+  }
+  capture();
+  window.addEventListener("online", flush);
+  setTimeout(flush, 1500);
+  return { context: context, newId: newId, submit: submit, enabled: function () { return !!NTG_LEAD_ENDPOINT; } };
+})();
 document.addEventListener("DOMContentLoaded", function () {
   // Toggle menu mobile
   var toggle = document.querySelector(".nav-toggle");
@@ -246,12 +337,49 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
       if (error) error.style.display = "none";
-      if (success) {
-        success.style.display = "block";
-        success.textContent = form.getAttribute("data-success") ||
-          "Đã ghi nhận thông tin (DEMO — form MVP chưa nối backend lưu dữ liệu thật, xem project/backlog.md REQ-006).";
+      var okMsg = form.getAttribute("data-success") ||
+        "Đã ghi nhận thông tin (DEMO — form MVP chưa nối backend lưu dữ liệu thật, xem project/backlog.md REQ-006).";
+      if (!NTG.enabled()) { // chưa cấu hình nơi nhận Lead: giữ hành vi demo cũ
+        if (success) { success.style.display = "block"; success.textContent = okMsg; }
+        form.reset();
+        return;
       }
-      form.reset();
+      // Đã nối Google Sheets: chỉ báo thành công khi nơi nhận xác nhận đã lưu.
+      okMsg = okMsg.replace(/\s*\((Bản thử nghiệm|DEMO)[^)]*\)/i, "");
+      var btn = form.querySelector("button[type=submit]");
+      var sel = form.querySelector("[name=van_de]");
+      var radio = form.querySelector("[name=lien_he]:checked");
+      var h1 = document.querySelector("h1");
+      var item = Object.assign({
+        lead_id: form.getAttribute("data-lead-id") || NTG.newId(),
+        ho_ten: name.value.trim(), so_dien_thoai: phone.value.trim(),
+        san_pham: sel ? (/^Chọn/.test(sel.value) ? "" : sel.value) : (/\/san-pham\//.test(location.pathname) && h1 ? h1.textContent.trim() : ""),
+        noi_dung: (form.querySelector("[name=noi_dung]") || {}).value || "",
+        cach_lien_he: radio ? radio.value : "",
+        trang_gui_form: location.origin + location.pathname,
+        website: hp ? hp.value : ""
+      }, NTG.context());
+      form.setAttribute("data-lead-id", item.lead_id); // bấm lại khi lỗi vẫn là CÙNG một lead (không tạo trùng)
+      var label = btn ? btn.innerHTML : "";
+      if (btn) { btn.disabled = true; btn.textContent = "Đang gửi..."; }
+      NTG.submit(item).then(function (r) {
+        if (btn) { btn.disabled = false; btn.innerHTML = label; }
+        if (r.status === "saved") {
+          if (success) { success.style.display = "block"; success.textContent = okMsg; }
+          if (error) error.style.display = "none";
+          form.removeAttribute("data-lead-id");
+          form.reset();
+          // Sự kiện cho công cụ đo lường (Giai đoạn 2): chỉ sau khi đã lưu thành công, KHÔNG kèm họ tên/SĐT
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: "generate_lead", event_id: item.lead_id, lead_product: item.san_pham, page_url: item.trang_gui_form });
+        } else if (r.status === "invalid") {
+          if (error) { error.style.display = "block"; error.textContent = "Thông tin chưa hợp lệ, anh chị kiểm tra lại họ tên và số điện thoại."; }
+          form.removeAttribute("data-lead-id");
+        } else { // queued: chưa gửi được -> KHÔNG báo thành công
+          if (success) success.style.display = "none";
+          if (error) { error.style.display = "block"; error.textContent = "Chưa gửi được do mạng chập chờn. Thông tin đã được giữ trên máy và sẽ tự gửi lại; anh chị cũng có thể bấm Zalo hoặc gọi hotline để được tư vấn ngay."; }
+        }
+      });
     });
   });
 

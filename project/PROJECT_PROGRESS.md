@@ -128,8 +128,13 @@ hệ thương hiệu Nguyễn Trà Giang/ASLAN GLOBAL/TAGA). Xem `decisions.md`.
 - Lưu ý: bài `bai-viet-demo-1.html` (cấu trúc cũ) không đưa vào CMS. Trong lúc làm có thay đổi chưa commit ở file khác (giấy tờ sản phẩm, logo...) do tiến trình khác — không đụng tới.
 
 ## Cập nhật 2026-12-01 — Trang Kết quả, menu Video, font, FAQ
-- Thêm trang `site/ket-qua.html` (menu "Kết quả") theo bố cục trang mẫu tranthuytien.net/results: hero + thẻ nổi bật, 9 câu chuyện xen kẽ trái/phải, 3 ý mục tiêu, kêu gọi tư vấn. Dùng 10 ảnh trước/sau trong `raw/hình trước sau/` (đã nén, bỏ metadata, chat Zalo đã cắt bỏ phần tên người nhận) → `site/assets/img/ket-qua/`.
+- Thêm trang `site/ket-qua.html` (menu "Kết quả") theo bố cục trang mẫu tranthuytien.net/results: hero + thẻ nổi bật, 9 câu chuyện xen kẽ trái/phải, 3 ý mục tiêu, kêu gọi tư vấn. Dùng 10 ảnh trước/sau (2 ảnh số 9 và 10 là cùng một khách, đã ghép thành 1 ca trước/sau → trang có 9 ca) trong `raw/hình trước sau/` (đã nén, bỏ metadata, chat Zalo đã cắt bỏ phần tên người nhận) → `site/assets/img/ket-qua/`.
 - **Lời kể chỉ mô tả những gì thấy trong ảnh/tin nhắn** (số đo ghi trên ảnh, ngày ghi trên ảnh, câu chat nguyên văn). KHÔNG bịa tên, tuổi, nơi ở, số kg, thời gian dùng, tên sản phẩm. Khi khách đồng ý, anh Minh bổ sung vào `ket-qua.html` (có ghi chú trong mã).
 - Đổi tên mục "Câu chuyện khách hàng" → "Video" ở menu, chân trang, dải trên cùng, tiêu đề (đường dẫn `cau-chuyen-khach-hang.html` giữ nguyên để không gãy liên kết).
 - Menu 9 mục không vừa trên màn hình 860–1099px nên chuyển sang menu ba gạch cho tới 1100px.
 - Đổi font toàn web sang Be Vietnam Pro (lưu cục bộ `site/assets/fonts/`); thêm mục "Câu hỏi khách hàng hỏi nhiều nhất" (8 câu) ở trang chủ từ sheet câu hỏi khách.
+
+## Cập nhật 2026-12-01 — Giai đoạn 1 (Lead → Google Sheets), DEC-011
+- Đã lập trình: `integrations/google-apps-script/Code.gs` (nhận Lead, chống trùng, nhật ký, không ghi đè dữ liệu cũ, 21 cột), `HUONG-DAN.md`; `site/assets/js/main.js` (bắt UTM/click ID/first-last touch/landing/referrer/device, gửi form, hàng đợi gửi lại, chỉ báo thành công khi Sheet xác nhận, đẩy sự kiện `generate_lead` vào dataLayer không kèm thông tin cá nhân); CMS: Cài đặt → Tích hợp Google Sheets; khung kiểm tra kết nối/gửi thử trong `/admin/tong-quan.html`.
+- Đã kiểm thử (Sheet GIẢ LẬP trong bộ nhớ chạy nguyên Code.gs): 12 kiểm thử logic đạt (`node scripts/test/lead.test.js`); thử trên trình duyệt: UTM giữ qua chuyển trang, form ghi đúng cột, lỗi → không báo thành công + giữ lại + tự gửi lại khi hết lỗi. 
+- **CHƯA kiểm thử trên Google Sheet thật** và `lead_endpoint` đang để trống (form vẫn ở chế độ thử nghiệm) — chờ anh dán code Apps Script và gửi URL. Chưa có: Giai đoạn 2–4 (GA4/GTM/Pixel, Dashboard, CAPI), consent, phân quyền, Audit Log.
