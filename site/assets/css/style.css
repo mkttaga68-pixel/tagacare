@@ -1236,3 +1236,19 @@ button, input, select, textarea { font-family: inherit; }
 .kq-fit h2 { font-size: 1.6rem; line-height: 1.25; font-weight: 800; margin: 14px 0 0; }
 @media (min-width: 760px) { .kq-fit h2 { font-size: 2.1rem; } }
 .kq-fit .kq-lead { margin-bottom: 22px; }
+
+/* ---- Cột phải bài viết: "Video mới nhất" + "Bài viết mới nhất" (theo mẫu) ---- */
+.side-sec { padding: 0 2px; }
+.side-h { font-size: 1.35rem; line-height: 1.25; font-weight: 700; color: #1f2a24; margin: 0 0 16px; letter-spacing: -.01em; }
+.side-items { display: flex; flex-direction: column; gap: 18px; }
+.side-item { display: flex; gap: 14px; align-items: flex-start; color: inherit; text-decoration: none; }
+.side-item:hover { text-decoration: none; }
+.side-item:hover .si-title { color: var(--color-primary); }
+.side-item .video-embed, .side-item .si-thumb { width: 112px; min-width: 112px; height: 80px; padding-top: 0; border-radius: 12px; object-fit: cover; overflow: hidden; }
+.side-item .video-embed .play-badge { width: 30px; height: 30px; font-size: .65rem; }
+.si-text { min-width: 0; }
+.si-label { display: block; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: #6b756f; margin-bottom: 4px; }
+.si-label.green { color: #2e7d4f; }
+.si-title { margin: 0; font-size: 1rem; line-height: 1.4; font-weight: 500; color: #1f2a24; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.side-sec .side-more { margin-top: 14px; }
+.article-side { gap: 30px; }
