@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Quản trị website | Nguyễn Trà Giang</title>
+<link rel="icon" type="image/png" href="../assets/img/brand/favicon.png" />
+<style>
+:root{--p:#174C37;--p2:#0f3526;--s:#7BA68B;--ink:#262b28;--soft:#5b655f;--bg:#f3f5f3;--card:#fff;--bd:#e3e8e4;--warn:#b3261e;--ok:#2f6b4e;--amb:#a86a00}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--p2)}header{background:var(--p);color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header img{height:36px;background:#fff;border-radius:6px;padding:3px}header h1{font-size:1.1rem;margin:0;flex:1}
+header a{color:#fff;font-size:.9rem}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+.note{background:#fff7e0;border:1px solid #f0d78a;border-radius:10px;padding:12px 14px;font-size:.9rem;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:1.8rem;color:var(--p)}.stat span{font-size:.85rem;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:20px}
+h2{font-size:1.1rem;margin:0 0 12px;color:var(--p)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input[type=search],select{padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit}
+input[type=search]{flex:1;min-width:200px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:#f7f9f7;font-size:.8rem;color:var(--soft);text-transform:uppercase;letter-spacing:.03em}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:600}
+.t-ok{background:#e1f2e8;color:var(--ok)}.t-wait{background:#fdeed1;color:var(--amb)}.t-demo{background:#fbe3e1;color:var(--warn)}
+.todo{list-style:none;margin:0;padding:0}.todo li{padding:9px 0;border-bottom:1px solid var(--bd);display:flex;gap:10px}
+.todo li:last-child{border:0}.todo input{margin-top:5px}.todo .done span{text-decoration:line-through;color:var(--soft)}
+.todo small{display:block;color:var(--soft)}
+.btn{background:var(--p);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+.btn.alt{background:#fff;color:var(--p);border:1px solid var(--p)}
+.leads td:first-child{white-space:nowrap}
+@media(max-width:600px){header h1{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/img/brand/logo.png" alt="Logo" />
+  <h1>Bảng quản trị website — Nguyễn Trà Giang</h1>
+  <a href="../index.html" target="_blank">Xem website ↗</a>
+</header>
+<main>
+  <div class="note"><b>Lưu ý:</b> đây là bảng quản trị bản đầu cho website tĩnh: <b>xem tổng quan, tình trạng từng trang/bài, việc cần xác nhận</b>. Chưa sửa nội dung trực tiếp và chưa có đăng nhập, vì website chưa có máy chủ (chờ Giai đoạn 2). Khi đưa lên hosting thật, <b>không để thư mục /admin công khai</b>; cần thêm đăng nhập thật trước.</div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="card">
+    <h2>Danh sách trang & bài viết</h2>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Tìm theo tên trang..." />
+      <select id="grp"><option value="">Tất cả nhóm</option></select>
+      <select id="st"><option value="">Mọi tình trạng</option><option>Đã nghiệm thu</option><option>Chờ anh duyệt</option><option>Còn nội dung DEMO</option></select>
+    </div>
+    <div class="tw"><table><thead><tr><th>Trang</th><th>Nhóm</th><th>Tình trạng</th><th>Ghi chú</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Việc cần anh Minh xác nhận</h2>
+    <p style="margin:0 0 8px;color:var(--soft);font-size:.9rem">Tích để đánh dấu đã xử lý (lưu trong trình duyệt này, không ảnh hưởng website).</p>
+    <ul class="todo" id="todo"></ul>
+  </div>
+
+  <div class="card">
+    <h2>Khách để lại thông tin (lead)</h2>
+    <p style="margin:0;color:var(--soft)">Chưa có dữ liệu thật: biểu mẫu trên website hiện mới kiểm tra phía trình duyệt, chưa lưu về đâu (REQ-006). Cần nối nơi lưu (Google Sheet/CRM) ở Giai đoạn 2 thì bảng này mới hiện khách.</p>
+  </div>
+
+  <div class="card">
+    <h2>Lối tắt</h2>
+    <div class="tools">
+      <a class="btn alt" href="../blog/index.html" target="_blank">Blog</a>
+      <a class="btn alt" href="../san-pham.html" target="_blank">Sản phẩm</a>
+      <a class="btn alt" href="../lien-he.html" target="_blank">Liên hệ</a>
+      <a class="btn alt" href="../cau-chuyen-khach-hang.html" target="_blank">Câu chuyện khách hàng</a>
+    </div>
+  </div>
+</main>
+<script>
+var OK="Đã nghiệm thu",W="Chờ anh duyệt",D="Còn nội dung DEMO";
+var P=[
+["index.html","Trang chủ","Trang chính",W,"4 sản phẩm, 8 video khách hàng"],
+["gioi-thieu.html","Nguyễn Trà Giang là ai","Trang chính",OK,"REQ-002 đã nghiệm thu"],
+["san-pham.html","Danh sách sản phẩm","Sản phẩm",D,"Giá/giấy tờ thật chưa đủ"],
+["san-pham/g-fiber-complex.html","G-Fiber Complex","Sản phẩm",W,"Giấy tờ chỉ xem; thành phần giấy ≠ nhãn"],
+["san-pham/tra-thao-moc.html","Trà thảo mộc Trà Giang","Sản phẩm",D,""],
+["san-pham/jumstart.html","JUMSTART","Sản phẩm",D,"Nhãn có chất bảo quản"],
+["san-pham/combo-3-san-pham.html","Combo 3 sản phẩm","Sản phẩm",W,"Giá: Liên hệ tư vấn"],
+["chat-luong.html","Thông tin chất lượng","Trang chính",D,"Chờ tài liệu chất lượng"],
+["cau-chuyen-khach-hang.html","Câu chuyện khách hàng","Trang chính",W,"Cần đồng ý khách hàng"],
+["lien-he.html","Liên hệ","Trang chính",D,"Form chưa lưu dữ liệu"],
+["blog/index.html","Cẩm nang & Blog","Blog",W,""],
+["blog/san-pham-co-an-toan-co-tac-dung-phu-khong.html","Sản phẩm có an toàn không","Blog",W,""],
+["blog/huong-dan-su-dung-combo-tra-giang.html","Hướng dẫn dùng bộ 3","Blog",W,"Pha 150 ml vs trang sản phẩm"],
+["blog/giam-can-tra-giang-co-hieu-qua-khong.html","Giảm cân Trà Giang có hiệu quả không","Blog",W,""],
+["blog/bot-nua-chen-com-can-van-dung-yen.html","Bớt nửa chén cơm, cân vẫn đứng yên","Blog",W,""],
+["blog/chat-xo-re-tien-cuu-voc-dang.html","Chất xơ rẻ tiền cứu vóc dáng","Blog",W,""],
+["blog/cai-do-ngot-khong-can-gong-minh.html","Cai đồ ngọt không cần gồng","Blog",W,""],
+["blog/di-tiec-an-co-bung-van-em.html","Đi tiệc ăn cỗ bụng vẫn êm","Blog",W,""],
+["blog/vi-sao-nhin-an-bung-van-to.html","Vì sao nhịn ăn bụng càng to","Blog",W,""],
+["blog/la-sen-va-tra-thao-moc.html","Lá sen và trà thảo mộc","Blog",D,""],
+["blog/chat-xo-yen-mach-va-vo-hat-ma-de.html","Yến mạch và vỏ hạt mã đề","Blog",D,"Bài ghi 1 gói/ngày, giấy tờ 1–2 gói"],
+["blog/bai-viet-demo-1.html","Bài demo 1","Blog",D,"Bài mẫu"],
+["chinh-sach/giao-hang.html","Chính sách giao hàng","Chính sách",D,"Thiếu đơn vị chịu trách nhiệm"],
+["chinh-sach/doi-tra.html","Chính sách đổi trả","Chính sách",D,""],
+["chinh-sach/bao-hanh.html","Chính sách bảo hành","Chính sách",D,""],
+["chinh-sach/thanh-toan.html","Chính sách thanh toán","Chính sách",D,""],
+["chinh-sach/bao-mat.html","Chính sách bảo mật","Chính sách",D,""],
+["chinh-sach/dieu-khoan.html","Điều khoản sử dụng","Chính sách",D,""]
+];
+var T=[
+["Giấy tờ G-Fiber khác nhãn/website","Đơn vị chịu trách nhiệm, số công bố và thành phần (Inulin, vỏ mã đề) chưa khớp."],
+["Combo 3 sản phẩm: câu \"Không chất bảo quản\"","Mâu thuẫn với nhãn JUMSTART (có chất bảo quản 211, 202)."],
+["Cách pha JUMSTART","Bài hướng dẫn pha 150 ml, trang sản phẩm ghi \"mở ra là uống\"."],
+["Liều G-Fiber","Giấy tờ ghi 1–2 gói/ngày, blog ghi 1 gói/ngày."],
+["Tên pháp nhân cho trang chính sách/liên hệ","Cần tên đơn vị chịu trách nhiệm thật (theo DEC-006, DEC-009)."],
+["Dữ liệu sản phẩm thật","Tên, giá, công dụng, giấy công bố để thay nội dung demo (REQ-004)."],
+["Câu chuyện khách hàng thật","Kèm sự đồng ý rõ ràng của khách (REQ-011)."],
+["Chọn giải pháp lưu lead & quản trị (Giai đoạn 2)","Google Sheet, WordPress hay CMS khác — cần anh quyết định."]
+];
+function $(i){return document.getElementById(i)}
+var cls={};cls[OK]="t-ok";cls[W]="t-wait";cls[D]="t-demo";
+var groups=[];P.forEach(function(r){if(groups.indexOf(r[2])<0)groups.push(r[2])});
+groups.forEach(function(g){var o=document.createElement("option");o.textContent=g;$("grp").appendChild(o)});
+function stats(){var n=function(f){return P.filter(f).length};
+$("stats").innerHTML=[[P.length,"Tổng trang/bài"],[n(function(r){return r[2]=="Blog"}),"Bài blog"],[n(function(r){return r[2]=="Sản phẩm"}),"Trang sản phẩm"],[n(function(r){return r[3]==OK}),"Đã nghiệm thu"],[n(function(r){return r[3]==W}),"Chờ anh duyệt"],[n(function(r){return r[3]==D}),"Còn demo"]].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")}
+function fold(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d")}
+function render(){var q=fold($("q").value),g=$("grp").value,s=$("st").value;
+$("rows").innerHTML=P.filter(function(r){return(!q||fold(r[1]).indexOf(q)>=0)&&(!g||r[2]==g)&&(!s||r[3]==s)}).map(function(r){return '<tr><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="tag '+cls[r[3]]+'">'+r[3]+'</span></td><td>'+r[4]+'</td><td><a href="../'+r[0]+'" target="_blank">Xem ↗</a></td></tr>'}).join("")}
+["q","grp","st"].forEach(function(i){$(i).addEventListener("input",render)});
+var saved={};try{saved=JSON.parse(localStorage.getItem("ntg_admin_todo")||"{}")}catch(e){}
+$("todo").innerHTML=T.map(function(t,i){return '<li class="'+(saved[i]?"done":"")+'"><input type="checkbox" data-i="'+i+'" '+(saved[i]?"checked":"")+'><span><b>'+t[0]+'</b><small>'+t[1]+'</small></span></li>'}).join("");
+$("todo").addEventListener("change",function(e){var i=e.target.getAttribute("data-i");saved[i]=e.target.checked;e.target.closest("li").classList.toggle("done",e.target.checked);try{localStorage.setItem("ntg_admin_todo",JSON.stringify(saved))}catch(x){}});
+stats();render();
+</script>
+</body>
+</html>
