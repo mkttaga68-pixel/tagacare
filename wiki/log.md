@@ -526,3 +526,5 @@ tags:
 - Chú ý: 4 ô "niềm tin" ngay dưới hero nay lặp ý với 4 ý trong hero ("Thông tin rõ ràng", "Tư vấn riêng", …) — cân nhắc bỏ/đổi để tránh thừa. Câu "công dụng" trong ý đầu là nguyên văn mẫu của anh Minh (cần phù hợp R-005 khi nói về TPBVSK).
 
 - 2026-12-01: Thumbnail bài chất xơ thay bằng banner anh Minh gửi (chat-xo-thumbnail-banner.jpg) ở Cẩm nang, trang chủ, mục bài liên quan; ảnh đại diện bài viết giữ tỉ lệ 1,9:1 (trước đó cố định cao 190px làm cắt chữ trên điện thoại). Tiêu đề trên banner: 'Bí Quyết Bổ Sung Chất Xơ Hỗ Trợ Giảm Cân Lành Mạnh Cho Người Bận Rộn: Thói Quen 30 Giây Mỗi Sáng' — tiêu đề bài trong web hiện là 'Bí quyết bổ sung chất xơ cho người bận rộn: thói quen 30 giây mỗi sáng' (chưa đổi).
+
+- 2026-12-01: Lưới video khách hàng đổi từ 3 sang 4 thẻ mỗi hàng ở màn hình rộng (≥1100px), đúng web mẫu (thẻ ~279px, mẫu ~290px). Áp dụng trang Câu chuyện khách hàng và 3 video ở trang chủ.

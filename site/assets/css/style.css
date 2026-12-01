@@ -922,3 +922,9 @@ main > section:last-child { padding-bottom: 44px; }
 .hv-badge.b1 { left: -22px; bottom: 28px; }
 /* Ảnh đại diện bài viết là banner ngang (~1,9:1): giữ đúng tỉ lệ để không bị cắt chữ ở mọi độ rộng */
 .post-card .post-thumb { height: auto; aspect-ratio: 1.9 / 1; object-fit: cover; }
+
+/* Lưới video khách hàng: web mẫu xếp 4 thẻ mỗi hàng (thẻ ~290px, khoảng cách 14px) */
+@media (min-width: 1100px) { .cc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.card-grid.cols-3:has(> .video-card) { grid-template-columns: 1fr; }
+@media (min-width: 560px) { .card-grid.cols-3:has(> .video-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .card-grid.cols-3:has(> .video-card) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
