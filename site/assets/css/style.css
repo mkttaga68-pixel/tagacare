@@ -1145,3 +1145,9 @@ main > section:last-child { padding-bottom: 44px; }
 @media (max-width: 859px) {
   input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
 }
+
+/* Thương hiệu ở đầu trang: logo | Nguyễn Trà Giang (giống bố cục website mẫu) */
+.brand:has(.brand-logo) { gap: 12px; }
+.brand-name { font-size: 1.1rem; font-weight: 800; line-height: 1.15; color: var(--color-primary); letter-spacing: -.01em; border-left: 2px solid #d6a84f; padding-left: 12px; }
+@media (min-width: 860px) { .brand-name { font-size: 1.4rem; padding-left: 14px; } }
+@media (max-width: 340px) { .brand-name { font-size: 1rem; padding-left: 10px; } .brand:has(.brand-logo) { gap: 8px; } }
