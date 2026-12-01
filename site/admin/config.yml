@@ -1,0 +1,91 @@
+# Decap CMS — quản trị nội dung website Nguyễn Trà Giang (DEC-010)
+# Chạy cục bộ: `npm run dev` rồi mở http://localhost:8088/admin/
+# Đường dẫn file tính từ thư mục gốc dự án (nơi có package.json), không phải từ site/.
+backend:
+  name: proxy
+  proxy_url: http://localhost:8081/api/v1
+  branch: main
+
+local_backend: true
+locale: vi
+site_url: /
+display_url: /
+logo_url: /assets/img/brand/logo.png
+publish_mode: simple
+
+media_folder: site/assets/img/uploads
+public_folder: /assets/img/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: blog
+    label: Bài blog (Cẩm nang)
+    label_singular: bài blog
+    folder: site/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: tieu_de
+    summary: "{{thu_tu}} · {{tieu_de_the}}"
+    sortable_fields: ["thu_tu", "tieu_de"]
+    media_folder: /site/assets/img/blog
+    public_folder: /assets/img/blog
+    fields:
+      - { name: tieu_de, label: Tiêu đề bài (hiện đầu bài), widget: string }
+      - { name: tieu_de_the, label: Tiêu đề trên thẻ ở trang Blog, widget: string, hint: "Ngắn gọn hơn tiêu đề bài càng tốt." }
+      - { name: tieu_de_trang_chu, label: Tiêu đề trên thẻ ở Trang chủ, widget: string, required: false, hint: "Để trống = dùng tiêu đề thẻ ở trang Blog." }
+      - { name: tieu_de_tab, label: Tiêu đề tab trình duyệt / Google, widget: string, required: false }
+      - { name: tieu_de_ngan, label: Tên ngắn (đường dẫn phía trên bài), widget: string, required: false }
+      - { name: danh_muc, label: Nhãn hiển thị (VD Cẩm nang, Chất xơ), widget: string }
+      - name: nhom
+        label: Nhóm lọc ở trang Blog
+        widget: select
+        options:
+          - { label: Combo sản phẩm, value: combo }
+          - { label: Chất xơ, value: chat-xo }
+          - { label: Trà thảo mộc, value: tra-thao-moc }
+      - { name: tom_tat, label: Tóm tắt ở thẻ bài (Blog), widget: text }
+      - { name: tom_tat_trang_chu, label: Tóm tắt ở thẻ bài (Trang chủ), widget: text, required: false }
+      - { name: anh, label: Ảnh đại diện bài, widget: image, choose_url: false }
+      - { name: anh_mo_ta, label: Mô tả ảnh đại diện, widget: string, required: false }
+      - { name: anh_vi_tri, label: "Vị trí cắt ảnh (nâng cao, VD: center 30%)", widget: string, required: false }
+      - { name: mo_ta_seo, label: Mô tả cho Google (1–2 câu), widget: text }
+      - { name: tu_khoa, label: Từ khóa cho ô tìm kiếm trên web, widget: string, required: false }
+      - { name: thu_tu, label: Thứ tự ở trang Blog (số nhỏ hiện trước), widget: number, value_type: int, default: 50 }
+      - { name: hien_o_blog, label: Hiện ở trang Blog, widget: boolean, default: true }
+      - { name: hien_o_trang_chu, label: Hiện ở Trang chủ, widget: boolean, default: false }
+      - { name: thu_tu_trang_chu, label: Thứ tự ở Trang chủ, widget: number, value_type: int, default: 50 }
+      - { name: body, label: Nội dung bài, widget: markdown, hint: "Chèn ảnh bằng nút ảnh trong khung soạn. Dùng tiêu đề cấp 2 (H2) cho các mục lớn." }
+
+  - name: san-pham
+    label: Sản phẩm
+    media_folder: /site/assets/img/san-pham
+    public_folder: /assets/img/san-pham
+    files:
+      - &product
+        name: g-fiber-complex
+        label: Bột rau xanh G-Fiber Complex
+        file: site/content/san-pham/g-fiber-complex.json
+        fields: &product_fields
+          - { name: ten, label: Tên sản phẩm, widget: string }
+          - { name: tieu_de_the, label: Tên trên thẻ ở danh sách, widget: string }
+          - { name: tieu_de_tab, label: Tiêu đề tab trình duyệt / Google, widget: string }
+          - { name: ten_ngan, label: Tên ngắn (đường dẫn phía trên trang), widget: string }
+          - { name: nhom, label: Nhóm (VD Chất xơ, Trà thảo mộc), widget: string }
+          - { name: tom_tat, label: Tóm tắt đầu trang sản phẩm, widget: text }
+          - { name: gia, label: Giá (VD "Liên hệ tư vấn" hoặc "350.000đ"), widget: string }
+          - { name: gia_ghi_chu, label: Ghi chú dưới giá (quy cách), widget: string, required: false }
+          - { name: anh_chinh, label: Ảnh chính, widget: image, choose_url: false }
+          - { name: anh_phu, label: Ảnh phụ (bộ ảnh bấm xem), widget: list, field: { name: anh, label: Ảnh, widget: image, choose_url: false }, required: false }
+          - { name: anh_mo_ta, label: Mô tả ảnh chính, widget: string, required: false }
+          - { name: mo_ta_seo, label: Mô tả cho Google (1–2 câu), widget: text }
+          - { name: tu_khoa, label: Từ khóa cho ô tìm kiếm, widget: string, required: false }
+          - { name: thu_tu, label: Thứ tự trong danh sách, widget: number, value_type: int }
+      - { name: tra-thao-moc, label: Trà thảo mộc Trà Giang, file: site/content/san-pham/tra-thao-moc.json, fields: *product_fields }
+      - { name: jumstart, label: Nước uống thảo mộc JUMSTART, file: site/content/san-pham/jumstart.json, fields: *product_fields }
+      - { name: combo-3-san-pham, label: Combo 3 sản phẩm, file: site/content/san-pham/combo-3-san-pham.json, fields: *product_fields }

@@ -1,22 +1,25 @@
 ---
-tieu_de: "Vì Sao Càng Nhịn Ăn, Bụng Lại Càng To?"
-tieu_de_ngan: "Vì sao nhịn ăn bụng vẫn to"
-tieu_de_the: "Vì sao càng nhịn ăn, bụng lại càng to?"
-danh_muc: "Cẩm nang"
-nhom: "combo"
-mo_ta_seo: "Nhịn ăn mà bụng dưới vẫn tròn căng: chuyện gì xảy ra trong đường ruột, do Trà Giang chia sẻ."
-tom_tat: "Chuyện gì xảy ra trong đường ruột khi bị bỏ đói, và vì sao ăn ít mà bụng vẫn to."
-anh: "/assets/img/blog/thumb-nhin-an-bung-to.webp"
-anh_mo_ta: "Vì sao càng nhịn ăn, bụng lại càng to?"
-anh_vi_tri: "center"
-tieu_de_tab: "Vì sao càng nhịn ăn, bụng lại càng to?"
-tieu_de_trang_chu: "Vì sao càng nhịn ăn, bụng lại càng to?"
-tom_tat_trang_chu: "Chuyện gì xảy ra trong đường ruột khi bị bỏ đói, và vì sao ăn ít mà bụng vẫn to."
+tieu_de: Vì Sao Càng Nhịn Ăn, Bụng Lại Càng To?
+tieu_de_the: Vì sao càng nhịn ăn, bụng lại càng to?
+tieu_de_trang_chu: Vì sao càng nhịn ăn, bụng lại càng to?
+tieu_de_tab: Vì sao càng nhịn ăn, bụng lại càng to?
+tieu_de_ngan: Vì sao nhịn ăn bụng vẫn to
+danh_muc: Cẩm nang
+nhom: combo
+tom_tat: Chuyện gì xảy ra trong đường ruột khi bị bỏ đói, và vì sao ăn ít mà
+  bụng vẫn to.
+tom_tat_trang_chu: Chuyện gì xảy ra trong đường ruột khi bị bỏ đói, và vì sao ăn
+  ít mà bụng vẫn to.
+anh: /assets/img/blog/thumb-nhin-an-bung-to.webp
+anh_mo_ta: Vì sao càng nhịn ăn, bụng lại càng to?
+anh_vi_tri: center
+mo_ta_seo: "Nhịn ăn mà bụng dưới vẫn tròn căng: chuyện gì xảy ra trong đường
+  ruột, do Trà Giang chia sẻ."
+tu_khoa: nhịn ăn bụng to đầy hơi chất xơ đường ruột combo g-fiber jumstart trà thảo mộc
 thu_tu: 5
 hien_o_blog: true
 hien_o_trang_chu: true
 thu_tu_trang_chu: 5
-tu_khoa: "nhịn ăn bụng to đầy hơi chất xơ đường ruột combo g-fiber jumstart trà thảo mộc"
 thoi_gian_doc: ""
 ---
 

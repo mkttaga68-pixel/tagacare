@@ -1115,7 +1115,8 @@ main > section:last-child { padding-bottom: 44px; }
 /* Vùng bấm */
 .read-more { display: inline-flex; align-items: center; min-height: var(--tap-min); }
 @media (max-width: 859px) {
-  footer.site-footer a { display: inline-block; padding: 10px 0; }
+  footer.site-footer p:has(> a) { margin: 0; }
+  footer.site-footer p > a { display: inline-block; padding: 9px 0; }
   footer.site-footer .legal a { padding: 6px 0; }
 }
 .trust-card p { font-size: var(--fs-sm); }
@@ -1125,3 +1126,22 @@ main > section:last-child { padding-bottom: 44px; }
   .breadcrumb a { display: inline-block; padding: 11px 2px; }
 }
 .article-main .related-item .tag { font-size: var(--fs-xs); }
+
+/* Ảnh chèn từ CMS (Markdown, không có style riêng) */
+.article-main img:not([style]):not(.post-thumb) { display: block; max-width: 100%; height: auto; margin: 16px auto; border-radius: 14px; box-shadow: var(--shadow); }
+
+/* ---- Đối chiếu mobile với website mẫu (2026-12-01) ---- */
+/* Hero điện thoại: nút tư vấn nằm ngay dưới đoạn dẫn, danh sách điểm mạnh xuống sau nút
+   (màn hình đầu tiên phải thấy được lời kêu gọi hành động). Desktop giữ nguyên thứ tự. */
+@media (max-width: 899px) {
+  .hero-home .hero-grid > div:first-child { display: flex; flex-direction: column; }
+  .hero-home .hero-grid > div:first-child > .tagline { align-self: flex-start; }
+  .hero-home .hero-list { order: 5; margin-top: 18px; }
+  .hero-home .cta-row { order: 4; }
+}
+/* Tên sản phẩm trong thẻ: cho phép 3 dòng để không cắt mất tên (vd. "G-Fiber Complex") */
+.pcard h3 { -webkit-line-clamp: 3; min-height: 0; }
+/* Ô nhập liệu: tối thiểu 16px để iPhone không tự phóng to màn hình khi bấm vào ô */
+@media (max-width: 859px) {
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
+}
