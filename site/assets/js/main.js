@@ -3,7 +3,7 @@
 var NTG_LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbz3-vglDd1hcEvgc3RaQxLpPIgDHIIQgs7zI81_q1m8yQM1mgLNiBlGI0PUQuw_2GNQ/exec";
 // CMS:CONFIG-END
 // CMS:TRACK-BEGIN
-var NTG_TRACK = {};
+var NTG_TRACK = {"ga4_id":"G-HW9JBJYZ3K","meta_pixel_id":"1129283253216977"};
 // CMS:TRACK-END
 
 // ===== Nguồn truy cập (UTM, click ID, first/last touch) + gửi Lead (Giai đoạn 1, DEC-011) =====
