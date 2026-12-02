@@ -121,3 +121,9 @@ từ site cũ
 ## DEC-013 — Giai đoạn 4: Cloudflare Worker làm máy chủ nhỏ (CAPI, TikTok Events API, đọc GA4)
 - Ngày: 2026-12-01. Anh Minh chọn Cloudflare Worker. Trạng thái: **đã phê duyệt hướng**; mã đã viết ở `integrations/cloudflare-worker/` nhưng CHƯA triển khai (cần tài khoản Cloudflare + mã Meta/TikTok/GA4 của anh).
 - Phạm vi Worker: chỉ 3 việc (gửi sự kiện server-side, đọc GA4, nhật ký). Lead vẫn đi qua Apps Script (DEC-011) — không chuyển. Bí mật chỉ ở Cloudflare. Chưa có đăng nhập/phân quyền theo vai trò (chỉ ADMIN_KEY); có thể bổ sung Cloudflare Access sau khi website lên hosting.
+
+## DEC-014 — Chặn truy cập công khai thư mục /admin/ bằng Cloudflare Pages Function (Basic Auth)
+- Ngày: 2026-12-02. Bối cảnh: website đã lên hosting thật (`tagacare.com`, Cloudflare Pages). Phát hiện 3 trang `/admin/tong-quan.html`, `/admin/` (Decap CMS), `/admin/marketing.html` đang public, không đăng nhập — lộ ghi chú nội bộ (mâu thuẫn giấy tờ sản phẩm, việc chờ duyệt...). Anh Minh yêu cầu chặn trước các việc khác.
+- Phương án chọn: thêm `functions/admin/_middleware.js` (Cloudflare Pages Function) chặn toàn bộ đường dẫn `/admin/*` bằng HTTP Basic Auth, đọc tên đăng nhập/mật khẩu từ biến môi trường `ADMIN_USER`/`ADMIN_PASS` đặt trong Cloudflare Pages (không ghi vào code/GitHub). Nếu CHƯA đặt 2 biến này, mặc định chặn luôn (trả lỗi 503) — an toàn hơn để hở.
+- Trạng thái: **đề xuất AI, đã triển khai theo yêu cầu "Chặn admin trước"**. Chưa kiểm thử được việc đăng nhập thành công (cần anh tự đặt `ADMIN_USER`/`ADMIN_PASS` trong Cloudflare Pages rồi thử) — xem `PROJECT_PROGRESS.md`.
+- Hạn chế đã biết: Basic Auth là chặn tạm thời, không phải hệ thống phân quyền theo vai trò; mật khẩu dùng chung một cặp cho mọi người quản trị. Có thể nâng cấp lên Cloudflare Access (đăng nhập qua email/Google) sau nếu cần nhiều người, phân quyền riêng từng người.
