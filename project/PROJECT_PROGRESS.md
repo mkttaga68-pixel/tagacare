@@ -163,7 +163,8 @@ hệ thương hiệu Nguyễn Trà Giang/ASLAN GLOBAL/TAGA). Xem `decisions.md`.
 - Phát hiện lỗ hổng: `/admin/tong-quan.html`, `/admin/` (Decap CMS), `/admin/marketing.html` đang **public, không đăng nhập** trên web thật — lộ ghi chú nội bộ. Anh Minh yêu cầu chặn trước.
 - Đã làm (DEC-014): thêm `functions/admin/_middleware.js` — Cloudflare Pages Function chặn `/admin/*` bằng HTTP Basic Auth (đọc `ADMIN_USER`/`ADMIN_PASS` từ biến môi trường Cloudflare Pages). Chưa đặt 2 biến này thì mặc định CHẶN (503), không bị hở ra ngoài.
 - **Cần anh Minh làm:** vào Cloudflare Pages → project → Settings → Environment variables, thêm `ADMIN_USER` và `ADMIN_PASS` (loại Secret) cho môi trường Production (và Preview nếu dùng) → Save → Deploy lại (hoặc đợi lần deploy kế tiếp). Sau đó mở `tagacare.com/admin/tong-quan.html` sẽ hỏi đăng nhập.
-- **Chưa kiểm thử được:** đăng nhập thành công sau khi anh đặt `ADMIN_USER`/`ADMIN_PASS` (cần anh đặt trước, AI không có quyền vào Cloudflare dashboard của anh). Sẽ xác nhận lại bằng cách gọi thử `curl` không kèm mật khẩu (phải thấy lỗi 401/503) ngay sau khi deploy.
+- **Đã xác nhận bằng curl thật trên tagacare.com:** `/admin/tong-quan.html`, `/admin/`, `/admin/marketing.html` đều trả **503** (bị chặn). Vị trí đúng mà Cloudflare Pages nhận là `site/functions/admin/_middleware.js` (Root directory của dự án là `site/`) — bản đặt ở gốc repo (`functions/`) không được Cloudflare dùng tới, đã xoá để khỏi trùng.
+- **Chưa kiểm thử được:** đăng nhập thành công sau khi anh đặt `ADMIN_USER`/`ADMIN_PASS` (cần anh đặt trước, AI không có quyền vào Cloudflare dashboard của anh).
 - Chưa nghiệm thu. Việc Basic Auth chỉ là chặn tạm — chưa phải phân quyền theo vai trò/Audit Log (xem DEC-014).
 
 ## Cập nhật 2026-12-01 — Giai đoạn 4 (Cloudflare Worker), DEC-013
