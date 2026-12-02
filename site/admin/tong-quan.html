@@ -40,7 +40,7 @@ th{background:#f7f9f7;font-size:.8rem;color:var(--soft);text-transform:uppercase
 <header>
   <img src="../assets/img/brand/logo.png" alt="Logo" />
   <h1>Bảng quản trị website — Nguyễn Trà Giang</h1>
-  <a href="index.html" style="background:#fff;color:#174C37;padding:6px 12px;border-radius:8px;font-weight:600">✏️ Sửa bài, sản phẩm, ảnh</a><a href="../index.html" target="_blank">Xem website ↗</a>
+  <a href="marketing.html" style="background:#fff;color:#174C37;padding:6px 12px;border-radius:8px;font-weight:600">📊 Dashboard Marketing</a><a href="index.html" style="background:#fff;color:#174C37;padding:6px 12px;border-radius:8px;font-weight:600">✏️ Sửa bài, sản phẩm, ảnh</a><a href="../index.html" target="_blank">Xem website ↗</a>
 </header>
 <main>
   <div class="note"><b>Lưu ý:</b> đây là bảng quản trị bản đầu cho website tĩnh: <b>xem tổng quan, tình trạng từng trang/bài, việc cần xác nhận</b>. Muốn sửa nội dung, bấm nút "Sửa bài, sản phẩm, ảnh" (cần chạy <code>npm run dev</code> trên máy). Trang tổng quan này chưa có đăng nhập, vì website chưa có máy chủ (chờ Giai đoạn 2). Khi đưa lên hosting thật, <b>không để thư mục /admin công khai</b>; cần thêm đăng nhập thật trước.</div>
@@ -61,6 +61,14 @@ th{background:#f7f9f7;font-size:.8rem;color:var(--soft);text-transform:uppercase
     <h2>Việc cần anh Minh xác nhận</h2>
     <p style="margin:0 0 8px;color:var(--soft);font-size:.9rem">Tích để đánh dấu đã xử lý (lưu trong trình duyệt này, không ảnh hưởng website).</p>
     <ul class="todo" id="todo"></ul>
+  </div>
+
+  <div class="card" id="tk">
+    <h2>Tracking & Marketing</h2>
+    <p id="tk-note" style="margin:0 0 10px">Đang đọc cấu hình...</p>
+    <div class="tw"><table><thead><tr><th>Công cụ</th><th>Trạng thái</th><th>Mã</th><th>Ai phát sự kiện</th></tr></thead><tbody id="tk-tb"></tbody></table></div>
+    <div class="tools" style="margin-top:12px"><a class="btn alt" href="index.html#/collections/cai-dat/entries/tracking" style="text-decoration:none;display:inline-block">Đổi mã / bật tắt</a><a class="btn alt" href="../index.html?ntg_debug=1" target="_blank" style="text-decoration:none;display:inline-block">Mở website ở chế độ kiểm tra</a></div>
+    <p style="margin:8px 0 0;color:var(--soft);font-size:.85rem">Công cụ chỉ chạy <b>sau khi khách bấm Đồng ý</b> ở banner cookie. Chế độ kiểm tra in từng sự kiện ra Console của trình duyệt (F12). Việc "nhận được dữ liệu" phải xem tại GA4 DebugView, Meta Events Manager, TikTok Events Manager, Clarity.</p>
   </div>
 
   <div class="card" id="gs">
@@ -142,6 +150,23 @@ var saved={};try{saved=JSON.parse(localStorage.getItem("ntg_admin_todo")||"{}")}
 $("todo").innerHTML=T.map(function(t,i){return '<li class="'+(saved[i]?"done":"")+'"><input type="checkbox" data-i="'+i+'" '+(saved[i]?"checked":"")+'><span><b>'+t[0]+'</b><small>'+t[1]+'</small></span></li>'}).join("");
 $("todo").addEventListener("change",function(e){var i=e.target.getAttribute("data-i");saved[i]=e.target.checked;e.target.closest("li").classList.toggle("done",e.target.checked);try{localStorage.setItem("ntg_admin_todo",JSON.stringify(saved))}catch(x){}});
 stats();render();
+(function(){
+  var T=[["gtm_id","gtm_bat","Google Tag Manager"],["ga4_id","ga4_bat","Google Analytics 4"],["meta_pixel_id","meta_pixel_bat","Meta Pixel"],["tiktok_pixel_id","tiktok_pixel_bat","TikTok Pixel"],["clarity_id","clarity_bat","Microsoft Clarity"],["search_console_token","","Google Search Console"]];
+  fetch("../content/cai-dat/tracking.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(c){
+    var gtm=(c.gtm_id||"").trim()&&c.gtm_bat!==false, rows="", any=false;
+    T.forEach(function(t){
+      var id=(c[t[0]]||"").trim(), on=t[1]?c[t[1]]!==false:true, st, who="—";
+      if(!id) st="<span class='tag t-demo'>Chưa cài</span>";
+      else if(!on) st="<span class='tag t-wait'>Đã tắt</span>";
+      else { any=true; st="<span class='tag t-ok'>Đang bật</span>";
+        who = t[0]==="gtm_id" ? "GTM (quản lý các thẻ bên trong)" : t[0]==="search_console_token" ? "Thẻ meta xác minh" : gtm ? "<b>GTM</b> (không cài trực tiếp để tránh trùng)" : "Website (trực tiếp)"; }
+      rows+="<tr><td>"+t[2]+"</td><td>"+st+"</td><td>"+(id?id.slice(0,4)+"…"+id.slice(-3):"")+"</td><td>"+who+"</td></tr>";
+    });
+    document.getElementById("tk-tb").innerHTML=rows;
+    document.getElementById("tk-note").innerHTML=any?(gtm?"<b>Chế độ GTM:</b> website chỉ nạp GTM và đẩy sự kiện vào dataLayer; GA4/Pixel/Clarity phải được cấu hình trong GTM.":"<b>Chế độ trực tiếp:</b> website tự nạp các công cụ đã bật."):"<b style='color:#b3261e'>Chưa cài công cụ nào.</b> Website không hiện banner cookie và không đo lường gì.";
+  }).catch(function(){document.getElementById("tk-note").textContent="Không đọc được cấu hình."});
+})();
+
 (function(){
   var ep="";var $=function(i){return document.getElementById(i)};
   function row(k,v){return "<tr><td>"+k+"</td><td>"+v+"</td></tr>"}

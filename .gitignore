@@ -9,3 +9,6 @@ raw/*.png
 raw/*.jpg
 raw/*.jpeg
 raw/slim/
+
+# Shortcut Google Drive ca nhan - khong dua len GitHub (chua email)
+DATA WEB tagacare.com.gsheet

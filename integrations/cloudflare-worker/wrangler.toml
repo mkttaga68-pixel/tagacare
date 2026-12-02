@@ -1,0 +1,20 @@
+# Cloudflare Worker — website Nguyễn Trà Giang (DEC-013). Triển khai: xem HUONG-DAN-CLOUDFLARE.md
+name = "ntg-tracking"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Địa chỉ website được phép gọi Worker (cách nhau bằng dấu phẩy). SỬA thành tên miền thật khi có.
+ALLOWED_ORIGINS = "https://tagacare.com,https://www.tagacare.com"
+META_PIXEL_ID = ""
+TIKTOK_PIXEL_CODE = ""
+GA4_PROPERTY_ID = ""
+
+# Nhật ký gửi (tùy chọn): tạo bằng `npx wrangler kv namespace create LOG` rồi bỏ dấu # và điền id
+# [[kv_namespaces]]
+# binding = "LOG"
+# id = "ĐIỀN_ID_KV"
+
+# BÍ MẬT (KHÔNG ghi vào file này) — đặt bằng `npx wrangler secret put <TÊN>`:
+#   ADMIN_KEY, META_ACCESS_TOKEN, TIKTOK_ACCESS_TOKEN, GA_SERVICE_ACCOUNT (nội dung file JSON khóa dịch vụ)
+# Tùy chọn khi thử: META_TEST_EVENT_CODE, TIKTOK_TEST_EVENT_CODE

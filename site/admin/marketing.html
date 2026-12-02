@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Dashboard Marketing | Nguyễn Trà Giang</title>
+<link rel="icon" type="image/png" href="../assets/img/brand/favicon.png" />
+<style>
+:root{--p:#174C37;--p2:#0f3526;--s:#7BA68B;--ink:#262b28;--soft:#5b655f;--bg:#f3f5f3;--card:#fff;--bd:#e3e8e4;--warn:#b3261e;--ok:#2f6b4e;--amb:#a86a00}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--p2)}header{background:var(--p);color:#fff;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header img{height:34px;background:#fff;border-radius:6px;padding:3px}header h1{font-size:1.05rem;margin:0;flex:1;min-width:200px}header a{color:#fff;font-size:.88rem}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:1.02rem;margin:0 0 10px;color:var(--p)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.bar label{display:flex;flex-direction:column;font-size:.78rem;color:var(--soft);gap:3px}
+select,input{padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:#fff;min-width:0}
+.btn{background:var(--p);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer;min-height:40px}
+.btn.alt{background:#fff;color:var(--p);border:1px solid var(--p)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:1.9rem;color:var(--p);line-height:1.15}.kpi span{font-size:.85rem;color:var(--ink)}.kpi small{display:block;color:var(--soft);font-size:.74rem;margin-top:4px}
+.kpi.na b{font-size:1rem;color:var(--soft);font-weight:600;padding:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.row{display:grid;grid-template-columns:minmax(80px,170px) 1fr 40px;gap:8px;align-items:center;font-size:.88rem;margin:5px 0}
+.row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .b{background:#eef3ef;border-radius:6px;height:14px;overflow:hidden}.row .b i{display:block;height:100%;background:var(--s)}.row .n{text-align:right;font-weight:600}
+.msg{padding:12px 14px;border-radius:10px;font-size:.92rem;margin-bottom:16px}.msg.err{background:#fdecea;border:1px solid #f3b8b3}.msg.info{background:#fff7e0;border:1px solid #f0d78a}
+.src{font-size:.75rem;color:var(--soft);margin-top:8px}
+svg text{font-size:10px;fill:#5b655f}
+[hidden]{display:none!important}
+code{background:#eef3ef;padding:1px 5px;border-radius:4px}
+.empty{color:var(--soft);font-size:.9rem;padding:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/img/brand/logo.png" alt="Logo" />
+  <h1>Dashboard Marketing</h1>
+  <a href="tong-quan.html">Tổng quan</a><a href="index.html">✏️ Sửa nội dung</a><a href="../index.html" target="_blank">Xem website ↗</a>
+</header>
+<main>
+  <div id="setup"></div>
+
+  <div class="card">
+    <div class="bar">
+      <label>Thời gian<select id="f-range"><option value="today">Hôm nay</option><option value="yesterday">Hôm qua</option><option value="7" selected>7 ngày gần nhất</option><option value="30">30 ngày gần nhất</option><option value="month">Tháng này</option><option value="lastmonth">Tháng trước</option><option value="custom">Tùy chọn...</option></select></label>
+      <label id="l-from" hidden>Từ ngày<input type="date" id="f-from"></label>
+      <label id="l-to" hidden>Đến ngày<input type="date" id="f-to"></label>
+      <label>Nguồn<select id="f-ch"><option value="">Tất cả nguồn</option></select></label>
+      <label>Sản phẩm<select id="f-sp"><option value="">Tất cả sản phẩm</option></select></label>
+      <button class="btn" id="f-go">Làm mới dữ liệu</button>
+      <span id="stamp" class="src" style="margin:0 0 6px"></span>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpi-lead"></div>
+
+  <h2 style="margin:6px 2px 8px">Truy cập website <span style="font-weight:400;color:var(--soft);font-size:.82rem">— nguồn: Google Analytics 4</span></h2>
+  <div class="kpis" id="kpi-traffic"></div>
+
+  <div class="card"><h2>Lead theo ngày</h2><div id="c-day"></div><div class="src">Nguồn dữ liệu: Google Sheet (bản ghi Lead thực tế đã lưu). Không gồm dòng thử nghiệm.</div></div>
+
+  <div class="grid2">
+    <div class="card"><h2>Lead theo nguồn</h2><div id="c-ch"></div><div class="src">Nguồn gộp từ UTM, click ID, referrer lưu cùng Lead (nguồn gần nhất trước khi gửi form).</div></div>
+    <div class="card"><h2>Lead theo sản phẩm quan tâm</h2><div id="c-sp"></div></div>
+    <div class="card"><h2>Lead theo trang đích đầu tiên</h2><div id="c-land"></div></div>
+    <div class="card"><h2>Lead theo chiến dịch (UTM Campaign)</h2><div id="c-camp"></div></div>
+    <div class="card"><h2>Thiết bị</h2><div id="c-dev"></div></div>
+    <div class="card"><h2>Tình trạng xử lý</h2><div id="c-st"></div><div class="src">"Mới" = chưa xử lý. Đội Sales đổi cột "Trạng thái xử lý" trong Google Sheet (VD: Đã gọi, Đã chốt).</div></div>
+  </div>
+
+  <div class="card"><h2>Cách đọc số liệu</h2>
+    <p style="margin:0 0 6px;font-size:.9rem"><b>Lead</b> (Google Sheet) khác với <b>lượt truy cập</b> (GA4) và <b>sự kiện</b> (Pixel). Dashboard không cộng gộp số từ nhiều nền tảng. Các ô "Chưa kết nối" sẽ có số liệu khi nối GA4 (xem ghi chú ở trên cùng).</p>
+    <p style="margin:0;font-size:.9rem">Múi giờ ngày theo cài đặt dự án Apps Script. Dữ liệu cá nhân của khách (tên, SĐT) không hiện ở đây; xem trong Google Sheet.</p>
+  </div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var EP="", KEY="";try{KEY=sessionStorage.getItem("ntg_admin_key")||""}catch(e){}
+function ymd(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+function range(){
+  var v=$("f-range").value,t=new Date(),a=new Date(t),b=new Date(t);
+  if(v==="yesterday"){a.setDate(a.getDate()-1);b=new Date(a)}
+  else if(v==="7"){a.setDate(a.getDate()-6)}
+  else if(v==="30"){a.setDate(a.getDate()-29)}
+  else if(v==="month"){a=new Date(t.getFullYear(),t.getMonth(),1)}
+  else if(v==="lastmonth"){a=new Date(t.getFullYear(),t.getMonth()-1,1);b=new Date(t.getFullYear(),t.getMonth(),0)}
+  else if(v==="custom"){return {from:$("f-from").value||ymd(t),to:$("f-to").value||ymd(t)}}
+  return {from:ymd(a),to:ymd(b)};
+}
+function bars(el,obj,limit){
+  var k=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a]}).slice(0,limit||8),max=k.length?obj[k[0]]:1;
+  el.innerHTML=k.length?k.map(function(x){return '<div class="row"><span class="t" title="'+esc(x)+'">'+esc(x)+'</span><span class="b"><i style="width:'+Math.max(3,obj[x]/max*100)+'%"></i></span><span class="n">'+obj[x]+'</span></div>'}).join(""):'<div class="empty">Chưa có dữ liệu trong khoảng này.</div>';
+}
+function days(el,r,byDay){
+  var a=new Date(r.from+"T00:00:00"),b=new Date(r.to+"T00:00:00"),d=[],n=0;
+  for(var x=new Date(a);x<=b&&n<400;x.setDate(x.getDate()+1),n++){var k=ymd(x);d.push([k,byDay[k]||0])}
+  var max=Math.max.apply(null,d.map(function(z){return z[1]}).concat([1])),W=Math.max(300,d.length*26),H=150,bw=Math.min(22,(W-30)/d.length-4);
+  var s='<div style="overflow-x:auto"><svg width="'+W+'" height="'+(H+34)+'" role="img" aria-label="Lead theo ngày">';
+  d.forEach(function(z,i){var h=z[1]/max*H,xx=24+i*((W-30)/d.length);
+    s+='<rect x="'+xx+'" y="'+(H-h+8)+'" width="'+bw+'" height="'+h+'" rx="3" fill="#7BA68B"><title>'+z[0]+': '+z[1]+' lead</title></rect>';
+    if(z[1])s+='<text x="'+(xx+bw/2)+'" y="'+(H-h+4)+'" text-anchor="middle">'+z[1]+'</text>';
+    if(d.length<=14||i%Math.ceil(d.length/14)===0)s+='<text x="'+(xx+bw/2)+'" y="'+(H+24)+'" text-anchor="middle">'+z[0].slice(8)+'/'+z[0].slice(5,7)+'</text>';});
+  el.innerHTML=s+'</svg></div>';
+}
+function kpi(el,items){el.innerHTML=items.map(function(i){return '<div class="kpi'+(i.na?" na":"")+'"><b>'+i.v+'</b><span>'+i.t+'</span><small>'+i.s+'</small></div>'}).join("")}
+function fill(sel,list,first){var cur=sel.value;sel.innerHTML='<option value="">'+first+'</option>'+list.map(function(x){return '<option>'+esc(x)+'</option>'}).join("");if(list.indexOf(cur)>=0)sel.value=cur}
+function setup(html){$("setup").innerHTML='<div class="msg info">'+html+'</div>'}
+function load(){
+  var r=range();
+  $("stamp").textContent="Đang tải...";
+  var url=EP+(EP.indexOf("?")<0?"?":"&")+"action=report&key="+encodeURIComponent(KEY)+"&from="+r.from+"&to="+r.to+"&nguon="+encodeURIComponent($("f-ch").value)+"&sp="+encodeURIComponent($("f-sp").value);
+  fetch(url).then(function(x){return x.json()}).then(function(d){
+    if(d.ok&&!d.byDay){d.ok=false;d.error="old_code"}
+    if(!d.ok){
+      $("stamp").textContent="";
+      var m={no_key:"Apps Script chưa bật báo cáo. Làm theo bước \"Bật Dashboard\" trong <code>integrations/google-apps-script/HUONG-DAN.md</code> (đặt ADMIN_KEY, dán lại code mới, triển khai phiên bản mới).",forbidden:"Mã quản trị không đúng. Nhập lại mã bên dưới.",layout:"Tab Google Sheet có cấu trúc cột khác dự kiến nên không đọc được. Báo em để ánh xạ lại.",old_code:"Apps Script đang chạy code CŨ (chưa có báo cáo). Dán lại file <code>Code.gs</code> mới và triển khai phiên bản mới (xem HUONG-DAN.md, mục \"Bật Dashboard\").",server:"Apps Script gặp lỗi khi tính báo cáo."}[d.error]||"Lỗi không rõ.";
+      setup('<b style="color:#b3261e">Chưa xem được số liệu.</b> '+m+(d.error==="forbidden"||d.error==="no_key"?keyForm():""));bindKey();return;
+    }
+    $("setup").innerHTML="";
+    fill($("f-ch"),d.options.channels,"Tất cả nguồn");fill($("f-sp"),d.options.products,"Tất cả sản phẩm");
+    $("stamp").textContent="Cập nhật lúc "+new Date(d.generatedAt).toLocaleTimeString("vi-VN")+" · dữ liệu đọc trực tiếp từ Google Sheet";
+    kpi($("kpi-lead"),[{v:d.total,t:"Lead hợp lệ",s:"Trong khoảng đã chọn · Google Sheet"},{v:d.todayCount,t:"Lead hôm nay",s:"Theo bộ lọc nguồn/sản phẩm"},{v:d.unhandled,t:"Lead chưa xử lý",s:'Trạng thái "Mới"'},{v:Object.keys(d.byChannel).length,t:"Số nguồn có Lead",s:"Facebook, TikTok, Google..."},{v:"Chưa tính được",t:"Tỷ lệ chuyển đổi",s:"Cần số Sessions từ GA4",na:1}]);
+    days($("c-day"),d,d.byDay);bars($("c-ch"),d.byChannel);bars($("c-sp"),d.byProduct);bars($("c-land"),d.byLanding,6);bars($("c-camp"),d.byCampaign,6);bars($("c-dev"),d.byDevice);bars($("c-st"),d.byStatus);
+    traffic(r,d.total);
+    if(d.test)$("stamp").textContent+=" · đã bỏ qua "+d.test+" dòng thử nghiệm";
+  }).catch(function(){$("stamp").textContent="";setup('<b style="color:#b3261e">Không kết nối được Apps Script.</b> Kiểm tra địa chỉ trong CMS (Cài đặt → Tích hợp Google Sheets) và cách triển khai (Ai cũng có thể truy cập).')});
+}
+function keyForm(){return '<div class="bar" style="margin-top:10px"><label>Mã quản trị (ADMIN_KEY)<input type="password" id="key-in" autocomplete="off" value="'+esc(KEY)+'"></label><button class="btn" id="key-go">Lưu & xem</button></div>'}
+function bindKey(){var b=$("key-go");if(b)b.onclick=function(){KEY=$("key-in").value.trim();try{sessionStorage.setItem("ntg_admin_key",KEY)}catch(e){}load()}}
+// Chưa có dữ liệu GA4 -> hiện trạng thái chưa kết nối, KHÔNG bịa số
+function traffic(r,leads){
+  var na=function(why){kpi($("kpi-traffic"),["Lượt truy cập (Sessions)","Khách truy cập (Users)","Lượt xem trang (Page Views)","Lượt xem sản phẩm","Lượt xem bài viết","Bấm Zalo / Messenger / Hotline"].map(function(x){return {v:"Chưa kết nối",t:x,s:why,na:1}}))};
+  var cr=function(v,s){var k=$("kpi-lead").lastElementChild;if(k)k.outerHTML='<div class="kpi'+(v?"":" na")+'"><b>'+(v||"Chưa tính được")+'</b><span>Tỷ lệ chuyển đổi</span><small>'+s+'</small></div>'};
+  fetch("../content/cai-dat/tracking.json",{cache:"no-store"}).then(function(x){return x.json()}).then(function(c){
+    var wu=(c.worker_url||"").trim(),ga=(c.ga4_id||"").trim()&&c.ga4_bat!==false;
+    if(!wu){na(ga?"Đã gắn GA4 trên website nhưng chưa có Worker để đọc số liệu (Giai đoạn 4, xem HUONG-DAN-CLOUDFLARE.md).":"Chưa gắn GA4 và chưa có Worker (CMS → Tracking & Marketing).");return}
+    if(!KEY){na("Nhập mã quản trị ở trên để đọc GA4.");return}
+    fetch(wu.replace(/\/$/,"")+"/api/ga4?from="+r.from+"&to="+r.to,{headers:{Authorization:"Bearer "+KEY}}).then(function(x){return x.json()}).then(function(d){
+      if(!d.ok){na({ga4_not_configured:"Worker chưa cấu hình GA4 (GA4_PROPERTY_ID / GA_SERVICE_ACCOUNT).",forbidden:"Mã quản trị không khớp với ADMIN_KEY của Worker.",no_key:"Worker chưa đặt ADMIN_KEY.",google_auth:"Worker không đăng nhập được Google (kiểm tra khóa dịch vụ).",ga4_api_403:"Tài khoản dịch vụ chưa được thêm vào GA4 (quyền Người xem)."}[d.error]||("Lỗi đọc GA4: "+(d.error||"?")));return}
+      var e=d.events||{},t=d.totals,src="Nguồn: GA4 · "+d.from+" → "+d.to;
+      kpi($("kpi-traffic"),[{v:t.sessions,t:"Lượt truy cập (Sessions)",s:src},{v:t.users,t:"Khách truy cập (Users)",s:src},{v:t.pageViews,t:"Lượt xem trang (Page Views)",s:src},{v:e.view_item||0,t:"Lượt xem sản phẩm",s:"Sự kiện view_item · GA4"},{v:e.view_blog||0,t:"Lượt xem bài viết",s:"Sự kiện view_blog · GA4"},{v:(e.click_zalo||0)+" / "+(e.click_messenger||0)+" / "+(e.click_hotline||0),t:"Bấm Zalo / Messenger / Hotline",s:"Sự kiện click_* · GA4"}]);
+      if(t.sessions>0&&leads!=null&&!$("f-ch").value&&!$("f-sp").value)cr((leads/t.sessions*100).toFixed(1)+"%","Lead (Google Sheet) ÷ Sessions (GA4) — hai nguồn khác nhau, chỉ để tham khảo");
+      else cr("","Chỉ tính khi không lọc nguồn/sản phẩm và GA4 có số Sessions");
+    }).catch(function(){na("Không kết nối được Worker. Kiểm tra địa chỉ và địa chỉ website đã nằm trong ALLOWED_ORIGINS.")});
+  }).catch(function(){});
+}
+$("f-range").onchange=function(){var c=this.value==="custom";$("l-from").hidden=$("l-to").hidden=!c;if(!c)load()};
+$("f-go").onclick=load;$("f-ch").onchange=load;$("f-sp").onchange=load;
+traffic(range(),null);
+var q=new URLSearchParams(location.search);
+fetch("../content/cai-dat/tich-hop.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(c){
+  EP=(c.lead_endpoint||"").trim();
+  if(q.get("ep")&&/^http:\/\/localhost:\d+\//.test(q.get("ep")))EP=q.get("ep"); // chỉ để thử trên máy
+  if(!EP){setup("<b>Chưa kết nối Google Sheets.</b> Dán địa chỉ Apps Script ở CMS (Cài đặt → Tích hợp Google Sheets) trước.");kpi($("kpi-lead"),[]);return}
+  if(!KEY&&!(q.get("key"))){setup("Nhập mã quản trị để xem số liệu Lead."+keyForm());bindKey();return}
+  if(q.get("key")){KEY=q.get("key")}
+  load();
+});
+</script>
+</body>
+</html>

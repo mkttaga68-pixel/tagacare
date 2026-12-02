@@ -1,0 +1,14 @@
+{
+  "name": "ntg-website",
+  "private": true,
+  "description": "Website Nguyen Tra Giang (web tinh + Decap CMS)",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "cms": "npx --yes decap-server",
+    "dev": "node scripts/dev.js"
+  },
+  "devDependencies": {
+    "marked": "^18.4.0",
+    "yaml": "^2.9.1"
+  }
+}

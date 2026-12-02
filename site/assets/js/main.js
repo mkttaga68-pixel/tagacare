@@ -1,7 +1,10 @@
 // NTG MVP — JS thuần, không framework.
 // CMS:CONFIG-BEGIN
-var NTG_LEAD_ENDPOINT = "";
+var NTG_LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbz3-vglDd1hcEvgc3RaQxLpPIgDHIIQgs7zI81_q1m8yQM1mgLNiBlGI0PUQuw_2GNQ/exec";
 // CMS:CONFIG-END
+// CMS:TRACK-BEGIN
+var NTG_TRACK = {};
+// CMS:TRACK-END
 
 // ===== Nguồn truy cập (UTM, click ID, first/last touch) + gửi Lead (Giai đoạn 1, DEC-011) =====
 // Chỉ lưu thông tin chiến dịch (không lưu họ tên/SĐT) trong localStorage của trình duyệt khách.
@@ -90,7 +93,132 @@ var NTG = (function () {
   setTimeout(flush, 1500);
   return { context: context, newId: newId, submit: submit, enabled: function () { return !!NTG_LEAD_ENDPOINT; } };
 })();
+
+// ===== Đo lường (Giai đoạn 2, DEC-012): bộ sự kiện tập trung + công cụ chỉ tải SAU KHI khách đồng ý =====
+// ID cấu hình trong CMS (Cài đặt > Tracking & Marketing). Có GTM -> GTM chịu trách nhiệm phát GA4/Pixel (không cài trùng trực tiếp).
+var NTGT = (function () {
+  var FBC_TS = Date.now(), C = NTG_TRACK || {}, KC = "ntg_consent_v1", pending = [], consent = null, loaded = false;
+  var debug = /[?&]ntg_debug=1/.test(location.search);
+  function ls() { try { return window.localStorage; } catch (e) { return null; } }
+  function getConsent() { try { return JSON.parse(ls().getItem(KC) || "null"); } catch (e) { return null; } }
+  function setConsent(v) { try { ls().setItem(KC, JSON.stringify(v)); } catch (e) {} }
+  function rid() { return (window.crypto && crypto.getRandomValues) ? Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(8)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("") : String(Math.random()).slice(2); }
+  function sid() { try { var k = "ntg_sid", v = sessionStorage.getItem(k); if (!v) { v = rid(); sessionStorage.setItem(k, v); } return v; } catch (e) { return "na"; } }
+  function pageInfo() {
+    var p = location.pathname.replace(/\/index\.html$/, "/"), m;
+    if (p === "/" || p === "") return { type: "home" };
+    if (/\/san-pham\.html$/.test(p)) return { type: "product_list" };
+    if ((m = p.match(/\/san-pham\/([^\/]+?)(\.html)?$/))) return { type: "product", id: m[1] };
+    if (/\/blog\/$/.test(p)) return { type: "blog_list" };
+    if ((m = p.match(/\/blog\/([^\/]+?)(\.html)?$/))) return { type: "blog_post", id: m[1] };
+    if (/chat-luong/.test(p)) return { type: "quality" };
+    if (/lien-he/.test(p)) return { type: "contact" };
+    if (/gioi-thieu/.test(p)) return { type: "about" };
+    if (/cau-chuyen-khach-hang|ket-qua/.test(p)) return { type: "stories" };
+    if (/chinh-sach/.test(p)) return { type: "policy" };
+    return { type: "other" };
+  }
+  var VIA_GTM = !!C.gtm_id;
+  function allowed(kind) { return consent && consent[kind]; }
+  // ---- nạp công cụ (chỉ gọi sau khi có đồng ý) ----
+  function loadScript(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
+  function boot() {
+    if (loaded) return; loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    if (VIA_GTM) {
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      loadScript("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(C.gtm_id));
+      return; // GA4/Pixel/Clarity do GTM quản lý -> không cài trực tiếp để khỏi trùng
+    }
+    if (C.ga4_id && allowed("a")) {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag("js", new Date()); gtag("config", C.ga4_id, { send_page_view: false });
+      loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(C.ga4_id));
+    }
+    if (C.clarity_id && allowed("a")) {
+      (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, "clarity", "script", C.clarity_id);
+    }
+    if (C.meta_pixel_id && allowed("m")) {
+      (function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", C.meta_pixel_id);
+    }
+    if (C.tiktok_pixel_id && allowed("m")) {
+      (function (w, d, t) { w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || []; ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie"]; ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; }; for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]); ttq.load = function (e) { var n = "https://analytics.tiktok.com/i18n/pixel/events.js"; ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = n; ttq._t = ttq._t || {}; ttq._t[e] = +new Date; var o = d.createElement("script"); o.async = !0; o.src = n + "?sdkid=" + e + "&lib=" + t; var a = d.getElementsByTagName("script")[0]; a.parentNode.insertBefore(o, a); }; ttq.load(C.tiktok_pixel_id); })(window, document, "ttq");
+    }
+  }
+  // ---- phát một sự kiện tới đúng công cụ ----
+  var META = { page_view: "PageView", view_item: "ViewContent", search: "Search", generate_lead: "Lead", click_zalo: "Contact", click_messenger: "Contact", click_hotline: "Contact" };
+  var TT = { view_item: "ViewContent", search: "Search", generate_lead: "SubmitForm", click_zalo: "Contact", click_messenger: "Contact", click_hotline: "Contact" };
+  function dispatch(p) {
+    if (debug) console.log("[NTG]", p.event, p);
+    if (VIA_GTM) { window.dataLayer.push(p); return; }
+    var prm = {}; Object.keys(p).forEach(function (k) { if (k !== "event") prm[k] = p[k]; });
+    if (window.gtag && C.ga4_id && allowed("a")) gtag("event", p.event, prm);
+    if (window.clarity && C.clarity_id && allowed("a") && p.event !== "page_view") clarity("event", p.event);
+    if (window.fbq && C.meta_pixel_id && allowed("m") && META[p.event]) fbq("track", META[p.event], p.product_id ? { content_ids: [p.product_id], content_type: "product" } : {}, { eventID: p.event_id });
+    if (window.ttq && C.tiktok_pixel_id && allowed("m")) {
+      if (p.event === "page_view") ttq.page(); else if (TT[p.event]) ttq.track(TT[p.event], p.product_id ? { content_id: p.product_id } : {}, { event_id: p.event_id });
+    }
+  }
+  function track(name, extra) {
+    var pi = pageInfo(), ctx = NTG.context();
+    var p = { event: name, event_id: (extra && extra.event_id) || rid(), timestamp: new Date().toISOString(), page_url: location.origin + location.pathname, page_type: pi.type, device_type: ctx.device, session_id: sid(), campaign_source: ctx.nguon, utm_campaign: ctx.utm_campaign };
+    if (pi.type === "product") p.product_id = pi.id;
+    if (extra) Object.keys(extra).forEach(function (k) { p[k] = extra[k]; });
+    if (consent === null) { pending.push(p); return; } // chờ khách chọn
+    if (!allowed("a") && !allowed("m")) return;        // từ chối -> không phát gì
+    emit(p);
+  }
+  // ---- gửi cùng sự kiện lên máy chủ (Meta CAPI / TikTok Events API) — chỉ khi có đồng ý Marketing; cùng event_id để khử trùng với Pixel ----
+  var SERVER_EVENTS = { page_view: 1, view_item: 1, search: 1, generate_lead: 1, click_zalo: 1, click_messenger: 1, click_hotline: 1 };
+  function cookie(n) { var m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
+  function serverSend(p) {
+    if (!C.worker_url || !allowed("m") || !SERVER_EVENTS[p.event]) return;
+    var cid = NTG.context().click_id || "", ttclid = (cid.match(/ttclid=([^;]+)/) || [])[1] || "", fbclid = (cid.match(/fbclid=([^;]+)/) || [])[1] || "";
+    var body = { event_name: p.event, event_id: p.event_id, event_time: Math.floor(Date.parse(p.timestamp) / 1000), page_url: p.page_url, referrer: (document.referrer || "").slice(0, 300), consent_marketing: true,
+      fbp: cookie("_fbp"), fbc: cookie("_fbc") || (fbclid ? "fb.1." + FBC_TS + "." + fbclid : ""), ttp: cookie("_ttp"), ttclid: ttclid, product_id: p.product_id || "", search_term: p.search_term || "" };
+    try { fetch(C.worker_url.replace(/\/$/, "") + "/api/event", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  function emit(p) { dispatch(p); serverSend(p); }
+  function decide(v) {
+    consent = v; setConsent({ a: v.a ? 1 : 0, m: v.m ? 1 : 0, ts: Date.now() });
+    if (consent.a || consent.m) { boot(); var q = pending; pending = []; q.forEach(emit); }
+    else pending = [];
+  }
+  // ---- banner đồng ý ----
+  function banner(force) {
+    if (document.getElementById("ntg-consent")) return;
+    var root = (document.querySelector(".header-search") || {}).getAttribute ? document.querySelector(".header-search").getAttribute("data-root") || "" : "";
+    var d = document.createElement("div"); d.id = "ntg-consent"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookie và đo lường");
+    d.innerHTML = '<p>Trà Giang dùng cookie và công cụ đo lường (Google, Meta, TikTok, Microsoft Clarity) để hiểu anh chị xem nội dung nào và cải thiện website. Không dùng để bán dữ liệu. Chi tiết tại <a href="' + root + 'chinh-sach/bao-mat.html">Chính sách bảo mật</a>.</p><div><button type="button" data-v="all">Đồng ý</button><button type="button" data-v="no" class="alt">Chỉ cần thiết</button></div>';
+    d.addEventListener("click", function (e) { var v = e.target.getAttribute && e.target.getAttribute("data-v"); if (!v) return; decide(v === "all" ? { a: 1, m: 1 } : { a: 0, m: 0 }); d.remove(); });
+    document.body.appendChild(d);
+  }
+  function anyTool() { return !!(C.gtm_id || C.ga4_id || C.meta_pixel_id || C.tiktok_pixel_id || C.clarity_id); }
+  function init() {
+    if (!anyTool()) return;                           // chưa cấu hình công cụ nào: không hiện banner, không phát gì
+    var c = getConsent(); if (c) { consent = { a: !!c.a, m: !!c.m }; if (consent.a || consent.m) boot(); } else banner();
+    var f = document.querySelector(".site-footer .legal");
+    if (f) { var a = document.createElement("a"); a.href = "#"; a.textContent = " · Cài đặt cookie"; a.addEventListener("click", function (e) { e.preventDefault(); consent = null; try { ls().removeItem(KC); } catch (x) {} banner(); }); f.appendChild(a); }
+    var pi = pageInfo();
+    track("page_view");
+    if (pi.type === "product_list") track("view_item_list");
+    if (pi.type === "product") track("view_item");
+    if (pi.type === "blog_post") track("view_blog");
+    if (pi.type === "quality") track("view_quality_document");
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]"); if (!a) return; var h = a.getAttribute("href") || "";
+      if (/zalo\.me/.test(h)) track("click_zalo"); else if (/m\.me|messenger\.com/.test(h)) track("click_messenger"); else if (/^tel:/.test(h)) track("click_hotline");
+    });
+    var started = {};
+    document.addEventListener("focusin", function (e) { var f = e.target.closest && e.target.closest("form[data-lead-form]"); if (f && !started[f.className + f.querySelector("input").id]) { started[f.className + f.querySelector("input").id] = 1; track("form_start"); } });
+    var st; document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest(".header-search") && e.target.value && e.target.value.trim().length >= 2) { clearTimeout(st); var q = e.target.value; st = setTimeout(function () { track("search", { search_term: q.slice(0, 60) }); }, 900); } });
+  }
+  return { track: track, init: init, status: function () { return { consent: consent, via_gtm: VIA_GTM, loaded: loaded }; } };
+})();
+
 document.addEventListener("DOMContentLoaded", function () {
+  NTGT.init();
   // Toggle menu mobile
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector("nav.main-nav");
@@ -381,8 +509,8 @@ document.addEventListener("DOMContentLoaded", function () {
           form.removeAttribute("data-lead-id");
           form.reset();
           // Sự kiện cho công cụ đo lường (Giai đoạn 2): chỉ sau khi đã lưu thành công, KHÔNG kèm họ tên/SĐT
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: "generate_lead", event_id: item.lead_id, lead_product: item.san_pham, page_url: item.trang_gui_form });
+          NTGT.track("form_submit", { form_name: "tu_van" });
+          NTGT.track("generate_lead", { event_id: item.lead_id, lead_product: item.san_pham });
         } else if (r.status === "invalid") {
           if (error) { error.style.display = "block"; error.textContent = "Thông tin chưa hợp lệ, anh chị kiểm tra lại họ tên và số điện thoại."; }
           form.removeAttribute("data-lead-id");

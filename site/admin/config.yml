@@ -98,3 +98,20 @@ collections:
         file: site/content/cai-dat/tich-hop.json
         fields:
           - { name: lead_endpoint, label: "Địa chỉ Web App Apps Script (dạng https://script.google.com/macros/s/.../exec)", widget: string, required: false, hint: "Để trống = form chạy chế độ thử nghiệm, KHÔNG lưu dữ liệu. Cách lấy địa chỉ: xem integrations/google-apps-script/HUONG-DAN.md" }
+      - name: tracking
+        label: Tracking & Marketing (GA4, GTM, Pixel, Clarity, Search Console)
+        file: site/content/cai-dat/tracking.json
+        fields:
+          - { name: gtm_id, label: "Google Tag Manager — Container ID (GTM-XXXXXXX)", widget: string, required: false, hint: "Nếu điền GTM: GTM chịu trách nhiệm phát GA4/Pixel/Clarity, website sẽ KHÔNG cài trực tiếp các mã bên dưới để tránh trùng. Khi đó hãy cấu hình các thẻ ngay trong GTM." }
+          - { name: gtm_bat, label: Bật GTM, widget: boolean, default: true }
+          - { name: ga4_id, label: "Google Analytics 4 — Measurement ID (G-XXXXXXXXXX)", widget: string, required: false }
+          - { name: ga4_bat, label: Bật GA4, widget: boolean, default: true }
+          - { name: meta_pixel_id, label: "Meta Pixel ID (dãy số)", widget: string, required: false }
+          - { name: meta_pixel_bat, label: Bật Meta Pixel, widget: boolean, default: true }
+          - { name: tiktok_pixel_id, label: "TikTok Pixel ID", widget: string, required: false }
+          - { name: tiktok_pixel_bat, label: Bật TikTok Pixel, widget: boolean, default: true }
+          - { name: clarity_id, label: "Microsoft Clarity — Project ID", widget: string, required: false }
+          - { name: clarity_bat, label: Bật Clarity, widget: boolean, default: true }
+          - { name: search_console_token, label: "Google Search Console — mã trong thẻ meta xác minh (chỉ phần content=\"...\")", widget: string, required: false }
+          - { name: worker_url, label: "Máy chủ Cloudflare Worker (https://ten.workers.dev) — gửi sự kiện Meta CAPI / TikTok Events API", widget: string, required: false, hint: "Điền sau khi triển khai Worker (xem integrations/cloudflare-worker/HUONG-DAN-CLOUDFLARE.md). Để trống = không gửi sự kiện từ máy chủ." }
+          - { name: capi_bat, label: Bật gửi sự kiện từ máy chủ, widget: boolean, default: true }
