@@ -20,7 +20,7 @@ tu_khoa: "chất xơ thực vật rau củ đường ruột vóc dáng bác sĩ 
 thoi_gian_doc: ""
 ---
 
-<img alt="Ly nước rau xanh trên bàn phòng khách" src="../assets/img/blog/chat-xo-cup-tra-phong-khach.png" style="width:100%;max-height:520px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
+<img alt="Rau củ tươi xanh, bánh mì và cà chua trên bàn bếp" src="../assets/img/blog/chat-xo-rau-cu-banh-mi.png" style="width:100%;max-height:520px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
 
 Có bao giờ mở tủ lạnh hay ghé quầy rau ngoài chợ, nhìn mớ rau muống, bó mồng tơi hay quả cà chua giá chỉ vài nghìn đồng mà chúng ta từng tự hỏi: Tại sao một thứ rẻ tiền, bình dân đến thế lại có thể là chìa khóa giúp vòng eo và đường ruột nhẹ nhõm hơn?
 
@@ -61,6 +61,8 @@ Ngược lại, nếu anh chị chỉ ăn thịt cá mà thiếu chất xơ, cá
 Bác sĩ Will khuyên chúng ta nên ăn đa dạng nhiều loài thực vật để đường ruột khỏe mạnh. Thế nhưng trong cuộc sống hiện đại tất bật, rất ít anh chị có đủ thời gian để tự tay đi chợ, nhặt rau và nấu nướng đủ loại thực vật phong phú mỗi ngày.
 
 Đó là lý do Trà Giang đóng gói giải pháp chất xơ và hỗ trợ đường ruột thành bộ 3 sản phẩm tiện lợi để anh chị dễ áp dụng. Câu chuyện của bác sĩ Will chỉ là kiến thức Trà Giang chia sẻ, bác sĩ không liên quan đến sản phẩm của Trà Giang.
+
+<img alt="Combo 3 sản phẩm G-Fiber Complex, JUMSTART và Trà thảo mộc của Trà Giang" loading="lazy" decoding="async" src="../assets/img/san-pham/combo-3-banner.jpg" style="width:100%;max-width:520px;height:auto;display:block;margin:16px auto;border-radius:var(--radius);box-shadow:var(--shadow)"/>
 
 - **Ban ngày:** G-Fiber Complex, như miếng bọt biển no lâu
 - **Trước bữa ăn:** JUMSTART, như người bảo vệ gác cổng
