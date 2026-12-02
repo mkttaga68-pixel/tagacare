@@ -82,7 +82,7 @@ Muốn kiểm soát cân nặng bền vững, anh chị không cần phải bắ
 Hãy bấm Nhắn Zalo để trò chuyện 1-1 cùng Trà Giang. Trà Giang sẽ hỏi kỹ về lịch sinh hoạt, giờ ăn uống của anh chị để tư vấn giải pháp phù hợp nhất.
 
 <div class="cta-row" style="margin:20px 0">
-<a class="btn btn-primary" href="https://zalo.me/3517734076210472009">Nhắn Zalo cùng Trà Giang</a>
+<a class="btn btn-primary" href="https://zalo.me/0373633811">Nhắn Zalo cùng Trà Giang</a>
 </div>
 
 ### LƯU Ý AN TOÀN TỪ NHÀ SẢN XUẤT:

@@ -106,7 +106,7 @@ Nếu anh chị đã từng thử nhiều cách, đã giảm ăn, đã tập luy
 Trà Giang cùng đội ngũ trợ lý sẽ trực tiếp lắng nghe, hỏi kỹ về tình trạng tiêu hóa, thói quen ăn uống của anh chị để tư vấn một liệu trình Combo Thải Độc – Gọn Dáng phù hợp nhất với cơ địa của riêng anh chị.
 
 <div class="cta-row" style="margin:20px 0">
-<a class="btn btn-primary" href="https://zalo.me/3517734076210472009">Nhắn Zalo cùng Trà Giang</a>
+<a class="btn btn-primary" href="https://zalo.me/0373633811">Nhắn Zalo cùng Trà Giang</a>
 </div>
 
 ### LƯU Ý AN TOÀN TỪ TRÀ GIANG:

@@ -97,7 +97,7 @@ Nếu anh chị đang cảm thấy mệt mỏi vì chiếc bụng nặng nề, b
 Chỉ cần để lại chiều cao, cân nặng và thói quen sinh hoạt hiện tại, Trà Giang sẽ trực tiếp tư vấn và đồng hành cùng anh chị trên con đường lấy lại vóc dáng nhẹ nhõm, khỏe đẹp nhất!
 
 <div class="cta-row" style="margin:20px 0">
-<a class="btn btn-primary" href="https://zalo.me/3517734076210472009">Nhắn Zalo cùng Trà Giang</a>
+<a class="btn btn-primary" href="https://zalo.me/0373633811">Nhắn Zalo cùng Trà Giang</a>
 </div>
 
 <p class="form-note"><strong>Lưu ý:</strong> Sản phẩm là thực phẩm bổ sung hỗ trợ sức khỏe, không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</p>

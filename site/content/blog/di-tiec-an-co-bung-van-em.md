@@ -84,7 +84,7 @@ Nếu cuối tuần này hay sắp tới anh chị có nhiều lịch tiệc tù
 👉 Anh chị cứ nhắn tin trực tiếp cho Trà Giang: Giang sẽ hướng dẫn cụ thể cách canh giờ uống từng gói sao cho thuận tiện và phù hợp nhất với lịch sinh hoạt của anh chị nhé!
 
 <div class="cta-row" style="margin:20px 0">
-<a class="btn btn-primary" href="https://zalo.me/3517734076210472009">Nhắn Zalo cùng Trà Giang</a>
+<a class="btn btn-primary" href="https://zalo.me/0373633811">Nhắn Zalo cùng Trà Giang</a>
 </div>
 
 <p class="form-note"><strong>Lưu ý:</strong> Sản phẩm là thực phẩm bổ sung hỗ trợ sức khỏe, không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</p>

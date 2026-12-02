@@ -112,7 +112,7 @@ Nếu anh chị còn băn khoăn giảm cân Trà Giang có hiệu quả không 
 👉 Anh chị chỉ cần để lại tin nhắn chia sẻ về chiều cao, cân nặng và tình trạng vòng bụng hiện tại. Trà Giang sẽ trực tiếp tư vấn lộ trình phù hợp, êm ái và đồng hành cùng anh chị nhé!
 
 <div class="cta-row" style="margin:20px 0">
-<a class="btn btn-primary" href="https://zalo.me/3517734076210472009">Nhắn Zalo cùng Trà Giang</a>
+<a class="btn btn-primary" href="https://zalo.me/0373633811">Nhắn Zalo cùng Trà Giang</a>
 </div>
 
 <p class="form-note"><strong>Lưu ý:</strong> Sản phẩm là thực phẩm bổ sung hỗ trợ sức khỏe, không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</p>

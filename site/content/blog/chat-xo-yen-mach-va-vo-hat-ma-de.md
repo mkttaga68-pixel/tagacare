@@ -93,7 +93,7 @@ Chăm sóc sức khỏe và duy trì vóc dáng không nhất thiết phải ho�
 Hãy bấm Nhắn Zalo để nhận tư vấn 1-1 miễn phí. Trà Giang sẽ lắng nghe và hỏi kỹ về thói quen ăn uống, sinh hoạt của anh chị trước khi đưa ra gợi ý có thực sự phù hợp hay không.
 
 <div class="cta-row" style="margin:20px 0">
-<a class="btn btn-primary" href="https://zalo.me/3517734076210472009">Nhận tư vấn miễn phí qua Zalo</a>
+<a class="btn btn-primary" href="https://zalo.me/0373633811">Nhận tư vấn miễn phí qua Zalo</a>
 </div>
 
 ### Lưu ý an toàn từ nhà sản xuất:
