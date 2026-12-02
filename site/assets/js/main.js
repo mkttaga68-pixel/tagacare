@@ -180,26 +180,13 @@ var NTGT = (function () {
     try { fetch(C.worker_url.replace(/\/$/, "") + "/api/event", { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), keepalive: true }).catch(function () {}); } catch (e) {}
   }
   function emit(p) { dispatch(p); serverSend(p); }
-  function decide(v) {
-    consent = v; setConsent({ a: v.a ? 1 : 0, m: v.m ? 1 : 0, ts: Date.now() });
-    if (consent.a || consent.m) { boot(); var q = pending; pending = []; q.forEach(emit); }
-    else pending = [];
-  }
-  // ---- banner đồng ý ----
-  function banner(force) {
-    if (document.getElementById("ntg-consent")) return;
-    var root = (document.querySelector(".header-search") || {}).getAttribute ? document.querySelector(".header-search").getAttribute("data-root") || "" : "";
-    var d = document.createElement("div"); d.id = "ntg-consent"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookie và đo lường");
-    d.innerHTML = '<p>Trà Giang dùng cookie và công cụ đo lường (Google, Meta, TikTok, Microsoft Clarity) để hiểu anh chị xem nội dung nào và cải thiện website. Không dùng để bán dữ liệu. Chi tiết tại <a href="' + root + 'chinh-sach/bao-mat.html">Chính sách bảo mật</a>.</p><div><button type="button" data-v="all">Đồng ý</button><button type="button" data-v="no" class="alt">Chỉ cần thiết</button></div>';
-    d.addEventListener("click", function (e) { var v = e.target.getAttribute && e.target.getAttribute("data-v"); if (!v) return; decide(v === "all" ? { a: 1, m: 1 } : { a: 0, m: 0 }); d.remove(); });
-    document.body.appendChild(d);
-  }
   function anyTool() { return !!(C.gtm_id || C.ga4_id || C.meta_pixel_id || C.tiktok_pixel_id || C.clarity_id); }
   function init() {
-    if (!anyTool()) return;                           // chưa cấu hình công cụ nào: không hiện banner, không phát gì
-    var c = getConsent(); if (c) { consent = { a: !!c.a, m: !!c.m }; if (consent.a || consent.m) boot(); } else banner();
-    var f = document.querySelector(".site-footer .legal");
-    if (f) { var a = document.createElement("a"); a.href = "#"; a.textContent = " · Cài đặt cookie"; a.addEventListener("click", function (e) { e.preventDefault(); consent = null; try { ls().removeItem(KC); } catch (x) {} banner(); }); f.appendChild(a); }
+    if (!anyTool()) return;                           // chưa cấu hình công cụ nào: không phát gì
+    // Không hiện banner xin đồng ý — coi như đồng ý đo lường ngay khi vào trang (quyết định anh Minh).
+    var c = getConsent(); consent = c ? { a: !!c.a, m: !!c.m } : { a: true, m: true };
+    if (!c) setConsent({ a: 1, m: 1, ts: Date.now() });
+    if (consent.a || consent.m) boot();
     var pi = pageInfo();
     track("page_view");
     if (pi.type === "product_list") track("view_item_list");

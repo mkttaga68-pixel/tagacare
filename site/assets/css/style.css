@@ -1304,11 +1304,3 @@ button, input, select, textarea { font-family: inherit; }
   .brand-logo { height: 38px; }
   .brand-name { font-size: .95rem; padding-left: 8px; }
 }
-
-/* Banner đồng ý cookie / đo lường (DEC-012) */
-#ntg-consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 9999; max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--color-border); border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.18); padding: 14px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-#ntg-consent p { margin: 0; flex: 1 1 320px; font-size: .9rem; line-height: 1.5; color: #2b332e; }
-#ntg-consent div { display: flex; gap: 8px; }
-#ntg-consent button { border: 0; border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; background: var(--color-primary); color: #fff; min-height: 44px; }
-#ntg-consent button.alt { background: #eef2ef; color: var(--color-primary); }
-@media (max-width: 859px) { #ntg-consent { bottom: 76px; } }
