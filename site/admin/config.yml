@@ -1,12 +1,15 @@
-# Decap CMS — quản trị nội dung website Nguyễn Trà Giang (DEC-010)
-# Chạy cục bộ: `npm run dev` rồi mở http://localhost:8088/admin/
-# Đường dẫn file tính từ thư mục gốc dự án (nơi có package.json), không phải từ site/.
+# Decap CMS — quản trị nội dung website Nguyễn Trà Giang (DEC-010, DEC-015)
+# Sửa trực tiếp trên tagacare.com/admin/: đăng nhập bằng tài khoản GitHub có quyền
+# vào repo mkttaga68-pixel/tagacare (qua site/functions/api/auth.js + callback.js).
+# Vẫn chạy được cục bộ (`npm run dev`) để xem thử giao diện, nhưng lưu bài sẽ ghi
+# thẳng vào GitHub (không cần decap-server/localhost nữa).
 backend:
-  name: proxy
-  proxy_url: http://localhost:8081/api/v1
+  name: github
+  repo: mkttaga68-pixel/tagacare
   branch: main
+  base_url: https://tagacare.com
+  auth_endpoint: api/auth
 
-local_backend: true
 locale: vi
 site_url: /
 display_url: /
