@@ -223,7 +223,14 @@ async function build() {
     write(f, h);
   }
 
-  console.log(`Đã dựng: ${posts.length} bài blog, ${products.length} sản phẩm.`);
+  // Sitemap: liệt kê mọi trang HTML công khai (bỏ admin/content/assets/functions) để Google tìm thấy nhanh hơn
+  const SITE_URL = "https://tagacare.com";
+  const pages = walk(SITE).map((f) => "/" + path.relative(SITE, f).split(path.sep).join("/")).sort();
+  const today = new Date().toISOString().slice(0, 10);
+  const urlset = pages.map((u) => `  <url><loc>${SITE_URL}${esc(u)}</loc><lastmod>${today}</lastmod></url>`).join("\n");
+  write(path.join(SITE, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlset}\n</urlset>\n`);
+
+  console.log(`Đã dựng: ${posts.length} bài blog, ${products.length} sản phẩm, sitemap ${pages.length} trang.`);
   log.forEach((l) => console.log(" - " + l));
 }
 

@@ -244,6 +244,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ["blog/bot-nua-chen-com-can-van-dung-yen.html","Bớt nửa chén cơm, đi bộ thêm nửa tiếng mà cân vẫn đứng yên: sự thật ít ai nói","combo chất xơ trà thảo mộc giảm cân mỡ cơ ruột"],
     ["blog/la-sen-va-tra-thao-moc.html","Bí quyết nhẹ bụng, hỗ trợ giảm cân tự nhiên từ lá sen sau bữa tối","lá sen trà thảo mộc bữa tối giảm cân"],
     ["blog/chat-xo-yen-mach-va-vo-hat-ma-de.html","Bí quyết bổ sung chất xơ cho người bận rộn: thói quen 30 giây mỗi sáng","chất xơ yến mạch mã đề fiber"],
+    ["blog/fiber-detox-tra-giang-co-tot-khong.html","Fiber detox Trà Giang có tốt không? Review chi tiết từ cơ chế đến trải nghiệm thực tế","fiber detox trà giang có tốt không g-fiber complex giảm cân trà giang có hiệu quả không thải độc đường ruột trà giang bộ 3 trà giang"],
     // CMS:SEARCH-END
     ["san-pham.html", "Sản phẩm", "bột rau xanh g-fiber trà thảo mộc nước uống jumstart combo"],
     ["cau-chuyen-khach-hang.html", "Video khách hàng", "phản hồi feedback câu chuyện video khách hàng"],
