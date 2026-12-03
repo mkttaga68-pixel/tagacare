@@ -2,6 +2,7 @@
 tieu_de: "Bí Quyết Nhẹ Bụng, Hỗ Trợ Giảm Cân Tự Nhiên Từ Lá Sen Sau Bữa Tối"
 tieu_de_ngan: "Trà thảo mộc"
 tieu_de_the: "Bí quyết nhẹ bụng, hỗ trợ giảm cân tự nhiên từ lá sen sau bữa tối"
+ngay_dang: "2026-12-01"
 danh_muc: "Trà thảo mộc"
 nhom: "tra-thao-moc"
 mo_ta_seo: "Lá sen là gì, khoa học nói gì về lá sen, và cách đưa ly trà thảo mộc vào thói quen buổi tối."

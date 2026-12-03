@@ -2,6 +2,7 @@
 tieu_de: "Bớt Nửa Chén Cơm, Đi Bộ Thêm Nửa Tiếng Mà Cân Vẫn Đứng Yên: Sự Thật Đằng Sau Mà Ít Ai Nói Cho Anh Chị Biết"
 tieu_de_ngan: "Combo sản phẩm"
 tieu_de_the: "Bớt nửa chén cơm, đi bộ thêm nửa tiếng mà cân vẫn đứng yên: sự thật ít ai nói"
+ngay_dang: "2026-12-01"
 danh_muc: "Combo sản phẩm"
 nhom: "combo"
 mo_ta_seo: "Vì sao giảm ăn, đi bộ mà cân vẫn đứng yên: nhìn vào khối mỡ thay vì số cân, và combo chất xơ cùng trà thảo mộc đồng hành mỗi ngày."

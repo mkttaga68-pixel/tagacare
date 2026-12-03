@@ -2,6 +2,7 @@
 tieu_de: "Fiber Detox Trà Giang Có Tốt Không? Review Chi Tiết Từ Cơ Chế Đến Trải Nghiệm Thực Tế"
 tieu_de_ngan: "Fiber detox có tốt không"
 tieu_de_the: "Fiber detox Trà Giang có tốt không? Review chi tiết từ cơ chế đến trải nghiệm thực tế"
+ngay_dang: "2026-12-03"
 danh_muc: "Cẩm nang"
 nhom: "combo"
 mo_ta_seo: "Fiber detox Trà Giang có tốt không hay chỉ là quảng cáo? Khám phá chi tiết cơ chế từ thực vật, thành phần bộ 3 và đánh giá hiệu quả thực tế trước khi dùng."

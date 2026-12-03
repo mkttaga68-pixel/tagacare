@@ -2,6 +2,7 @@
 tieu_de: "Làm Sao Để Cai Nghiện Đồ Ngọt Mà Không Cần Phải Gồng Mình Chịu Đựng?"
 tieu_de_ngan: "Cai đồ ngọt nhẹ nhàng"
 tieu_de_the: "Làm sao để cai nghiện đồ ngọt mà không cần phải gồng mình chịu đựng?"
+ngay_dang: "2026-12-01"
 danh_muc: "Cẩm nang"
 nhom: "combo"
 mo_ta_seo: "Vì sao cứ chiều muộn hay đêm khuya lại thèm đồ ngọt, và cách nhẹ nhàng để bớt thèm do Trà Giang chia sẻ."

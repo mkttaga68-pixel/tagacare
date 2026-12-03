@@ -2,6 +2,7 @@
 tieu_de: "Bí Quyết Đi Tiệc, Ăn Cỗ Thả Ga Mà Sáng Hôm Sau Bụng Vẫn Êm, Không Lo Tích Mỡ"
 tieu_de_ngan: "Đi tiệc bụng vẫn êm"
 tieu_de_the: "Bí quyết đi tiệc, ăn cỗ thả ga mà sáng hôm sau bụng vẫn êm, không lo tích mỡ"
+ngay_dang: "2026-12-01"
 danh_muc: "Cẩm nang"
 nhom: "combo"
 mo_ta_seo: "Sau tiệc nhiều dầu mỡ, đường ruột chịu áp lực thế nào và cách chuẩn bị để sáng hôm sau bụng nhẹ nhàng, do Trà Giang chia sẻ."

@@ -17,6 +17,10 @@ const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</
 const read = (p) => fs.readFileSync(p, "utf8");
 const write = (p, s) => { if (!fs.existsSync(p) || read(p) !== s) fs.writeFileSync(p, s, "utf8"); };
 const abs = (p, up) => (p || "").replace(/^\/assets\//, up + "assets/");
+const formatDate = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : "";
+};
 
 function replaceOnce(s, re, fn, label) {
   if (!re.test(s)) throw new Error("Không tìm thấy vùng cần thay: " + label);
@@ -85,6 +89,7 @@ function buildPost(post, posts, templatePath) {
   s = replaceOnce(s, /(<meta name="description" content=")[^"]*(")/, (_, a, b) => a + esc(post.mo_ta_seo) + b, L + " description");
   s = replaceOnce(s, /(<span class="sep">›<\/span><span>)[^<]*(<\/span><\/nav>)/, (_, a, b) => a + esc(post.tieu_de_ngan) + b, L + " breadcrumb");
   s = replaceOnce(s, /(<div class="article-meta"><span class="cat">)[^<]*(<\/span>)/, (_, a, b) => a + esc(post.danh_muc) + b, L + " category");
+  s = replaceOnce(s, /(<span class="date">)[^<]*(<\/span>)/, (_, a, b) => a + esc(formatDate(post.ngay_dang)) + b, L + " date");
   s = replaceOnce(s, /(<div class="article-main">[\s\S]*?<h1>)[\s\S]*?(<\/h1>)/, (_, a, b) => a + esc(post.tieu_de) + b, L + " h1");
   const body = marked.parse(post.body || "", { gfm: true }).replace(/(src|href)="\/assets\//g, '$1="../assets/');
   s = replaceRegion(s, "BODY", body.trim(), L);

@@ -2,6 +2,7 @@
 tieu_de: "Tại Sao Thứ Rẻ Tiền Nhất Từ Thực Vật Lại Cứu Được Vóc Dáng Và Đường Ruột?"
 tieu_de_ngan: "Chất xơ từ thực vật"
 tieu_de_the: "Tại sao thứ rẻ tiền nhất từ thực vật lại cứu được vóc dáng và đường ruột?"
+ngay_dang: "2026-12-01"
 danh_muc: "Cẩm nang"
 nhom: "chat-xo"
 mo_ta_seo: "Câu chuyện của một bác sĩ tiêu hóa từng thừa gần 23 kg và vì sao chất xơ từ thực vật quan trọng với đường ruột, do Trà Giang chia sẻ."

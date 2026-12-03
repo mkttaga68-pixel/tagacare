@@ -2,6 +2,7 @@
 tieu_de: "Bí Quyết Bổ Sung Chất Xơ Hỗ Trợ Giảm Cân Lành Mạnh Cho Người Bận Rộn: Thói Quen 30 Giây Mỗi Sáng"
 tieu_de_ngan: "Chất xơ"
 tieu_de_the: "Bí quyết bổ sung chất xơ cho người bận rộn: thói quen 30 giây mỗi sáng"
+ngay_dang: "2026-12-01"
 danh_muc: "Chất xơ"
 nhom: "chat-xo"
 mo_ta_seo: "Yến mạch và vỏ hạt mã đề: vì sao người bận rộn thiếu chất xơ, và cách bổ sung đơn giản mỗi sáng."

@@ -2,6 +2,7 @@
 tieu_de: "Hướng Dẫn Sử Dụng Chi Tiết Bộ 3 Thải Độc & Hỗ Trợ Vóc Dáng Cùng Trà Giang"
 tieu_de_ngan: "Hướng dẫn sử dụng"
 tieu_de_the: "Hướng dẫn sử dụng chi tiết bộ 3 thải độc & hỗ trợ vóc dáng cùng Trà Giang"
+ngay_dang: "2026-12-01"
 danh_muc: "Combo sản phẩm"
 nhom: "combo"
 mo_ta_seo: "Lịch dùng G-Fiber Complex, JUMSTART và túi lọc thảo dược trong một ngày: liều lượng, cách pha và thời điểm uống do Trà Giang hướng dẫn."

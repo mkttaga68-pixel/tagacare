@@ -4,6 +4,7 @@ tieu_de_the: Vì sao càng nhịn ăn, bụng lại càng to?
 tieu_de_trang_chu: Vì sao càng nhịn ăn, bụng lại càng to?
 tieu_de_tab: Vì sao càng nhịn ăn, bụng lại càng to?
 tieu_de_ngan: Vì sao nhịn ăn bụng vẫn to
+ngay_dang: "2026-12-01"
 danh_muc: Cẩm nang
 nhom: combo
 tom_tat: Chuyện gì xảy ra trong đường ruột khi bị bỏ đói, và vì sao ăn ít mà

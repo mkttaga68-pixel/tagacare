@@ -2,6 +2,7 @@
 tieu_de: "Sợ Nhất Là Mua Phải Thuốc Giảm Cân Trôi Nổi. Vậy Sản Phẩm Trà Giang Có An Toàn Không, Cơ Chế Ra Sao?"
 tieu_de_ngan: "An toàn & cách dùng"
 tieu_de_the: "Sợ nhất là mua phải thuốc giảm cân trôi nổi. Vậy sản phẩm Trà Giang có an toàn không, cơ chế ra sao?"
+ngay_dang: "2026-12-01"
 danh_muc: "Combo sản phẩm"
 nhom: "combo"
 mo_ta_seo: "Sợ nhất là mua phải thuốc giảm cân trôi nổi? Trà Giang giải thích cơ chế, điều gì là đào thải tự nhiên và ai nên hỏi bác sĩ trước khi dùng."

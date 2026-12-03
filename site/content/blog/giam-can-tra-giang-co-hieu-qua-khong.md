@@ -2,6 +2,7 @@
 tieu_de: "Giảm Cân Trà Giang Có Hiệu Quả Không Hay Chỉ Là Quảng Cáo?"
 tieu_de_ngan: "Hiệu quả thật hay quảng cáo"
 tieu_de_the: "Giảm cân Trà Giang có hiệu quả không hay chỉ là quảng cáo?"
+ngay_dang: "2026-12-01"
 danh_muc: "Cẩm nang"
 nhom: "combo"
 mo_ta_seo: "Câu hỏi thẳng thắn nhiều người hỏi: hiệu quả thật nằm ở đâu, cơ thể thay đổi thế nào và ai không nên kỳ vọng sai, do Trà Giang chia sẻ."
