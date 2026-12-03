@@ -6,7 +6,7 @@ danh_muc: "Cẩm nang"
 nhom: "combo"
 mo_ta_seo: "Fiber detox Trà Giang có tốt không hay chỉ là quảng cáo? Khám phá chi tiết cơ chế từ thực vật, thành phần bộ 3 và đánh giá hiệu quả thực tế trước khi dùng."
 tom_tat: "Phân tích cơ chế, ưu nhược điểm và trải nghiệm thực tế của bộ 3 fiber detox Trà Giang trước khi quyết định dùng."
-anh: "/assets/img/blog/g-fiber-va-ly-nuoc-rau.webp"
+anh: "/assets/img/blog/fiber-detox-co-tot-khong-banner.webp"
 anh_mo_ta: "Fiber detox Trà Giang có tốt không? Review chi tiết từ cơ chế đến trải nghiệm thực tế"
 anh_vi_tri: "center"
 tieu_de_tab: "Fiber detox Trà Giang có tốt không? Review chi tiết từ cơ chế đến trải nghiệm thực tế"
@@ -20,7 +20,7 @@ tu_khoa: "fiber detox trà giang có tốt không g-fiber complex giảm cân tr
 thoi_gian_doc: ""
 ---
 
-<img alt="Hộp G-Fiber Complex Trà Giang bên cạnh ly nước rau xanh" src="../assets/img/blog/g-fiber-va-ly-nuoc-rau.webp" style="width:100%;max-height:520px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
+<img alt="Fiber Detox Trà Giang có tốt không - hộp G-Fiber Complex và ly nước rau xanh" src="../assets/img/blog/fiber-detox-co-tot-khong-banner.webp" style="width:100%;max-height:520px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
 
 Mỗi khi nhắc đến các dòng thải độc hỗ trợ vóc dáng, câu hỏi lớn nhất của đa số chị em luôn là: "Fiber detox Trà Giang có tốt không, hay chỉ là lời quảng cáo thổi phồng như bao sản phẩm trôi nổi trên mạng?".
 
