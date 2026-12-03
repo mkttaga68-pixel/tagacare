@@ -40,8 +40,8 @@ function loadPosts() {
     const d = YAML.parse(m[1]) || {};
     d.slug = f.replace(/\.md$/, "");
     d.body = m[2];
-    d.thu_tu = Number(d.thu_tu) || 99;
-    d.thu_tu_trang_chu = Number(d.thu_tu_trang_chu) || 99;
+    d.thu_tu = d.thu_tu === undefined || d.thu_tu === "" ? 99 : Number(d.thu_tu);
+    d.thu_tu_trang_chu = d.thu_tu_trang_chu === undefined || d.thu_tu_trang_chu === "" ? 99 : Number(d.thu_tu_trang_chu);
     d.hien_o_blog = d.hien_o_blog !== false;
     d.tieu_de_the = d.tieu_de_the || d.tieu_de;
     d.tieu_de_tab = d.tieu_de_tab || d.tieu_de_the;
