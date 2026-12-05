@@ -7,8 +7,8 @@ danh_muc: "Cẩm nang"
 nhom: "combo"
 mo_ta_seo: "Bác sĩ chuyên khoa tiêu hóa người Mỹ từng thừa gần 23kg dù tập gym đều đặn. Khám phá bí quyết chất xơ rẻ tiền giúp ông lột xác và cách áp dụng cùng Trà Giang."
 tom_tat: "Chuyện thật của một bác sĩ chuyên khoa tiêu hóa: thừa gần 23kg dù tập gym đẫm mồ hôi, lột xác nhờ chất xơ thực vật rẻ tiền - và cách áp dụng cùng bộ 3 Trà Giang."
-anh: "/assets/img/blog/combo-3-san-pham-nuoc-xanh.jpg"
-anh_mo_ta: "Chất xơ thực vật rẻ tiền giúp bác sĩ người Mỹ lột xác vóc dáng"
+anh: "/assets/img/blog/bac-si-my-thua-23kg-banner.webp"
+anh_mo_ta: "Thứ rẻ bèo ngoài chợ giúp bác sĩ Mỹ trút bỏ 23kg mỡ thừa"
 anh_vi_tri: "center"
 tieu_de_tab: "Bác sĩ người Mỹ tập gym vẫn thừa 23kg - bí quyết lột xác rẻ bèo ngoài chợ"
 tieu_de_trang_chu: "Bác Sĩ Người Mỹ Tập Gym Đẫm Mồ Hôi Vẫn Thừa 23kg — Và Thứ Giúp Ông Lột Xác Lại Rẻ Bèo Ngoài Chợ"
@@ -20,6 +20,8 @@ thu_tu_trang_chu: -2
 tu_khoa: "chất xơ thực vật giảm cân bác sĩ chất xơ rẻ tiền thải độc đường ruột trà giang g-fiber"
 thoi_gian_doc: ""
 ---
+
+<img alt="Thứ rẻ bèo ngoài chợ giúp bác sĩ Mỹ trút bỏ 23kg mỡ thừa" src="../assets/img/blog/bac-si-my-thua-23kg-banner.webp" style="width:100%;max-height:520px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
 
 Có một nghịch lý khiến rất nhiều người giật mình: có những người ngày nào cũng lao vào phòng tập gym đến ướt đẫm mồ hôi, chạy bộ miệt mài, thế nhưng cân nặng vẫn cứ tăng vù vù và vòng bụng thì ngày càng nặng nề.
 
@@ -41,6 +43,8 @@ Mỗi lần đi ăn tối ở nhà hàng, trong khi thực đơn đầy ắp bí
 
 Tò mò, bác sĩ Will bắt đầu lén học theo vợ ở nhà: ông thay đồ ăn nhanh bằng những ly sinh tố cải xoăn và quả mọng. Ngay lập tức, ông thấy mất hẳn cảm giác trì trệ kéo dài hàng giờ sau khi ăn; cơ thể nhẹ nhõm, sung sức, da sáng bóng, đầu óc tỉnh táo và tâm trạng lạc quan hơn hẳn.
 
+<img alt="Sinh tố cải xoăn và quả mọng - thói quen giúp bác sĩ Will lấy lại vóc dáng" src="../assets/img/blog/sinh-to-cai-xoan.jpg" style="width:100%;max-height:420px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
+
 Từ đó, ông bỏ dần soda, đồ ăn nhanh, tăng cường sinh tố, súp, salad và các món ăn giàu thực vật. Kết quả là cân nặng của ông dần trở lại bằng đúng thời còn là sinh viên đại học, chiếc quần jean chật vật ngày xưa nay phải dùng đến thắt lưng và liên tục phải đục thêm lỗ.
 
 Lao vào nghiên cứu hàng trăm tài liệu y khoa để giải mã điều kỳ diệu này, ông nhận ra: thực vật chứa đầy dinh dưỡng nhưng lại ít calo — bộ đôi lý tưởng cho việc kiểm soát cân nặng. Và đặc biệt, thứ nắm giữ chìa khóa sức khỏe đường ruột nằm ở một thành phần rất bình dân: chất xơ thực vật.
@@ -60,6 +64,8 @@ Chính nhờ được nuôi đủ chất xơ mà đường ruột hoạt động
 3. Hỗ trợ nhu động ruột: Giúp đẩy cặn bã, thức ăn thừa tích tụ ra ngoài để buổi sáng bụng nhẹ nhõm hơn.
 
 Ngược lại, nếu chỉ ăn thịt cá, đồ nhanh mà thiếu chất xơ, đội "chú thợ tí hon" sẽ yếu đi. Nhu động ruột chậm lại, cặn bã dễ lên men sinh khí làm bụng căng như quả bóng và cơ thể lại càng dễ thèm đường hơn.
+
+<img alt="Rau củ tươi giàu chất xơ - nguồn thức ăn yêu thích của lợi khuẩn đường ruột" src="../assets/img/blog/rau-cu-tuoi-chat-xo.jpg" style="width:100%;max-height:420px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
 
 ## 4. Giải pháp cho người bận rộn: Đưa chất xơ vào cơ thể thật nhẹ nhàng
 
