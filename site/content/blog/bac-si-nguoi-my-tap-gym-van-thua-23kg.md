@@ -73,7 +73,7 @@ Bác sĩ Will khuyên mọi người nên ăn đa dạng nhiều loài thực v�
 
 Đó là lý do Trà Giang đóng gói giải pháp chất xơ và hỗ trợ đường ruột thành bộ 3 sản phẩm tiện lợi để anh chị dễ áp dụng (câu chuyện của bác sĩ Will là kiến thức Trà Giang chia sẻ để anh chị hiểu cơ chế tự nhiên, bác sĩ không liên quan đến sản phẩm của Trà Giang):
 
-<img alt="Bộ 3 sản phẩm hỗ trợ chất xơ và đường ruột của Trà Giang: G-Fiber Complex, JUMSTART, Túi lọc thảo dược" src="../assets/img/san-pham/combo-3-banner.jpg" style="width:100%;max-height:420px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
+<img alt="Bộ 3 sản phẩm hỗ trợ chất xơ và đường ruột của Trà Giang: G-Fiber Complex, JUMSTART, Túi lọc thảo dược" loading="lazy" decoding="async" src="../assets/img/san-pham/combo-3-banner.jpg" style="width:100%;max-width:520px;height:auto;display:block;margin:16px auto;border-radius:var(--radius);box-shadow:var(--shadow)"/>
 
 - **Ban ngày – Dùng G-Fiber Complex như "miếng bọt biển ngậm nước":** Pha 1 gói với 750 ml đến 1 lít nước lọc (để ngăn mát hoặc thêm chút đá uống giải khát rất ngon) và uống rải đều cả ngày thay cho nước lọc. Chất xơ hòa tan từ yến mạch, mã đề và các loại rau củ khi gặp đủ nước sẽ nở ra mềm mịn, vừa làm thức ăn cho lợi khuẩn, vừa giúp anh chị no lâu, êm bụng và bớt thèm ăn vặt.
 - **Trước bữa ăn – Dùng Body Jumpstart (JUMSTART) như "người bảo vệ gác cổng":** Pha 1 gói với 150 ml nước mát, uống trước bữa ăn chính 10–15 phút (ngày ăn tiệc nhiều dầu mỡ có thể dùng tăng cường 2 gói). Dòng trái cây cô đặc này hỗ trợ hạn chế bớt sự hấp thu dầu mỡ và tinh bột thừa từ thức ăn, giúp anh chị ăn cơm cùng gia đình thoải mái mà bớt lo tích mỡ.
