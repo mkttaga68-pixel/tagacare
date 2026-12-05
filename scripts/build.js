@@ -12,6 +12,7 @@ const YAML = require("yaml");
 const ROOT = path.resolve(__dirname, "..");
 const SITE = path.join(ROOT, "site");
 const BRAND = "Nguyễn Trà Giang";
+const SITE_URL = "https://tagacare.com";
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const read = (p) => fs.readFileSync(p, "utf8");
@@ -87,6 +88,10 @@ function buildPost(post, posts, templatePath) {
   const L = post.slug + ".html";
   s = replaceOnce(s, /<title>[\s\S]*?<\/title>/, `<title>${esc(post.tieu_de_tab)} | ${BRAND}</title>`, L + " title");
   s = replaceOnce(s, /(<meta name="description" content=")[^"]*(")/, (_, a, b) => a + esc(post.mo_ta_seo) + b, L + " description");
+  s = replaceOnce(s, /(<meta property="og:title" content=")[^"]*(")/, (_, a, b) => a + esc(post.tieu_de_tab) + b, L + " og:title");
+  s = replaceOnce(s, /(<meta property="og:description" content=")[^"]*(")/, (_, a, b) => a + esc(post.mo_ta_seo) + b, L + " og:description");
+  s = replaceOnce(s, /(<meta property="og:image" content=")[^"]*(")/, (_, a, b) => a + esc(SITE_URL + post.anh) + b, L + " og:image");
+  s = replaceOnce(s, /(<meta property="og:url" content=")[^"]*(")/, (_, a, b) => a + esc(SITE_URL + "/blog/" + post.slug + ".html") + b, L + " og:url");
   s = replaceOnce(s, /(<span class="sep">›<\/span><span>)[^<]*(<\/span><\/nav>)/, (_, a, b) => a + esc(post.tieu_de_ngan) + b, L + " breadcrumb");
   s = replaceOnce(s, /(<div class="article-meta"><span class="cat">)[^<]*(<\/span>)/, (_, a, b) => a + esc(post.danh_muc) + b, L + " category");
   s = replaceOnce(s, /(<span class="date">)[^<]*(<\/span>)/, (_, a, b) => a + esc(formatDate(post.ngay_dang)) + b, L + " date");
@@ -229,7 +234,6 @@ async function build() {
   }
 
   // Sitemap: liệt kê mọi trang HTML công khai (bỏ admin/content/assets/functions) để Google tìm thấy nhanh hơn
-  const SITE_URL = "https://tagacare.com";
   const pages = walk(SITE).map((f) => "/" + path.relative(SITE, f).split(path.sep).join("/")).sort();
   const today = new Date().toISOString().slice(0, 10);
   const urlset = pages.map((u) => `  <url><loc>${SITE_URL}${esc(u)}</loc><lastmod>${today}</lastmod></url>`).join("\n");
