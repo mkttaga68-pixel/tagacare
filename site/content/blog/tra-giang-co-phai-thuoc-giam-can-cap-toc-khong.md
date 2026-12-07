@@ -7,7 +7,7 @@ danh_muc: "Cẩm nang"
 nhom: "combo"
 mo_ta_seo: "Sản phẩm Trà Giang có phải thuốc giảm cân cấp tốc không? Trà Giang bóc trần bản chất, cơ chế 3 bước chăm sóc đường ruột bằng chất xơ và những gì bộ sản phẩm thực sự làm được."
 tom_tat: "Câu trả lời thẳng thắn: đây không phải thuốc giảm cân cấp tốc. Bóc trần bản chất, cơ chế 3 bước chăm sóc đường ruột bằng chất xơ của bộ 3 Trà Giang."
-anh: "/assets/img/blog/nhin-an-bung-to-hero.webp"
+anh: "/assets/img/blog/tra-giang-co-phai-thuoc-giam-can-cap-toc-banner.webp"
 anh_mo_ta: "Sản phẩm Trà Giang có phải thuốc giảm cân cấp tốc không"
 anh_vi_tri: "center"
 tieu_de_tab: "Sản phẩm Trà Giang có phải thuốc giảm cân cấp tốc không? Bóc trần sự thật"
@@ -21,7 +21,7 @@ tu_khoa: "trà giang có phải thuốc giảm cân không giảm cân cấp t�
 thoi_gian_doc: ""
 ---
 
-<img alt="Sản phẩm Trà Giang có phải thuốc giảm cân cấp tốc không" loading="lazy" decoding="async" src="../assets/img/blog/nhin-an-bung-to-hero.webp" style="width:100%;max-height:520px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
+<img alt="Bóc trần sự thật: Sản phẩm Trà Giang có phải thuốc giảm cân cấp tốc không?" src="../assets/img/blog/tra-giang-co-phai-thuoc-giam-can-cap-toc-banner.webp" style="width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
 
 > "Nếu anh chị đang tìm thứ gì đó uống vào tụt ngay 4–5 ký sau 3 ngày, thì sản phẩm của Trà Giang KHÔNG làm được điều đó."
 
