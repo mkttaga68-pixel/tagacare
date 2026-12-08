@@ -5,14 +5,14 @@ tieu_de_the: "Đi du lịch xa hay chướng bụng, táo bón? Bí kíp bỏ t�
 ngay_dang: "2026-12-08"
 danh_muc: "Cẩm nang"
 nhom: "combo"
-mo_ta_seo: "Chuyến đi xa hay bị chướng bụng, táo bón? Bí kíp bỏ túi 3 bước gọn nhẹ với JUMSTART, G-Fiber Complex và trà thảo mộc của Trà Giang giúp bụng êm cả chuyến đi."
-tom_tat: "Bí kíp bỏ túi 3 bước gọn nhẹ giúp bụng êm cả chuyến đi: JUMSTART trước bữa ăn, G-Fiber cả ngày, trà thảo mộc buổi tối."
+mo_ta_seo: "Chuyến đi xa hay bị chướng bụng, táo bón? Bí kíp bỏ túi 3 bước gọn nhẹ của Trà Giang giúp bụng êm, nhẹ nhõm suốt cả chuyến đi."
+tom_tat: "Đi xa hay bị đầy hơi, chướng bụng, khó đi vệ sinh? Bí kíp bỏ túi 3 bước gọn nhẹ giúp bụng êm, nhẹ nhõm suốt cả chuyến đi."
 anh: "/assets/img/blog/du-lich-xa-banner.jpg"
 anh_mo_ta: "Đi du lịch xa vẫn giữ bụng êm, nhẹ nhõm cả chuyến đi"
 anh_vi_tri: "center"
 tieu_de_tab: "Đi du lịch xa hay chướng bụng, táo bón? Bí kíp bỏ túi giúp bụng êm cả chuyến đi"
 tieu_de_trang_chu: "Đi Du Lịch Xa Hay Bị Chướng Bụng, Táo Bón — Bí Kíp Bỏ Túi Giúp Bụng Êm Cả Chuyến Đi"
-tom_tat_trang_chu: "Bí kíp bỏ túi 3 bước gọn nhẹ giúp bụng êm cả chuyến đi: JUMSTART trước bữa ăn, G-Fiber cả ngày, trà thảo mộc buổi tối."
+tom_tat_trang_chu: "Đi xa hay bị đầy hơi, chướng bụng, khó đi vệ sinh? Bí kíp bỏ túi 3 bước gọn nhẹ giúp bụng êm, nhẹ nhõm suốt cả chuyến đi."
 thu_tu: -4
 hien_o_blog: true
 hien_o_trang_chu: true
