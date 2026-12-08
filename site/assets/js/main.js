@@ -234,6 +234,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ["san-pham/tra-thao-moc.html","Trà thảo mộc Trà Giang (túi lọc)","trà thảo mộc lá sen phan tả diệp tối"],
     ["san-pham/jumstart.html","Nước uống thảo mộc hỗn hợp JUMSTART","jumstart nước uống hồng sâm bứa"],
     ["san-pham/combo-3-san-pham.html","Combo 3 sản phẩm Trà Giang","combo bộ ba g-fiber trà thảo mộc jumstart"],
+    ["blog/di-du-lich-xa-chuong-bung-tao-bon-bi-kip-bung-em.html","Đi du lịch xa hay chướng bụng, táo bón? Bí kíp bỏ túi giúp bụng êm cả chuyến đi","đi du lịch chướng bụng táo bón đầy hơi khi đi xa chất xơ g-fiber jumstart trà thảo mộc thải độc đường ruột"],
     ["blog/tra-giang-co-phai-thuoc-giam-can-cap-toc-khong.html","Sản phẩm Trà Giang có phải thuốc giảm cân cấp tốc không? Bóc trần sự thật","trà giang có phải thuốc giảm cân không giảm cân cấp tốc chất xơ thải độc đường ruột g-fiber jumstart trà thảo mộc"],
     ["blog/bac-si-nguoi-my-tap-gym-van-thua-23kg.html","Bác sĩ người Mỹ tập gym vẫn thừa 23kg - bí quyết lột xác rẻ bèo ngoài chợ","chất xơ thực vật giảm cân bác sĩ chất xơ rẻ tiền thải độc đường ruột trà giang g-fiber"],
     ["blog/chi-lan-giam-4kg-don-tet.html","Giảm cân Trà Giang có hiệu quả? Hành trình chị Lan giảm 4kg về đích đón Tết","giảm cân trà giang giảm cân trà giang có hiệu quả không hành trình giảm cân trà giang bộ 3 trà giang thải độc đường ruột trà giang"],
