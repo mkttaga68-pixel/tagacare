@@ -7,7 +7,7 @@ danh_muc: "Cẩm nang"
 nhom: "combo"
 mo_ta_seo: "Cách giảm mỡ mà không làm mất cơ bắp: 6 nguyên tắc về đạm, tập kháng lực, ngủ, ăn kiêng và stress, kết hợp chăm sóc đường ruột cùng Trà Giang để giữ dáng săn chắc."
 tom_tat: "Giảm cân nhưng người nhão, yếu sức? 6 nguyên tắc khoa học giúp giảm mỡ mà vẫn giữ cơ bắp, kết hợp chăm sóc đường ruột để giảm êm ái, bền vững."
-anh: "/assets/img/blog/giam-mo-giu-co-banner.jpg"
+anh: "/assets/img/blog/cach-giam-mo-khong-mat-co-bap-banner.webp"
 anh_mo_ta: "Giảm mỡ mà vẫn giữ dáng săn chắc, khỏe mạnh"
 anh_vi_tri: "center"
 tieu_de_tab: "Cách giảm mỡ mà không mất cơ bắp: bí quyết giữ dáng săn chắc, khỏe mạnh"
@@ -21,7 +21,7 @@ tu_khoa: "giảm mỡ không mất cơ giữ cơ bắp khi giảm cân chất đ
 thoi_gian_doc: ""
 ---
 
-<img alt="Giảm mỡ mà vẫn giữ dáng săn chắc, khỏe mạnh" loading="lazy" decoding="async" src="../assets/img/blog/giam-mo-giu-co-banner.jpg" style="width:100%;max-height:480px;object-fit:cover;object-position:center;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
+<img alt="Cách giảm mỡ mà không làm mất cơ bắp" src="../assets/img/blog/cach-giam-mo-khong-mat-co-bap-banner.webp" style="width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow);margin:16px 0"/>
 
 Rất nhiều anh chị tâm sự với Trà Giang rằng: mình cố gắng ăn ít đi, cân nặng trên bàn cân cũng có giảm xuống, nhưng nhìn vào gương lại thấy người nhão đi, tay chân lỏng lẻo, sức lực yếu hẳn và tinh thần thì uể oải.
 
