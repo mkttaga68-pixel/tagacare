@@ -15,8 +15,8 @@ tieu_de_trang_chu: "Nhịn ăn gián đoạn cho người mới bắt đầu: gi
 tom_tat_trang_chu: "5 bước làm quen giãn cữ ăn, đi chậm, không ép mình. Mở được ngay trên điện thoại."
 thu_tu: -6
 hien_o_blog: true
-hien_o_trang_chu: false
-thu_tu_trang_chu: 99
+hien_o_trang_chu: true
+thu_tu_trang_chu: -6
 tu_khoa: "nhịn ăn gián đoạn cho người mới bắt đầu 16/8 14 tiếng đúng cách giữ dáng giảm cân mà không bị đói phụ nữ 30 tuổi cẩm nang miễn phí"
 thoi_gian_doc: ""
 ---
