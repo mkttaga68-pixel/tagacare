@@ -234,12 +234,12 @@ document.addEventListener("DOMContentLoaded", function () {
     ["san-pham/tra-thao-moc.html","Trà thảo mộc Trà Giang (túi lọc)","trà thảo mộc lá sen phan tả diệp tối"],
     ["san-pham/jumstart.html","Nước uống thảo mộc hỗn hợp JUMSTART","jumstart nước uống hồng sâm bứa"],
     ["san-pham/combo-3-san-pham.html","Combo 3 sản phẩm Trà Giang","combo bộ ba g-fiber trà thảo mộc jumstart"],
+    ["blog/nhin-an-gian-doan-cho-nguoi-moi-bat-dau.html","Nhịn ăn gián đoạn cho người mới bắt đầu: giữ dáng không sợ đói","nhịn ăn gián đoạn cho người mới bắt đầu 16/8 14 tiếng đúng cách giữ dáng giảm cân mà không bị đói phụ nữ 30 tuổi cẩm nang miễn phí"],
     ["blog/cach-giam-mo-khong-mat-co-bap.html","Cách giảm mỡ mà không mất cơ bắp: bí quyết giữ dáng săn chắc, khỏe mạnh","giảm mỡ không mất cơ giữ cơ bắp khi giảm cân chất đạm protein tập kháng lực chất xơ đường ruột g-fiber jumstart trà thảo mộc"],
     ["blog/di-du-lich-xa-chuong-bung-tao-bon-bi-kip-bung-em.html","Đi du lịch xa hay chướng bụng, táo bón? Bí kíp bỏ túi giúp bụng êm cả chuyến đi","đi du lịch chướng bụng táo bón đầy hơi khi đi xa chất xơ g-fiber jumstart trà thảo mộc thải độc đường ruột"],
     ["blog/tra-giang-co-phai-thuoc-giam-can-cap-toc-khong.html","Sản phẩm Trà Giang có phải thuốc giảm cân cấp tốc không? Bóc trần sự thật","trà giang có phải thuốc giảm cân không giảm cân cấp tốc chất xơ thải độc đường ruột g-fiber jumstart trà thảo mộc"],
     ["blog/bac-si-nguoi-my-tap-gym-van-thua-23kg.html","Bác sĩ người Mỹ tập gym vẫn thừa 23kg - bí quyết lột xác rẻ bèo ngoài chợ","chất xơ thực vật giảm cân bác sĩ chất xơ rẻ tiền thải độc đường ruột trà giang g-fiber"],
     ["blog/chi-lan-giam-4kg-don-tet.html","Giảm cân Trà Giang có hiệu quả? Hành trình chị Lan giảm 4kg về đích đón Tết","giảm cân trà giang giảm cân trà giang có hiệu quả không hành trình giảm cân trà giang bộ 3 trà giang thải độc đường ruột trà giang"],
-    ["blog/fiber-detox-tra-giang-co-tot-khong.html","Fiber detox Trà Giang có tốt không? Review chi tiết từ cơ chế đến trải nghiệm thực tế","fiber detox trà giang có tốt không g-fiber complex giảm cân trà giang có hiệu quả không thải độc đường ruột trà giang bộ 3 trà giang"],
     ["blog/giam-can-tra-giang-co-hieu-qua-khong.html","Giảm cân Trà Giang có hiệu quả không hay chỉ là quảng cáo?","giảm cân hiệu quả quảng cáo thật hay giả bụng to combo g-fiber jumstart trà thảo mộc"],
     ["blog/chat-xo-re-tien-cuu-voc-dang.html","Tại sao thứ rẻ tiền nhất từ thực vật lại cứu được vóc dáng và đường ruột?","chất xơ thực vật rau củ đường ruột vóc dáng bác sĩ will bulsiewicz chất xơ diệu kỳ lợi khuẩn"],
     ["blog/cai-do-ngot-khong-can-gong-minh.html","Làm sao để cai nghiện đồ ngọt mà không cần phải gồng mình chịu đựng?","cai đồ ngọt thèm ngọt trà sữa bánh kẹo đường chất xơ đường ruột combo g-fiber jumstart trà thảo mộc"],
@@ -250,6 +250,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ["blog/bot-nua-chen-com-can-van-dung-yen.html","Bớt nửa chén cơm, đi bộ thêm nửa tiếng mà cân vẫn đứng yên: sự thật ít ai nói","combo chất xơ trà thảo mộc giảm cân mỡ cơ ruột"],
     ["blog/la-sen-va-tra-thao-moc.html","Bí quyết nhẹ bụng, hỗ trợ giảm cân tự nhiên từ lá sen sau bữa tối","lá sen trà thảo mộc bữa tối giảm cân"],
     ["blog/chat-xo-yen-mach-va-vo-hat-ma-de.html","Bí quyết bổ sung chất xơ cho người bận rộn: thói quen 30 giây mỗi sáng","chất xơ yến mạch mã đề fiber"],
+    ["blog/fiber-detox-tra-giang-co-tot-khong.html","Fiber detox Trà Giang có tốt không? Review chi tiết từ cơ chế đến trải nghiệm thực tế","fiber detox trà giang có tốt không g-fiber complex giảm cân trà giang có hiệu quả không thải độc đường ruột trà giang bộ 3 trà giang"],
     // CMS:SEARCH-END
     ["san-pham.html", "Sản phẩm", "bột rau xanh g-fiber trà thảo mộc nước uống jumstart combo"],
     ["cau-chuyen-khach-hang.html", "Video khách hàng", "phản hồi feedback câu chuyện video khách hàng"],
@@ -474,6 +475,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!NTG.enabled()) { // chưa cấu hình nơi nhận Lead: giữ hành vi demo cũ
         if (success) { success.style.display = "block"; success.textContent = okMsg; }
         form.reset();
+        openFile(form, success, okMsg);
         return;
       }
       // Đã nối Google Sheets: chỉ báo thành công khi nơi nhận xác nhận đã lưu.
@@ -504,9 +506,13 @@ document.addEventListener("DOMContentLoaded", function () {
           // Sự kiện cho công cụ đo lường (Giai đoạn 2): chỉ sau khi đã lưu thành công, KHÔNG kèm họ tên/SĐT
           NTGT.track("form_submit", { form_name: "tu_van" });
           NTGT.track("generate_lead", { event_id: item.lead_id, lead_product: item.san_pham });
+          openFile(form, success, okMsg);
         } else if (r.status === "invalid") {
           if (error) { error.style.display = "block"; error.textContent = "Thông tin chưa hợp lệ, anh chị kiểm tra lại họ tên và số điện thoại."; }
           form.removeAttribute("data-lead-id");
+        } else if (form.getAttribute("data-file")) { // mạng chập chờn: vẫn mở tài liệu, thông tin nằm trong hàng đợi và tự gửi lại
+          if (error) error.style.display = "none";
+          openFile(form, success, "Cẩm nang của chị đây. Nếu chưa thấy mở, chị bấm nút bên dưới nhé.");
         } else { // queued: chưa gửi được -> KHÔNG báo thành công
           if (success) success.style.display = "none";
           if (error) { error.style.display = "block"; error.textContent = "Chưa gửi được do mạng chập chờn. Thông tin đã được giữ trên máy và sẽ tự gửi lại; anh chị cũng có thể bấm Zalo hoặc gọi hotline để được tư vấn ngay."; }
@@ -514,6 +520,21 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   });
+
+  // Form tặng tài liệu (data-file): gửi xong thì mở file luôn, kèm nút bấm phòng khi trình duyệt không tự mở.
+  function openFile(form, box, msg) {
+    var url = form.getAttribute("data-file");
+    if (!url || !box) return;
+    var link = document.createElement("a");
+    link.href = url;
+    link.className = "btn btn-primary btn-block";
+    link.style.marginTop = "10px";
+    link.textContent = "Mở cẩm nang";
+    box.textContent = msg;
+    box.appendChild(link);
+    box.style.display = "block";
+    setTimeout(function () { window.location.assign(url); }, 900);
+  }
 
   // Ô "Video khách hàng" ở cột trái trang sản phẩm
   document.querySelectorAll(".video-embed-tile").forEach(function (t) {
