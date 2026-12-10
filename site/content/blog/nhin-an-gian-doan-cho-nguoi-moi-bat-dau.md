@@ -6,7 +6,7 @@ ngay_dang: "2026-12-10"
 danh_muc: "Quà tặng"
 nhom: "combo"
 mo_ta_seo: "Nhịn ăn gián đoạn cho người mới bắt đầu: 5 bước từ 12 đến 16 tiếng, dành cho phụ nữ ngoài 30. Nhận cẩm nang miễn phí, mở ngay trên điện thoại."
-tom_tat: "Bỏ bữa rồi lại ăn bù? Cẩm nang 36 trang giúp chị làm quen giãn cữ ăn từng bước, mở được ngay trên điện thoại."
+tom_tat: "Bỏ bữa rồi lại ăn bù? Cẩm nang 51 trang giúp chị làm quen giãn cữ ăn từng bước, mở được ngay trên điện thoại."
 anh: "/assets/img/blog/nhin-an-gian-doan-poster.webp"
 anh_mo_ta: "Nguyễn Trà Giang và tiêu đề Nhịn ăn gián đoạn cho người mới bắt đầu: giữ dáng không sợ đói"
 anh_vi_tri: "center"
@@ -59,7 +59,7 @@ Bước nào thấy dễ mới đi tiếp. Tuần bận, người mệt thì lù
 - **Cách xử lý** khi đói, thèm, mệt, táo bón hay khó ngủ.
 - **Ai không nên tự làm** và dấu hiệu cần dừng lại đi khám. Phần này chị đọc trước tiên nhé.
 
-Cẩm nang có 36 trang, chữ to, mỗi trang một ý, đọc trên điện thoại lúc rảnh vài phút cũng được. Cuối cẩm nang có phần giới thiệu sản phẩm của Trà Giang; **chị làm theo 5 bước mà không cần mua gì cả**.
+Cẩm nang có 51 trang, chữ to, mỗi trang một ý, có trắc nghiệm tìm kiểu của chị, thực đơn 7 ngày món Việt, danh sách đi chợ, sổ theo dõi 28 ngày, đọc trên điện thoại lúc rảnh vài phút cũng được. Cuối cẩm nang có phần giới thiệu sản phẩm của Trà Giang; **chị làm theo 5 bước mà không cần mua gì cả**.
 
 ## Nhận cẩm nang ngay
 
