@@ -13,10 +13,10 @@ anh_vi_tri: "center"
 tieu_de_tab: "7 loại rau củ quen thuộc càng ăn càng nhạy cảm insulin, giúp giảm mỡ bụng tự nhiên"
 tieu_de_trang_chu: "7 Loại Rau Củ Quen Thuộc Càng Ăn Càng Nhạy Cảm Insulin, Giúp Giảm Mỡ Bụng Tự Nhiên"
 tom_tat_trang_chu: "7 loại rau củ quen thuộc giúp hút bớt đường dư trong máu, tăng nhạy cảm insulin và hỗ trợ giảm mỡ bụng tự nhiên - cùng bí quyết ăn đúng thứ tự mỗi bữa."
-thu_tu: -3
+thu_tu: -7
 hien_o_blog: true
 hien_o_trang_chu: true
-thu_tu_trang_chu: -3
+thu_tu_trang_chu: -7
 tu_khoa: "nhạy cảm insulin giảm mỡ bụng rau củ ổn định đường huyết chất xơ trà giang g-fiber"
 thoi_gian_doc: ""
 ---
